@@ -734,6 +734,7 @@ void TickUpdateTime(){
 	
 }
 void BallInGoal(u8 teamScored){
+	g_Ball.Size=1;
 	// Placeholder for Goal Logic
 	V9990_PrintLayerAStringAtPos(12,18,"IN  GOAL");
     
@@ -756,9 +757,10 @@ void BallInGoal(u8 teamScored){
 	}
 	ShowHeaderInfo();
     Trampoline_VOID(3,PutBallSprite);
+	
     PlayPCM(PCM_INGOAL);
-    //PlayPT3Music(PT3_STADIUM);
-
+    PlayVGM(VGM_PUBLIC_GOAL);
+	
 	g_MatchStatus=MATCH_AFTER_IN_GOAL;
 	g_RestartKickTeamId = (teamScored == TEAM_1) ? TEAM_2 : TEAM_1;
 	g_Timer = 0; // Start timer for celebration/reset
@@ -824,8 +826,11 @@ void TickCheckBallBoundaries(){
     if (g_Ball.ShotActive != 0 || g_Ball.PassTargetPlayerId != NO_VALUE) {
         
         u16 destY = g_Ball.TargetY;
+        u16 destX = g_Ball.TargetX;
+
         if (g_Ball.PassTargetPlayerId != NO_VALUE) {
             destY = g_Players[g_Ball.PassTargetPlayerId].Y;
+            destX = g_Players[g_Ball.PassTargetPlayerId].X;
         }
         
         // If Ball is ABOVE Top Line
@@ -868,11 +873,18 @@ void TickCheckBallBoundaries(){
          }
     }
 
+    // GLOBAL VISIBILITY CHECK
+    // Only process boundaries if ball is roughly visible on screen.
+    // This prevents false positives when the ball is far off-screen (e.g. during scrolling or glitch).
+    i16 screenRelY = (i16)g_Ball.Y - (i16)g_FieldCurrentYPosition;
+    if (screenRelY < -30 || screenRelY > 242) return; // Screen height 212 + 30px margin
+
 	u8 teamId = g_Ball.LastTouchTeamId;
 	if(teamId==NO_VALUE){
 		teamId=TEAM_1; // Default
 	}
 	u8 opponentTeamId = (teamId == TEAM_1) ? TEAM_2 : TEAM_1;
+
     
     // DEBUG: Force Team 2 Throw-in (User Request: "se la rimessa viene portata dal team 2 assegnale al team 2")
     // Note: If Team 1 takes it out, it goes to Team 2 normally.
@@ -880,17 +892,20 @@ void TickCheckBallBoundaries(){
     //if (teamId == TEAM_1) opponentTeamId = TEAM_1; //GP_USER
 
 	// Check Side Lines (Throw-in)
-	if(g_Ball.X < FIELD_BOUND_X_LEFT || g_Ball.X > FIELD_BOUND_X_RIGHT){
+	if((i16)g_Ball.X < (i16)FIELD_BOUND_X_LEFT || (i16)g_Ball.X > (i16)FIELD_BOUND_X_RIGHT){
 		BallThrowIn(opponentTeamId); //GP_USER
 		//BallThrowIn(teamId); // GP_USER
 		return;
 	}
 
 	// Check Top Line (Goal of Team 2)
-	if(g_Ball.Y < FIELD_BOUND_Y_TOP){
+	if((i16)g_Ball.Y < (i16)FIELD_BOUND_Y_TOP){
+        // Safety: Don't check Top Goal if we are definitely in South Zone
+        if (g_ActiveFieldZone == FIELD_SOUTH_ZONE) return;
+
 		// Check Goal (Significantly widened tolerance to prevent false negatives)
 		// Tolerance +/- 8 pixels (approx ball width)
-		if(g_Ball.X > (GOAL_X_MIN - 8) && g_Ball.X < (GOAL_X_MAX + 8)){
+		if((i16)g_Ball.X > (i16)(GOAL_X_MIN - 8) && (i16)g_Ball.X < (i16)(GOAL_X_MAX + 8)){
 			BallInGoal(TEAM_1); // Team 1 attacked up and scored
 		}
 		else{
@@ -905,9 +920,12 @@ void TickCheckBallBoundaries(){
 	}
 
 	// Check Bottom Line (Goal of Team 1)
-	if(g_Ball.Y > FIELD_BOUND_Y_BOTTOM){
+	if((i16)g_Ball.Y > (i16)FIELD_BOUND_Y_BOTTOM){
+        // Safety: Don't check Bottom Goal if we are definitely in North Zone
+        if (g_ActiveFieldZone == FIELD_NORTH_ZONE) return;
+
 		// Check Goal
-		if(g_Ball.X > (GOAL_X_MIN - 8) && g_Ball.X < (GOAL_X_MAX + 8)){
+		if((i16)g_Ball.X > (i16)(GOAL_X_MIN - 8) && (i16)g_Ball.X < (i16)(GOAL_X_MAX + 8)){
 			BallInGoal(TEAM_2); // Team 2 attacked down and scored
 		}
 		else{
@@ -1386,12 +1404,6 @@ char *GetNumberString(u16 value)
 // +++ Show match header info +++
 void ShowHeaderInfo(){
 
-    //for (u8 x=0;x<64;x++){
-    //    V9_Poke16(V9_CellAddrP1A(x,0), 32);
-	//}
-    //
-    //PrintTeamName(0, g_Team1PaletteId);
-    //PrintTeamName(1, g_Team2PaletteId);
     
 	u8 pos1 = (g_Team1Score >= 10) ? 4 : 5;
 	u8 pos2 = (g_Team2Score >= 10) ? 9 : 10;

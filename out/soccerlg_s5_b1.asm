@@ -9232,8 +9232,10 @@ _TeamVictory::
 	sbc	a, -1 (ix)
 	jp	NC, 00175$
 00176$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1512: ShowMenu();
-	call	_ShowMenu
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1512: Trampoline_VOID(4,ShowMenu);
+	ld	de, #_ShowMenu
+	ld	a, #0x04
+	call	_Trampoline_VOID
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1513: }
 	ld	sp, ix
 	pop	ix

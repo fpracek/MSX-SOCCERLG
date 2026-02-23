@@ -7,14 +7,14 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  7 _CornerKick                                                     00001413 GR
+  7 _CornerKick                                                     0000141A GR
     _GetBestPassTarget                                              ******** GX
     _GetClosestPlayerToBall                                         ******** GX
     _GetNoMovingPlayerPatternId                                     ******** GX
     _GetPlayerIdByRole                                              ******** GX
   7 _InitPonPonGirls                                                000000F2 GR
     _IsTeamJoystickTriggerPressed                                   ******** GX
-  7 _PeopleMoving                                                   00001864 GR
+  7 _PeopleMoving                                                   0000186B GR
     _PerformPass                                                    ******** GX
     _PerformShot                                                    ******** GX
     _PlayAyFx                                                       ******** GX
@@ -24,7 +24,7 @@ Symbol Table
   7 _PutBallSprite_k_BallPatterns_65539_1216                        00000692 R
   1 _PutBallSprite_s_StopCooldown_65538_1213                        00000000 R
     _PutPlayerSprite                                                ******** GX
-  7 _PutPonPonGirlSprite                                            000018FB GR
+  7 _PutPonPonGirlSprite                                            00001902 GR
     _SetPlayerBallPossession                                        ******** GX
     _SetPlayerTarget                                                ******** GX
   7 _TickGoalCelebration                                            0000014C GR
@@ -32,8 +32,8 @@ Symbol Table
   7 _TickGoalCelebration_k_CelebDY_131073_1185                      00000526 R
   7 _TickPonPonGirlsAnimation                                       0000069A GR
   7 _TickTeamJoystick                                               00000714 GR
-  7 _TickTeamJoystick_k_MoveDX_131075_1286                          00001401 R
-  7 _TickTeamJoystick_k_MoveDY_131075_1286                          0000140A R
+  7 _TickTeamJoystick_k_MoveDX_131075_1286                          00001408 R
+  7 _TickTeamJoystick_k_MoveDY_131075_1286                          00001411 R
     _Trampoline_U8                                                  ******** GX
     _Trampoline_U8_P1                                               ******** GX
     _Trampoline_U8_P2                                               ******** GX
@@ -52,7 +52,7 @@ Symbol Table
     _V9_SetScreenMode                                               ******** GX
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
-  7 ___str_0                                                        00001858 R
+  7 ___str_0                                                        0000185F R
     __modsint                                                       ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
@@ -359,7 +359,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        8   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG3                                      size     1998   flags    0
+   7 _SEG3                                      size     199F   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

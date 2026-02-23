@@ -237,6 +237,7 @@ void MainGameLoop(){
 	u8 AiTickSpeed=0;
 
 	for(;;){
+        Trampoline_VOID(4,TickUpdateTime);
 		V9990_WaitSynch();
 		
 		if(g_PcmStartPlaying){
@@ -282,6 +283,7 @@ void MainGameLoop(){
 			}
 			
 		}
+        //DEBUG_LOG("\avanti");
         TickCornerKick(); 
         if(g_MatchStatus == MATCH_BEFORE_GOAL_KICK){
             TickGoalKick();
@@ -325,8 +327,8 @@ void MainGameLoop(){
 		EnforcePenaltyBoxRestriction();
 		Trampoline_VOID(3,UpdateSpritesPositions);
 		TickShotCursor();
-		Trampoline_VOID(4,TickUpdateTime);
-		TickShowKickOff();
+		
+  		TickShowKickOff();
 		if(g_FieldScrollingActionInProgress==NO_VALUE){
 			Trampoline_VOID(4,TickBallCollision);
 			Trampoline_VOID(4,TickBallFlying);
@@ -357,7 +359,6 @@ void MainGameLoop(){
 // +++ Kick off +++
 void TickShowKickOff(){
 	if(g_MatchStatus==MATCH_KICK_OFF){
-		if(g_Timer==1){
 			V9990_PrintLayerAStringAtPos(12,18,"KICK OFF");
             PlayPCM(PCM_REFEREER);
 			PlayPCM(PCM_KICKOFF);
@@ -379,7 +380,6 @@ void TickShowKickOff(){
 			g_TimerActive=FALSE;
 			PlayVGM(VGM_MATCH);
             
-		}
 	}
     if(g_MatchStatus==MATCH_BEFORE_OFFSIDE){
          if(g_Timer >= 2) { 
@@ -1774,7 +1774,7 @@ void TickPlayerToOwnTarget(){
 
 		if(g_MatchStatus==MATCH_BEFORE_KICK_OFF && allPlayersInPosition && g_FieldScrollingActionInProgress==NO_VALUE){
      
-
+            g_Ball.Size=1;
 			VGM_Stop();
 			g_FieldScrollSpeed=FIELD_SCROLL_GAME_SPEED;
 			g_MatchStatus=MATCH_KICK_OFF;

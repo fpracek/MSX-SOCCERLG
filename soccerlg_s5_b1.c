@@ -1509,7 +1509,7 @@ void TeamVictory(u8 teamId) {
         if (timer > 1200) break;
     }
     
-    ShowMenu();
+    Trampoline_VOID(4,ShowMenu);
 }
 
 // +++ Get vertical offside +++

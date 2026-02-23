@@ -643,7 +643,8 @@ void TickTeamJoystick(u8 direction){
                     if (dx < 0) slidePose = PLAYER_POSE_TACKLE_FROM_DOWN_LEFT;  // DOWN-LEFT -> Slides towards Top-Right?
                     else        slidePose = PLAYER_POSE_TACKLE_FROM_DOWN_RIGHT; // DOWN-RIGHT -> Slides towards Top-Left?
                 }
-
+				PlayAyFx(AYFX_TACKLE);
+				
                 if (slidePose != 0) {
 					g_Players[playerId].PatternId = slidePose;
 				}
@@ -848,7 +849,7 @@ void PeopleMoving(bool isBasicMoving){
     }
     for (u8 y=yPosition;y<yPosition+2;y++){
 		for (u8 x=0;x<32;x++){
-			V9_Poke16(V9_CellAddrP1A(x,y), tileId);
+			V9_Poke16(V9_CellAddrP1B(x,y), tileId);
 		}
 	}
 }
