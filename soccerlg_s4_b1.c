@@ -15,7 +15,7 @@
 #include "pt3/pt3_player.h"
 #include "memory.h"
 #include "psg.h"
-#include "vgm/vgm_player.h"
+#include "libs/vgm_player.h"
 
 // ---------------------
 // *** TEAM PALETTES ***
@@ -197,7 +197,7 @@ u8 SelectTeam(u8 cursorPatternId, u8 excludeIndex) {
         oldDir = dir;
 
         if (trigger && !oldTrigger) {
-			PlayPcm(PCM_TEAM_SELECTION);
+            PlayAyFx(AYFX_TEAM_SELECTION);
 			return currentIdx;
         }
         oldTrigger = trigger;
@@ -220,43 +220,52 @@ void MenuSpriteBlinking(){
     V9_SetInterrupt(V9_INT_VBLANK);
     g_MatchStatus=MATCH_PRESENTATION;
     
+    g_TimerActive=TRUE;
     g_Timer=0;  
     while (g_Timer<=20)
     {
         ResetPlayersInfo();
     }
-  
+    g_TimerActive=FALSE;
 
 	V9_SetSpriteEnable(true);
 	
+    g_TimerActive=TRUE;
     g_Timer=0;  
     while (g_Timer<=20)
     {
             ResetPlayersInfo();
     }
+    g_TimerActive=FALSE;
 
 	V9_SetSpriteEnable(false);
 
+    g_TimerActive=TRUE;
     g_Timer=0;  
     while (g_Timer<=20)
     {
         ResetPlayersInfo();
     }
+    g_TimerActive=FALSE;
 	V9_SetSpriteEnable(true);
 
+    g_TimerActive=TRUE;
     g_Timer=0;  
     while (g_Timer<=20)
     {
         ResetPlayersInfo();
     }
+    g_TimerActive=FALSE;
 
 	V9_SetSpriteEnable(false);
 
+    g_TimerActive=TRUE;
     g_Timer=0;  
     while (g_Timer<=20)
     {
         ResetPlayersInfo();
     }
+    g_TimerActive=FALSE;
 	V9_SetSpriteEnable(true);
     g_MatchStatus=ms;
 
@@ -310,7 +319,6 @@ void ShowMenu(){
 	V9990_PrintLayerAStringAtPos(4,0,"    PLAYER TEAM SELECT");
     g_MatchStatus=MATCH_SHOW_MENU;
     g_Team1PaletteId = SelectTeam(SPRITE_PLAYER, NO_VALUE);
-	
 	
 	for(u8 y=g_TeamGrayPos[g_Team1PaletteId].y;y<g_TeamGrayPos[g_Team1PaletteId].y+9;y++){
 		for(u8 x=g_TeamGrayPos[g_Team1PaletteId].x;x<g_TeamGrayPos[g_Team1PaletteId].x+10;x++){
@@ -369,10 +377,7 @@ void ShowMenu(){
 		V9_SetDisplayEnable(FALSE);
 	}
     VGM_Stop();
-    PSG_Mute();
 	g_MatchStatus=MATCH_NOT_STARTED;
-
-
 
 	V9990_LoadP1LayerA();
 	V9990_LoadP1LayerB();
@@ -426,6 +431,7 @@ const u16* GetTeamPaletteById(u8 id){
 }
 // +++ Game start +++
 void GameStart(){
+	g_FirstKickOff=TRUE;
     g_PcmStartPlaying=FALSE;
     g_PmcSoundPlaying=NO_VALUE;
     g_PassTargetPlayer=NO_VALUE;
@@ -448,6 +454,7 @@ void GameStart(){
     Trampoline_VOID(3,InitPonPonGirls);
     V9_SetDisplayEnable(TRUE);
     V9_SetInterrupt(V9_INT_VBLANK);
+	PlayVGM(VGM_PUBLIC_PRESENTATION);
 }
 void PerformShot(u16 targetX, u16 targetY) {
     u8 fromId = g_Ball.PossessionPlayerId;
@@ -749,7 +756,7 @@ void BallInGoal(u8 teamScored){
 	}
 	ShowHeaderInfo();
     Trampoline_VOID(3,PutBallSprite);
-    PlayPcm(PCM_INGOAL);
+    PlayPCM(PCM_INGOAL);
     //PlayPT3Music(PT3_STADIUM);
 
 	g_MatchStatus=MATCH_AFTER_IN_GOAL;
@@ -763,7 +770,7 @@ void BallInGoal(u8 teamScored){
 void GoalKick(u8 teamId){
 	// Placeholder for Goal Kick Logic
 	V9990_PrintLayerAStringAtPos(10,18,"GOAL KICK");
-    PlayPcm(PCM_GOALKICK);
+    PlayPCM(PCM_GOALKICK);
 	g_MatchStatus=MATCH_BEFORE_GOAL_KICK;
 	g_RestartKickTeamId = teamId;
 	g_Timer = 0;
@@ -777,7 +784,7 @@ void BallThrowIn(u8 teamId){
 	u8 i; // C89 declaration
 	// Placeholder for Throw-in Logic
 	V9990_PrintLayerAStringAtPos(10,18,"THROW IN");
-    PlayPcm(PCM_THROWIN);
+    PlayPCM(PCM_THROWIN);
 	g_MatchStatus=MATCH_BEFORE_THROW_IN;
 	g_RestartKickTeamId = teamId;
 	g_Timer = 0;
@@ -1378,6 +1385,14 @@ char *GetNumberString(u16 value)
 }
 // +++ Show match header info +++
 void ShowHeaderInfo(){
+
+    //for (u8 x=0;x<64;x++){
+    //    V9_Poke16(V9_CellAddrP1A(x,0), 32);
+	//}
+    //
+    //PrintTeamName(0, g_Team1PaletteId);
+    //PrintTeamName(1, g_Team2PaletteId);
+    
 	u8 pos1 = (g_Team1Score >= 10) ? 4 : 5;
 	u8 pos2 = (g_Team2Score >= 10) ? 9 : 10;
     

@@ -14,9 +14,10 @@
 #include "input.h"
 #include "pcm/pcmenc.h"
 #include "memory.h"
-#include "vgm/vgm_player.h"
 #include "psg.h"
 #include "soccerlg_rawdef.h"
+#include "ayfx/ayfx_player.h"
+#include "libs/vgm_player.h"
 
 // ------------------
 // *** STRUCTURES ***
@@ -34,6 +35,8 @@ struct MusicEntry
 // -----------------
 
 bool 			g_VSynch;
+bool   			g_FirstKickOff;
+bool 			g_VgmPublicPresentationEnded;
 u8				g_FrameCounter;
 u8       		g_Timer;
 u8              g_FieldScrollingActionInProgress;
@@ -79,7 +82,9 @@ u8   			g_ponPonGirlsInitailized=FALSE;
 u8              g_SoundRequest=NO_VALUE;
 u16             g_ShotCursorX = 120;
 i8              g_ShotCursorDir = 2;
-
+u8              g_currentVGMPlayingSegment=NO_VALUE;
+u8				g_currentVGMPlayerSong;
+bool 			g_TimerActive = FALSE;
 // -----------------
 // *** CONSTANTS ***
 // -----------------
@@ -108,12 +113,13 @@ extern const unsigned char 	g_Data_PCM_InGoal_2[];							// Segment 47
 extern const unsigned char 	g_Data_PCM_InGoal_3[];							// Segment 48
 extern const unsigned char 	g_Data_PCM_ThrowIn[];							// Segment 49
 extern const unsigned char 	g_Data_PCM_GoalKick[];							// Segment 50
-extern const unsigned char  g_Data_PCM_TeamSelection[];						// Segment 51
+extern const unsigned char  g_Data_PCM_Refereer[];							// Segment 51
 extern const unsigned char  g_Data_Field_LayerB_Part1[16384];				// Segment 52
 extern const unsigned char  g_Data_Field_LayerB_Part2[16384];				// Segment 53
 extern const unsigned char  g_Data_Field_LayerB_Part3[16384];				// Segment 54
 extern const unsigned char  g_Data_Field_LayerB_Part4[15360];				// Segment 55
 extern const unsigned char  g_Data_Field_LayerB_Part5[16384];				// Segment 56
+extern const unsigned char  g_Data_AYFX_Bank[];								// Segment 57
 
 const TeamStats g_TeamStats[] = {
     { 3, 12, 5, 5, 14 }, // AUS (Standard)
@@ -126,8 +132,11 @@ const TeamStats g_TeamStats[] = {
 
 const struct MusicEntry g_MusicEntry[] =
 {
-	{ "Menu", 0x8000 + PSG_MENU_VGM_REL,       PSG_MENU_VGM_SEG },
-	{ "Match", 0x8000 + PSG_MATCH_VGM_REL,     PSG_MATCH_VGM_SEG }
+	{ "Menu", 0x8000 + VGM_MENU_VGM_REL,       VGM_MENU_VGM_SEG },
+	{ "Players presentation", 0x8000 + VGM_PLAYERS_PRESENTATION_VGM_REL,     VGM_PLAYERS_PRESENTATION_VGM_SEG },
+	{ "Game melody", 0x8000 + VGM_GAME_MELODY_VGM_REL,     VGM_GAME_MELODY_VGM_SEG },
+	{ "Public goal", 0x8000 + VGM_PUBLIC_GOAL_VGM_REL,     VGM_PUBLIC_GOAL_VGM_SEG },
+	{ "Public presentation", 0x8000 + VGM_PUBLIC_PRESENTATION_VGM_REL,     VGM_PUBLIC_PRESENTATION_VGM_SEG }
 };
 
 // -----------------------------
@@ -202,7 +211,7 @@ bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
 // *** PCM ***
 // -----------
 
-void PlayPcm(u8 id){
+void PlayPCM(u8 id){
 	u8 currentSegment = GET_BANK_SEGMENT(1);
 	switch(id){
 		case PCM_CORNERKICK:
@@ -212,9 +221,9 @@ void PlayPcm(u8 id){
 			VGM_Resume();
 			break;
 		case PCM_KICKOFF:
+			VGM_Stop();
 			SET_BANK_SEGMENT(1, 45);
 			PCM_Play_11K((u16)g_Data_PCM_KickOff);
-			PlayVGM(VGM_MATCH);
 			break;
 		case PCM_INGOAL:
 			VGM_Pause();
@@ -239,11 +248,10 @@ void PlayPcm(u8 id){
 			PCM_Play_11K((u16)g_Data_PCM_GoalKick);
 			VGM_Resume();
 			break;
-		case PCM_TEAM_SELECTION:
+		case PCM_REFEREER:
             VGM_Pause();
 			SET_BANK_SEGMENT(1, 51);
-			PCM_Play_11K((u16)g_Data_PCM_TeamSelection);
-            VGM_Resume();
+			PCM_Play_11K((u16)g_Data_PCM_Refereer);
 			break;	
 	}
 	SET_BANK_SEGMENT(1, currentSegment);
@@ -254,6 +262,12 @@ void PlayPcm(u8 id){
 // *** AY ***
 // -----------
 void PlayAyFx(u8 id){
+	ayFX_Mute();
+	ayFX_SetChannel(PSG_CHANNEL_C);
+	u8 currentSegment = GET_BANK_SEGMENT(1);
+	SET_BANK_SEGMENT(1, 57);
+	ayFX_PlayBank(id,0);
+	SET_BANK_SEGMENT(1, currentSegment);
 
 }
 
@@ -263,12 +277,36 @@ void PlayAyFx(u8 id){
 
 // +++ Play VGM +++
 void PlayVGM(u8 vgmId){
+	
+	
+	g_currentVGMPlayerSong=vgmId;
 	u8 currentSegment = GET_BANK_SEGMENT(1);
-	SET_BANK_SEGMENT(1, g_MusicEntry[vgmId].Segment);
-	VGM_Play((void*)g_MusicEntry[vgmId].Data,TRUE);
+	g_currentVGMPlayingSegment=g_MusicEntry[vgmId].Segment;
+	SET_BANK_SEGMENT(1, g_currentVGMPlayingSegment);
+	VGM_Play((void*)g_MusicEntry[vgmId].Data,vgmId!=VGM_PLAYERS_PRESENTATION && vgmId!=VGM_PUBLIC_PRESENTATION);
 	SET_BANK_SEGMENT(1, currentSegment);
+	VGM_Resume();
 }
+bool VGMNotification(u8 id)
+{
+	__asm di __endasm;
+	switch (id)
+	{
+	case 0x00: // End of data segment
+		g_currentVGMPlayingSegment++;
+		break;
 
+	case 0x01: // Reach loop marker
+		g_currentVGMPlayingSegment=g_MusicEntry[g_currentVGMPlayerSong].Segment;
+		break;
+	
+	case 0xFF: // Jump to loop marker
+		g_VgmPublicPresentationEnded=TRUE;
+		break;
+	}
+	__asm ei __endasm;
+	return TRUE;
+}
 // ---------------------
 // *** MSX VDP FONTS ***
 // ---------------------
@@ -284,6 +322,17 @@ void LoadMsxVdpFonts() {
 // *** V9990 ***
 // -------------
 
+// +++ Wait V9990 synch +++
+void V9990_WaitSynch()
+{
+	while(!g_VSynch) {}
+	g_VSynch = FALSE;
+	g_FrameCounter++;
+	if(g_FrameCounter==60){
+		g_FrameCounter=0;
+	}
+
+}
 void V9990_LoadButtonsImageData(){
 		u8 currentSegment = GET_BANK_SEGMENT(1);
 		SET_BANK_SEGMENT(1, 42); 
@@ -371,24 +420,6 @@ void V9990_PrintLayerAStringAtPos(u8 x, u8 y, const c8* str)
 	}
 		
 }
-// +++ Wait V9990 synch +++
-void V9990_WaitSynch()
-{
-	while(!g_VSynch) {}
-	g_VSynch = FALSE;
-	g_FrameCounter++;
-	if(g_FrameCounter==60){
-		g_FrameCounter=0;
-	}
-	if(g_MatchStatus==MATCH_SHOW_MENU){
-		    u8 currentSegment = GET_BANK_SEGMENT(1);
-			SET_BANK_SEGMENT(1, PSG_MENU_VGM_SEG);
-			VGM_Decode();
-			PSG_Apply();
-			SET_BANK_SEGMENT(1, currentSegment);
-        return;
-    }
-}
 // +++ Clear text +++
 void V9990_ClearTextFromLayerA(u8 x, u8 y, u8 length){
 	for(u8 i=0;i<length;i++){
@@ -398,14 +429,14 @@ void V9990_ClearTextFromLayerA(u8 x, u8 y, u8 length){
 }
 // +++ VBlank interrupt +++
 void V9_InterruptVBlank(){
-
-    if(g_MatchStatus==MATCH_PRESENTATION){
-        g_Timer++;
-        return;
-    }
-	
-   
 	g_VSynch = TRUE;
+	PlaySounds();
+	
+
+    g_Timer++;
+
+   
+	
 	if (g_FieldScrollingActionInProgress != NO_VALUE) {
 		Trampoline_VOID(2,TickGameFieldScrolling);
 	}
@@ -439,12 +470,27 @@ const TeamStats* GetTeamStats(u8 teamId) {
     if (teamId > 5) return &g_TeamStats[0];
     return &g_TeamStats[teamId];
 }
-
+void PlaySounds(){
+	if(g_currentVGMPlayingSegment!=NO_VALUE){
+		u8 currentSegment = GET_BANK_SEGMENT(1);
+		SET_BANK_SEGMENT(1, g_currentVGMPlayingSegment);
+		VGM_Decode();
+		SET_BANK_SEGMENT(1, 57);
+		ayFX_Update();
+		PSG_Apply();
+		SET_BANK_SEGMENT(1, currentSegment);
+	}
+}
 // ------------
 // *** MAIN ***
 // ------------
 void main(){
 	Bios_SetHookDirectCallback(H_KEYI, InterruptHook);
 	Bios_ClearHook(H_TIMI);
+	VGM_SetNotifyCB(VGMNotification);
+	SET_BANK_SEGMENT(1,57);
+	ayFX_InitBank(g_Data_AYFX_Bank);
+	ayFX_SetChannel(PSG_CHANNEL_C);
+	ayFX_SetMode(AYFX_MODE_FIXED);
 	Trampoline_VOID(2,MainSub);
 }

@@ -15,7 +15,7 @@
 #include "pt3/pt3_player.h"
 #include "memory.h"
 #include "soccerlg_rawdef.h"
-#include "vgm/vgm_player.h"
+#include "libs/vgm_player.h"
 
 // -----------------
 // *** FUNCTIONS ***
@@ -130,10 +130,12 @@ void LoadPresentation(){
     V9_SetDisplayEnable(TRUE);
 	V9_SetInterruptLine(71);
     V9_SetInterrupt(V9_INT_VBLANK);
+	g_TimerActive=TRUE;
     while (g_Timer!=200)
     {
         
     }
+	g_TimerActive=FALSE;
     g_MatchStatus=MATCH_NOT_STARTED;
    //////// V9_SetInterrupt(V9_INT_NONE);
     V9_SetDisplayEnable(FALSE);
@@ -221,11 +223,11 @@ void MainSub(){
 	
     V9_SetInterrupt(V9_INT_NONE);
 
+
 	LoadPresentation();
 	Trampoline_VOID(3,V9990_InitMenuLayers);
 	PlayVGM(VGM_MENU);
 	Trampoline_VOID(4,ShowMenu);
-	VGM_Stop();
 	MainGameLoop();
 	V9_SetPort(V9_P15, 0x10);	
 } 
@@ -236,16 +238,49 @@ void MainGameLoop(){
 
 	for(;;){
 		V9990_WaitSynch();
+		
 		if(g_PcmStartPlaying){
 			g_PcmStartPlaying=false;
-			PlayPcm(g_PmcSoundPlaying);
+			PlayPCM(g_PmcSoundPlaying);
 		}
 
 		if(g_MatchStatus==MATCH_NOT_STARTED && g_FieldScrollingActionInProgress==NO_VALUE && g_ActiveFieldZone==FIELD_CENTRAL_ZONE){
+			
 			g_MatchStatus=MATCH_BEFORE_KICK_OFF;
-			for(u8 i=0;i<15;i++){
-				Trampoline_VOID_P1(4,SetPlayerTarget,i);
+            if(g_FirstKickOff){
+                g_FirstKickOff=FALSE;
+                g_Timer=0;
+                g_VgmPublicPresentationEnded=FALSE;
+                //DEBUG_LOGNUM("\nzzz",g_VgmPublicPresentationEnded);
+            
+                while(!g_VgmPublicPresentationEnded){
+                     
+                  //No move this ouside of the loop (without it the wait loop doesn't work)
+                }
+                VGM_Stop();
+            }
+            
+
+			PlayVGM(VGM_PLAYERS_PRESENTATION);
+            g_Timer=0;
+
+            while (g_Timer!=45)
+            {
+                for(u8 i=0;i<15;i++){
+				    Trampoline_VOID_P1(4,SetPlayerTarget,i);
+			    }   
+                  //No move this ouside of the loop (without it the wait loop doesn't work)
+            }
+
+			g_Timer=0;
+			
+
+		}
+		if(g_MatchStatus==MATCH_NOT_STARTED){
+			if(g_currentVGMPlayingSegment==VGM_PLAYERS_PRESENTATION_VGM_SEG && g_TimerActive && g_Timer<30){
+				continue;
 			}
+			
 		}
         TickCornerKick(); 
         if(g_MatchStatus == MATCH_BEFORE_GOAL_KICK){
@@ -254,11 +289,11 @@ void MainGameLoop(){
         TickThrowIn();
 
         Trampoline_VOID(3,TickPonPonGirlsAnimation);
-
+		
 		TickPlayerToOwnTarget();
         
         if (g_SoundRequest != NO_VALUE) {
-            PlayPcm(g_SoundRequest);
+            PlayPCM(g_SoundRequest);
             g_SoundRequest = NO_VALUE;
         }
 		Trampoline_VOID(3,TickGoalCelebration);
@@ -324,12 +359,12 @@ void TickShowKickOff(){
 	if(g_MatchStatus==MATCH_KICK_OFF){
 		if(g_Timer==1){
 			V9990_PrintLayerAStringAtPos(12,18,"KICK OFF");
-            g_PmcSoundPlaying=PCM_KICKOFF;
-            g_PcmStartPlaying=TRUE;
-			g_Timer=2;
-		}
-		if(g_Timer==3){
-            g_PmcSoundPlaying=NO_VALUE;
+            PlayPCM(PCM_REFEREER);
+			PlayPCM(PCM_KICKOFF);
+			
+            //g_PmcSoundPlaying=PCM_KICKOFF;
+            //g_PcmStartPlaying=TRUE;
+
 			V9990_ClearTextFromLayerA(12,18,9);
 			g_Timer=NO_VALUE;
 			u8 playerId=NO_VALUE;
@@ -341,6 +376,9 @@ void TickShowKickOff(){
 			}
 			PutBallOnPlayerFeet(playerId);
 			g_MatchStatus=MATCH_IN_ACTION;
+			g_TimerActive=FALSE;
+			PlayVGM(VGM_MATCH);
+            
 		}
 	}
     if(g_MatchStatus==MATCH_BEFORE_OFFSIDE){
@@ -1676,7 +1714,6 @@ void TickPlayerToOwnTarget(){
             }
 
 			if (playerInPosition) {
-                // Stop animation when in position (Fix Moonwalking)
 				if (g_MatchStatus == MATCH_BEFORE_CORNER_KICK || g_MatchStatus == MATCH_BEFORE_GOAL_KICK || 
                     g_MatchStatus == MATCH_BEFORE_OFFSIDE || g_MatchStatus == MATCH_BEFORE_THROW_IN) {
 					if (g_Players[i].Status != PLAYER_STATUS_POSITIONED) {
@@ -1715,7 +1752,6 @@ void TickPlayerToOwnTarget(){
 					
 					if(g_Players[i].TeamId!=REFEREE && g_Players[i].PatternId!=PLAYER_POSE_BACK && g_Players[i].PatternId!=PLAYER_POSE_FRONT){
 						g_Players[i].Status=PLAYER_STATUS_POSITIONED;
-						// IF SCORING PLAYER, DON'T OVERRIDE PATTERN HERE (Handled in UpdatePlayerPatternByDirection)
 						if (i != g_GoalScorerId) {
 							if(g_Players[i].TeamId==TEAM_1){
 								g_Players[i].PatternId=PLAYER_POSE_BACK;
@@ -1726,9 +1762,6 @@ void TickPlayerToOwnTarget(){
 								g_Players[i].Direction=DIRECTION_DOWN;
 							}
 						} else {
-							// Ensure scorer faces correct way eventually? 
-							// Logic in UpdatePlayerPattern handles animation.
-							// But when they STOP moving (reach target), we need to reset them to standard stance.
 							if(g_Players[i].TeamId==TEAM_1) g_Players[i].Direction=DIRECTION_UP;
 							else g_Players[i].Direction=DIRECTION_DOWN;
 						}
@@ -1740,11 +1773,15 @@ void TickPlayerToOwnTarget(){
 		}
 
 		if(g_MatchStatus==MATCH_BEFORE_KICK_OFF && allPlayersInPosition && g_FieldScrollingActionInProgress==NO_VALUE){
+     
+
+			VGM_Stop();
 			g_FieldScrollSpeed=FIELD_SCROLL_GAME_SPEED;
 			g_MatchStatus=MATCH_KICK_OFF;
 			
 			g_Timer=0;
-			g_GoalScorerId = NO_VALUE; // Reset scorer
+			g_TimerActive=TRUE;
+			g_GoalScorerId = NO_VALUE; 
 		}
 		
 	}

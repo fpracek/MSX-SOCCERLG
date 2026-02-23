@@ -22,7 +22,7 @@
 	.globl _GetClosestPlayerToBall
 	.globl _PlayAyFx
 	.globl _V9990_ClearTextFromLayerA
-	.globl _PlayPcm
+	.globl _PlayPCM
 	.globl _Trampoline_U8_P1
 	.globl _Trampoline_U8_P2
 	.globl _Trampoline_VOID_16_P2
@@ -337,7 +337,7 @@ _g_LOGOPR	=	0xfb02
 _g_GRPACX	=	0xfcb7
 _g_GRPACY	=	0xfcb9
 _g_SLTSL	=	0xffff
-_PutBallSprite_s_StopCooldown_65538_1212:
+_PutBallSprite_s_StopCooldown_65538_1213:
 	.ds 1
 ;--------------------------------------------------------
 ; ram data
@@ -355,7 +355,7 @@ _PutBallSprite_s_StopCooldown_65538_1212:
 	.area _GSFINAL
 	.area _GSINIT
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:231: static u8 s_StopCooldown = 0;
-	ld	iy, #_PutBallSprite_s_StopCooldown_65538_1212
+	ld	iy, #_PutBallSprite_s_StopCooldown_65538_1213
 	ld	0 (iy), #0x00
 ;--------------------------------------------------------
 ; Home
@@ -1018,22 +1018,22 @@ _TickGoalCelebration::
 	ld	(bc), a
 00112$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:149: i8 dy = k_CelebDY[dir];
-	ld	a, #<(_TickGoalCelebration_k_CelebDY_131073_1184)
+	ld	a, #<(_TickGoalCelebration_k_CelebDY_131073_1185)
 	add	a, -2 (ix)
 	ld	l, a
 ;	spillPairReg hl
 ;	spillPairReg hl
-	ld	a, #>(_TickGoalCelebration_k_CelebDY_131073_1184)
+	ld	a, #>(_TickGoalCelebration_k_CelebDY_131073_1185)
 	adc	a, #0x00
 	ld	h, a
 	ld	c, (hl)
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:150: i8 dx = k_CelebDX[dir];
-	ld	a, #<(_TickGoalCelebration_k_CelebDX_131073_1184)
+	ld	a, #<(_TickGoalCelebration_k_CelebDX_131073_1185)
 	add	a, -2 (ix)
 	ld	l, a
 ;	spillPairReg hl
 ;	spillPairReg hl
-	ld	a, #>(_TickGoalCelebration_k_CelebDX_131073_1184)
+	ld	a, #>(_TickGoalCelebration_k_CelebDX_131073_1185)
 	adc	a, #0x00
 	ld	h, a
 	ld	b, (hl)
@@ -1444,7 +1444,7 @@ _TickGoalCelebration::
 	ld	sp, ix
 	pop	ix
 	ret
-_TickGoalCelebration_k_CelebDX_131073_1184:
+_TickGoalCelebration_k_CelebDX_131073_1185:
 	.db #0x00	;  0
 	.db #0x00	;  0
 	.db #0x01	;  1
@@ -1454,7 +1454,7 @@ _TickGoalCelebration_k_CelebDX_131073_1184:
 	.db #0xff	; -1
 	.db #0xff	; -1
 	.db #0xff	; -1
-_TickGoalCelebration_k_CelebDY_131073_1184:
+_TickGoalCelebration_k_CelebDY_131073_1185:
 	.db #0x00	;  0
 	.db #0xff	; -1
 	.db #0xff	; -1
@@ -1605,18 +1605,18 @@ _PutBallSprite::
 	jr	Z, 00110$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:239: s_StopCooldown = 15; // Keep animation active for ~1/4 sec after last move
 	ld	a, #0x0f
-	ld	(#_PutBallSprite_s_StopCooldown_65538_1212), a
+	ld	(#_PutBallSprite_s_StopCooldown_65538_1213), a
 	jp	00111$
 00110$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:241: if (s_StopCooldown > 0) s_StopCooldown--;
-	ld	a, (_PutBallSprite_s_StopCooldown_65538_1212+0)
+	ld	a, (_PutBallSprite_s_StopCooldown_65538_1213+0)
 	or	a, a
 	jr	Z, 00111$
-	ld	iy, #_PutBallSprite_s_StopCooldown_65538_1212
+	ld	iy, #_PutBallSprite_s_StopCooldown_65538_1213
 	dec	0 (iy)
 00111$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:244: bool isAnimating = (s_StopCooldown > 0);
-	ld	a, (_PutBallSprite_s_StopCooldown_65538_1212+0)
+	ld	a, (_PutBallSprite_s_StopCooldown_65538_1213+0)
 	or	a, a
 	ld	a, #0x01
 	jr	NZ, 00120$
@@ -1649,7 +1649,7 @@ _PutBallSprite::
 00125$:
 	add	hl, de
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:256: attr.Pattern = k_BallPatterns[idx & 7];
-	ld	de, #_PutBallSprite_k_BallPatterns_65539_1215+0
+	ld	de, #_PutBallSprite_k_BallPatterns_65539_1216+0
 	ld	a, l
 ;	spillPairReg hl
 ;	spillPairReg hl
@@ -1711,7 +1711,7 @@ _PutBallSprite::
 	ld	sp, ix
 	pop	ix
 	ret
-_PutBallSprite_k_BallPatterns_65539_1215:
+_PutBallSprite_k_BallPatterns_65539_1216:
 	.db #0x39	; 57	'9'
 	.db #0x3a	; 58
 	.db #0x3b	; 59
@@ -3571,6 +3571,7 @@ _TickTeamJoystick::
 	ld	a, (bc)
 	dec	a
 	jp	NZ,00259$
+	ld	a, #0x05
 	call	_PlayAyFx
 	jp	00259$
 00257$:
@@ -3738,7 +3739,7 @@ _TickTeamJoystick::
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-	ld	de, #_TickTeamJoystick_k_MoveDX_131075_1285+0
+	ld	de, #_TickTeamJoystick_k_MoveDX_131075_1286+0
 	ld	l, -1 (ix)
 	ld	h, #0x00
 	add	hl, de
@@ -3764,7 +3765,7 @@ _TickTeamJoystick::
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-	ld	de, #_TickTeamJoystick_k_MoveDY_131075_1285+0
+	ld	de, #_TickTeamJoystick_k_MoveDY_131075_1286+0
 	ld	l, -1 (ix)
 	ld	h, #0x00
 	add	hl, de
@@ -3920,7 +3921,7 @@ _TickTeamJoystick::
 	ld	sp, ix
 	pop	ix
 	ret
-_TickTeamJoystick_k_MoveDX_131075_1285:
+_TickTeamJoystick_k_MoveDX_131075_1286:
 	.db #0x00	;  0
 	.db #0x00	;  0
 	.db #0x02	;  2
@@ -3930,7 +3931,7 @@ _TickTeamJoystick_k_MoveDX_131075_1285:
 	.db #0xfe	; -2
 	.db #0xfe	; -2
 	.db #0xfe	; -2
-_TickTeamJoystick_k_MoveDY_131075_1285:
+_TickTeamJoystick_k_MoveDY_131075_1286:
 	.db #0x00	;  0
 	.db #0xfe	; -2
 	.db #0xfe	; -2
@@ -3960,9 +3961,9 @@ _CornerKick::
 ;	spillPairReg hl
 	ld	a, #0x0a
 	call	_V9990_PrintLayerAStringAtPos
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:702: PlayPcm(PCM_CORNERKICK);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:702: PlayPCM(PCM_CORNERKICK);
 	xor	a, a
-	call	_PlayPcm
+	call	_PlayPCM
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:703: g_MatchStatus=MATCH_BEFORE_CORNER_KICK;
 	ld	hl, #_g_MatchStatus
 	ld	(hl), #0x02

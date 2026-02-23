@@ -124,17 +124,28 @@ extern u8   			g_ponPonGirlsInitailized;
 extern u8               g_SoundRequest;
 extern u16              g_ShotCursorX;
 extern i8               g_ShotCursorDir;
+extern u8				g_currentVGMPlayerSong;
+extern bool				g_TimerActive;
+extern u8				g_currentVGMPlayingSegment;
+extern bool   			g_FirstKickOff;
+extern bool 			g_VgmPublicPresentationEnded;
 
 // ---------------
 // *** DEFINES ***
 // ---------------
 
 #define VGM_MENU                            0
-#define VGM_MATCH                           1
+#define VGM_PLAYERS_PRESENTATION            1
+#define VGM_MATCH                           2
+#define VGM_PUBLIC_GOAL                     3
+#define VGM_PUBLIC_PRESENTATION             4
 
-#define AYFX_BALL							0
+#define AYFX_TEAM_SELECTION					6
+#define AYFX_BALL							5
+#define AYFX_BALL_ON_GOALKEEPER             3
+#define AYFX_TACKLE				            1
 
-#define SPRITE_BALL	11
+#define SPRITE_BALL							11
 
 #define MENU_POS_1							0
 #define MENU_POS_2							1
@@ -153,7 +164,7 @@ extern i8               g_ShotCursorDir;
 #define PCM_INGOAL							2
 #define PCM_THROWIN							3
 #define PCM_GOALKICK						4
-#define PCM_TEAM_SELECTION					5
+#define PCM_REFEREER						5
 
 #define GOAL_X_MIN                          96
 #define GOAL_X_MAX                          144
@@ -362,6 +373,7 @@ extern i8               g_ShotCursorDir;
 
 // +++ SEGMENT 0 +++
 void main();
+void PlaySounds();
 void V9990_WaitSynch();
 void LoadMsxVdpFonts();
 void V9990_LoadImagePresentationData();
@@ -380,12 +392,13 @@ bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1);
 u8 Trampoline_U8_P2(u8 bank, u8 (*func)(u8, u8), u8 p1, u8 p2);
 u8 Trampoline_U8_P1(u8 bank, u8 (*func)(u8), u8 p1);
 void PlayVGM(u8 vgmId);
-void PlayPcm(u8 id);
+void PlayPCM(u8 id);
 void V9990_ClearTextFromLayerA(u8 x, u8 y, u8 length);
 const TeamStats* GetTeamStats(u8 teamId);
 void PlayAyFx(u8 id);
 i32 Math_Abs32(i32 v);
 void Trampoline_VOID_P2(u8 bank, void (*func)(u8, bool), u8 p1, bool p2);
+bool VGMNotification(u8 id);
 
 // +++ SEGMENT 2 +++
 u8 GetClosestPlayerToBall(u8 teamId, u8 excludePlayerId);

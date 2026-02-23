@@ -699,7 +699,7 @@ void TickTeamJoystick(u8 direction){
 void CornerKick(u8 teamId){
 	// Placeholder for Corner Kick Logic
 	V9990_PrintLayerAStringAtPos(10,12,"CORNER KICK");
-    PlayPcm(PCM_CORNERKICK);
+    PlayPCM(PCM_CORNERKICK);
 	g_MatchStatus=MATCH_BEFORE_CORNER_KICK;
 	g_RestartKickTeamId = teamId;
 	g_CornerKickTargetId = NO_VALUE;

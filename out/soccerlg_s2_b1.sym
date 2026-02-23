@@ -8,71 +8,71 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     _DEBUG_INIT                                                     ******** GX
-  7 _EnforcePenaltyBoxRestriction                                   00000755 GR
-  7 _GetClosestPlayerToBall                                         00000862 GR
+  7 _EnforcePenaltyBoxRestriction                                   000007A4 GR
+  7 _GetClosestPlayerToBall                                         000008B1 GR
   7 _GetJoystickDirection                                           00000017 GR
-  7 _GetNoMovingPlayerPatternId                                     00000ECA GR
-  7 _GetPatternIdByPoseAndDirection                                 00003E43 GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1651           00003E87 R
-  7 _GetPlayerIdByRole                                              00000807 GR
+  7 _GetNoMovingPlayerPatternId                                     00000F19 GR
+  7 _GetPatternIdByPoseAndDirection                                 00003E9C GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1658           00003EE0 R
+  7 _GetPlayerIdByRole                                              00000856 GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalkeeperWithBall                                             00002300 GR
+  7 _GoalkeeperWithBall                                             0000234F GR
   7 _InitVariables                                                  00000117 GR
-  7 _IsJoystickTriggerPressed                                       000018F6 GR
-  7 _IsOffside                                                      00001CDB GR
+  7 _IsJoystickTriggerPressed                                       00001945 GR
+  7 _IsOffside                                                      00001D2A GR
   7 _IsTeamJoystickTriggerPressed                                   00000000 GR
     _Joystick_Read                                                  ******** GX
     _Keyboard_IsKeyPressed                                          ******** GX
     _LoadMsxVdpFonts                                                ******** GX
   7 _LoadPresentation                                               00000136 GR
-  7 _MainGameLoop                                                   000003F6 GR
-  7 _MainSub                                                        000002C4 GR
-  7 _PerformPass                                                    0000190D GR
+  7 _MainGameLoop                                                   000003FD GR
+  7 _MainSub                                                        000002CE GR
+  7 _PerformPass                                                    0000195C GR
     _PlayAyFx                                                       ******** GX
-    _PlayPcm                                                        ******** GX
+    _PlayPCM                                                        ******** GX
     _PlayVGM                                                        ******** GX
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
-  7 _PutBallOnPlayerFeet                                            000009C3 GR
-  7 _PutPlayerSprite                                                00003A2F GR
+  7 _PutBallOnPlayerFeet                                            00000A12 GR
+  7 _PutPlayerSprite                                                00003A88 GR
     _PutPonPonGirlSprite                                            ******** GX
-  7 _SetPlayerBallPossession                                        00000985 GR
+  7 _SetPlayerBallPossession                                        000009D4 GR
     _SetPlayerTarget                                                ******** GX
     _ShowMenu                                                       ******** GX
     _TickAI                                                         ******** GX
-  7 _TickActiveFieldZone                                            00003DD6 GR
+  7 _TickActiveFieldZone                                            00003E2F GR
     _TickBallCollision                                              ******** GX
     _TickBallFlying                                                 ******** GX
     _TickCheckBallBoundaries                                        ******** GX
-  7 _TickCornerKick                                                 00000F22 GR
-  1 _TickCornerKick_joyMoved_131078_1409                            00000002 R
-  1 _TickCornerKick_s_ForceKickTimer_65537_1376                     00000000 R
-  1 _TickCornerKick_t1Latched_131079_1414                           00000003 R
-  7 _TickGameFieldScrolling                                         000001B3 GR
+  7 _TickCornerKick                                                 00000F71 GR
+  1 _TickCornerKick_joyMoved_131078_1416                            00000002 R
+  1 _TickCornerKick_s_ForceKickTimer_65537_1383                     00000000 R
+  1 _TickCornerKick_t1Latched_131079_1421                           00000003 R
+  7 _TickGameFieldScrolling                                         000001BD GR
     _TickGoalCelebration                                            ******** GX
-  7 _TickGoalKick                                                   00001DD2 GR
+  7 _TickGoalKick                                                   00001E21 GR
     _TickGoalkeeperAnimation                                        ******** GX
-  7 _TickPlayerToOwnTarget                                          00003175 GR
-  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1554                 00000008 R
+  7 _TickPlayerToOwnTarget                                          000031C4 GR
+  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1561                 00000008 R
     _TickPonPonGirlsAnimation                                       ******** GX
-  7 _TickShotCursor                                                 00000654 GR
-  7 _TickShowKickOff                                                000005AF GR
+  7 _TickShotCursor                                                 000006A3 GR
+  7 _TickShowKickOff                                                00000605 GR
     _TickTeamJoystick                                               ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  7 _TickThrowIn                                                    00002509 GR
-  1 _TickThrowIn_s_ForceThrowTimer_65537_1492                       00000006 R
-  1 _TickThrowIn_s_JoyMoved_65537_1492                              00000005 R
-  1 _TickThrowIn_s_ThrowTargetId_65537_1492                         00000004 R
+  7 _TickThrowIn                                                    00002558 GR
+  1 _TickThrowIn_s_ForceThrowTimer_65537_1499                       00000006 R
+  1 _TickThrowIn_s_JoyMoved_65537_1499                              00000005 R
+  1 _TickThrowIn_s_ThrowTargetId_65537_1499                         00000004 R
     _TickUpdateTime                                                 ******** GX
     _Trampoline_U8                                                  ******** GX
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 00003D0F GR
+  7 _UpdatePlayerPatternByDirection                                 00003D68 GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -94,12 +94,12 @@ Symbol Table
     _VDP_RegWriteBakMask                                            ******** GX
     _VDP_SetMode                                                    ******** GX
     _VGM_Stop                                                       ******** GX
-  7 ___str_0                                                        0000037D R
-  7 ___str_1                                                        0000038E R
-  7 ___str_2                                                        000003B1 R
-  7 ___str_3                                                        000003C3 R
-  7 ___str_4                                                        000003D0 R
-  7 ___str_5                                                        0000064B R
+  7 ___str_0                                                        00000384 R
+  7 ___str_1                                                        00000395 R
+  7 ___str_2                                                        000003B8 R
+  7 ___str_3                                                        000003CA R
+  7 ___str_4                                                        000003D7 R
+  7 ___str_5                                                        0000069A R
     __modsint                                                       ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
@@ -169,6 +169,7 @@ Symbol Table
     _g_FieldCurrentYPosition                                        ******** GX
     _g_FieldScrollSpeed                                             ******** GX
     _g_FieldScrollingActionInProgress                               ******** GX
+    _g_FirstKickOff                                                 ******** GX
     _g_FrameCounter                                                 ******** GX
     _g_GETPNT                                                   =   0000F3FA G
     _g_GRPACX                                                   =   0000FCB7 G
@@ -177,12 +178,12 @@ Symbol Table
     _g_GRPCGP                                                   =   0000F3CB G
     _g_GRPCOL                                                   =   0000F3C9 G
     _g_GRPHED                                                   =   0000FCA6 G
-    _g_GRPNAM                                                   =   0000F3C7 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_GRPNAM                                                   =   0000F3C7 G
     _g_GRPPAT                                                   =   0000F3CF G
     _g_GXPOS                                                    =   0000FCB3 G
     _g_GYPOS                                                    =   0000FCB5 G
@@ -237,12 +238,12 @@ Symbol Table
     _g_MSXMusic_DataPort                                        =   0000007D 
     _g_MSXMusic_IndexPort                                       =   0000007C 
     _g_MSXVER                                                   =   0000002D G
-    _g_MUSICF                                                   =   0000FB3F G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_MUSICF                                                   =   0000FB3F G
     _g_MatchStatus                                                  ******** GX
     _g_NEWKEY                                                   =   0000FBE5 G
     _g_NORUSE                                                   =   0000FAFD G
@@ -297,12 +298,12 @@ Symbol Table
     _g_RG18SAV                                                  =   0000FFF1 G
     _g_RG19SAV                                                  =   0000FFF2 G
     _g_RG1SAV                                                   =   0000F3E0 G
-    _g_RG20SAV                                                  =   0000FFF3 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_RG20SAV                                                  =   0000FFF3 G
     _g_RG21SAV                                                  =   0000FFF4 G
     _g_RG22SAV                                                  =   0000FFF5 G
     _g_RG23SAV                                                  =   0000FFF6 G
@@ -357,14 +358,15 @@ Symbol Table
     _g_TXTNAM                                                   =   0000F3B3 G
     _g_TXTPAT                                                   =   0000F3BB G
     _g_Team1ActivePlayer                                            ******** GX
-    _g_Team2ActivePlayer                                            ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_Team2ActivePlayer                                            ******** GX
     _g_ThrowInPlayerId                                              ******** GX
     _g_Timer                                                        ******** GX
+    _g_TimerActive                                                  ******** GX
     _g_USRTAB                                                   =   0000F39A G
     _g_V9_CmdDataPort                                           =   00000062 
     _g_V9_IntFlagPort                                           =   00000066 
@@ -394,11 +396,12 @@ Symbol Table
     _g_VOICBQ                                                   =   0000F9F5 G
     _g_VOICCQ                                                   =   0000FA75 G
     _g_VOICEN                                                   =   0000FB38 G
+    _g_VgmPublicPresentationEnded                                   ******** GX
     _g_WINWID                                                   =   0000FCA5 G
     _g_WRPRIM                                                   =   0000F385 G
     _g_XSAVE                                                    =   0000FAFE G
     _g_YSAVE                                                    =   0000FB00 G
-
+    _g_currentVGMPlayingSegment                                     ******** GX
 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
 Hexadecimal [32-Bits]
@@ -412,7 +415,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       31   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     3E99   flags    0
+   7 _SEG2                                      size     3EF2   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

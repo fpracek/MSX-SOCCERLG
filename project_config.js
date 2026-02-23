@@ -27,10 +27,10 @@ ProjModules = [ ProjName ];
 // ProjSegments = "";
 
 //-- List of library modules to build (array)
-LibModules = [ "v9990", "system", "input", "vdp", "psg", "print", "memory", "debug", "math", "pcm/pcmenc", "vgm/vgm_player" ];
+LibModules = [ "v9990", "system", "input", "vdp", "psg", "print", "memory", "debug", "math", "pcm/pcmenc", "ayfx/ayfx_player" ];
 
 //-- Additional sources to be compiled and linked with the project (array)
-// AddSources = [];
+AddSources = [ "libs/vgm_player.c" ];
 
 //-- Target MSX machine version (string)
 //   - 1        MSX1
@@ -104,8 +104,11 @@ BankedCall = true;
 
 //-- List of raw data files to be added to final binary (array). Each entry must be in the following format: { offset:0x0000, file:"myfile.bin" }
 RawFiles = [
-    { segment: 60, file: "vgm/psg_menu.vgm"},
-    { segment: 61, file: "vgm/psg_match.vgm"}
+    { segment:70, file:"vgm/vgm_menu.vgm" },
+    { segment:90, file:"vgm/vgm_players_presentation.vgm" },
+    { segment:95, file:"vgm/vgm_game_melody.vgm" },
+    { segment:100, file:"vgm/vgm_public_goal.vgm" },
+    { segment:104, file:"vgm/vgm_public_presentation.vgm" }
 ];
 
 //-- Size of the final disk (.DSK file). Can be "360K" or "720K" (string)
