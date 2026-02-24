@@ -8,18 +8,18 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     _DEBUG_INIT                                                     ******** GX
-  7 _EnforcePenaltyBoxRestriction                                   000007A1 GR
-  7 _GetClosestPlayerToBall                                         000008AE GR
+  7 _EnforcePenaltyBoxRestriction                                   00000834 GR
+  7 _GetClosestPlayerToBall                                         00000941 GR
   7 _GetJoystickDirection                                           00000017 GR
-  7 _GetNoMovingPlayerPatternId                                     00000F16 GR
-  7 _GetPatternIdByPoseAndDirection                                 00003E9E GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1658           00003EE2 R
-  7 _GetPlayerIdByRole                                              00000853 GR
+  7 _GetNoMovingPlayerPatternId                                     00000FA9 GR
+  7 _GetPatternIdByPoseAndDirection                                 00003F78 GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1662           00003FBC R
+  7 _GetPlayerIdByRole                                              000008E6 GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalkeeperWithBall                                             0000234C GR
+  7 _GoalkeeperWithBall                                             000023DF GR
   7 _InitVariables                                                  00000117 GR
-  7 _IsJoystickTriggerPressed                                       00001942 GR
-  7 _IsOffside                                                      00001D27 GR
+  7 _IsJoystickTriggerPressed                                       000019D5 GR
+  7 _IsOffside                                                      00001DBA GR
   7 _IsTeamJoystickTriggerPressed                                   00000000 GR
     _Joystick_Read                                                  ******** GX
     _Keyboard_IsKeyPressed                                          ******** GX
@@ -27,52 +27,52 @@ Symbol Table
   7 _LoadPresentation                                               00000136 GR
   7 _MainGameLoop                                                   000003F9 GR
   7 _MainSub                                                        000002CE GR
-  7 _PerformPass                                                    00001959 GR
+  7 _PerformPass                                                    000019EC GR
     _PlayAyFx                                                       ******** GX
     _PlayPCM                                                        ******** GX
     _PlayVGM                                                        ******** GX
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
-  7 _PutBallOnPlayerFeet                                            00000A0F GR
-  7 _PutPlayerSprite                                                00003A8A GR
+  7 _PutBallOnPlayerFeet                                            00000AA2 GR
+  7 _PutPlayerSprite                                                00003B64 GR
     _PutPonPonGirlSprite                                            ******** GX
-  7 _SetPlayerBallPossession                                        000009D1 GR
+  7 _SetPlayerBallPossession                                        00000A64 GR
     _SetPlayerTarget                                                ******** GX
     _ShowMenu                                                       ******** GX
     _TickAI                                                         ******** GX
-  7 _TickActiveFieldZone                                            00003E31 GR
+  7 _TickActiveFieldZone                                            00003F0B GR
     _TickBallCollision                                              ******** GX
     _TickBallFlying                                                 ******** GX
     _TickCheckBallBoundaries                                        ******** GX
-  7 _TickCornerKick                                                 00000F6E GR
-  1 _TickCornerKick_joyMoved_131078_1416                            00000002 R
-  1 _TickCornerKick_s_ForceKickTimer_65537_1383                     00000000 R
-  1 _TickCornerKick_t1Latched_131079_1421                           00000003 R
+  7 _TickCornerKick                                                 00001001 GR
+  1 _TickCornerKick_joyMoved_131078_1420                            00000002 R
+  1 _TickCornerKick_s_ForceKickTimer_65537_1387                     00000000 R
+  1 _TickCornerKick_t1Latched_131079_1425                           00000003 R
   7 _TickGameFieldScrolling                                         000001BD GR
     _TickGoalCelebration                                            ******** GX
-  7 _TickGoalKick                                                   00001E1E GR
+  7 _TickGoalKick                                                   00001EB1 GR
     _TickGoalkeeperAnimation                                        ******** GX
-  7 _TickPlayerToOwnTarget                                          000031C1 GR
-  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1561                 00000008 R
+  7 _TickPlayerToOwnTarget                                          00003254 GR
+  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1565                 00000008 R
     _TickPonPonGirlsAnimation                                       ******** GX
-  7 _TickShotCursor                                                 000006A0 GR
-  7 _TickShowKickOff                                                00000608 GR
+  7 _TickShotCursor                                                 00000733 GR
+  7 _TickShowKickOff                                                0000069B GR
     _TickTeamJoystick                                               ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  7 _TickThrowIn                                                    00002555 GR
-  1 _TickThrowIn_s_ForceThrowTimer_65537_1499                       00000006 R
-  1 _TickThrowIn_s_JoyMoved_65537_1499                              00000005 R
-  1 _TickThrowIn_s_ThrowTargetId_65537_1499                         00000004 R
+  7 _TickThrowIn                                                    000025E8 GR
+  1 _TickThrowIn_s_ForceThrowTimer_65537_1503                       00000006 R
+  1 _TickThrowIn_s_JoyMoved_65537_1503                              00000005 R
+  1 _TickThrowIn_s_ThrowTargetId_65537_1503                         00000004 R
     _TickUpdateTime                                                 ******** GX
     _Trampoline_U8                                                  ******** GX
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 00003D6A GR
+  7 _UpdatePlayerPatternByDirection                                 00003E44 GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -99,7 +99,7 @@ Symbol Table
   7 ___str_2                                                        000003B4 R
   7 ___str_3                                                        000003C6 R
   7 ___str_4                                                        000003D3 R
-  7 ___str_5                                                        00000697 R
+  7 ___str_5                                                        0000072A R
     __modsint                                                       ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
@@ -415,7 +415,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       31   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     3EF4   flags    0
+   7 _SEG2                                      size     3FCE   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

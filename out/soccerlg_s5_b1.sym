@@ -9,12 +9,12 @@ Symbol Table
     .__.H$L.                                                    =   00000000 L
     _GetClosestPlayerToBall                                         ******** GX
     _GetJoystickDirection                                           ******** GX
-  7 _GetOffsideLineY                                                00003DDA GR
+  7 _GetOffsideLineY                                                00003E2B GR
     _GetTeamStats                                                   ******** GX
     _IsJoystickTriggerPressed                                       ******** GX
     _IsOffside                                                      ******** GX
     _Math_Abs32                                                     ******** GX
-  7 _PenaltyShots                                                   00001F4A GR
+  7 _PenaltyShots                                                   00001F9B GR
     _PeopleMoving                                                   ******** GX
     _PerformPass                                                    ******** GX
     _PerformShot                                                    ******** GX
@@ -24,9 +24,9 @@ Symbol Table
     _PutBallOnPlayerFeet                                            ******** GX
     _ShowHeaderInfo                                                 ******** GX
     _ShowMenu                                                       ******** GX
-  7 _TeamVictory                                                    000035F3 GR
+  7 _TeamVictory                                                    00003644 GR
   7 _TickAI                                                         00000000 GR
-  7 _TimeUp                                                         000035A6 GR
+  7 _TimeUp                                                         000035F7 GR
     _Trampoline_BOOL_P1                                             ******** GX
     _Trampoline_U8                                                  ******** GX
     _Trampoline_U8_P2                                               ******** GX
@@ -42,10 +42,10 @@ Symbol Table
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
     _VGM_Stop                                                       ******** GX
-  7 ___str_0                                                        00003581 R
-  7 ___str_1                                                        00003592 R
-  7 ___str_2                                                        0000359B R
-  7 ___str_3                                                        000035A1 R
+  7 ___str_0                                                        000035D2 R
+  7 ___str_1                                                        000035E3 R
+  7 ___str_2                                                        000035EC R
+  7 ___str_3                                                        000035F2 R
     __divsint                                                       ******** GX
     __divuint                                                       ******** GX
     __modsint                                                       ******** GX
@@ -347,7 +347,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG5                                      size     3EBB   flags    0
+   7 _SEG5                                      size     3F0C   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

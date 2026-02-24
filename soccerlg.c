@@ -33,6 +33,7 @@ struct MusicEntry
 // -----------------
 // *** VARIABLES ***
 // -----------------
+bool            g_PonPonGirlsAreVisible=TRUE;
 bool            g_BallIsVisible=TRUE;
 u16             g_TimeCounter=0;
 u16				g_LastTimeCounter=0;
@@ -125,11 +126,11 @@ extern const unsigned char  g_Data_AYFX_Bank[];								// Segment 57
 
 const TeamStats g_TeamStats[] = {
     { 3, 12, 5, 5, 14 }, // AUS (Standard)
-    { 5, 15, 8, 9, 14 }, // BRA (Super Fast, Strong, Pass++)
+    { 6, 15, 8, 9, 14 }, // BRA (Super Fast, Strong, Pass++)
     { 3, 17, 4, 5, 16 }, // ITA (Aggressive++, GK+)
     { 3, 12, 6, 8, 14 }, // FRA (Pass++)
     { 3, 15, 6, 5, 14 }, // GBR (Aggressive+)
-    { 5, 16, 7, 8, 15 }  // GER (Super Fast, Strong, Pass+)
+    { 6, 16, 7, 8, 15 }  // GER (Super Fast, Strong, Pass+)
 };
 
 const struct MusicEntry g_MusicEntry[] =
@@ -215,21 +216,19 @@ bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
 // -----------
 
 void PlayPCM(u8 id){
+	bool isVGMPlaying=VGM_IsPlaying();
+	VGM_Stop();
 	u8 currentSegment = GET_BANK_SEGMENT(1);
 	switch(id){
 		case PCM_CORNERKICK:
-			VGM_Pause();
 			SET_BANK_SEGMENT(1, 44);
 			PCM_Play_11K((u16)g_Data_PCM_CornerKick);
-			VGM_Resume();
 			break;
 		case PCM_KICKOFF:
-			VGM_Stop();
 			SET_BANK_SEGMENT(1, 45);
 			PCM_Play_11K((u16)g_Data_PCM_KickOff);
 			break;
 		case PCM_INGOAL:
-			VGM_Pause();
 			SET_BANK_SEGMENT(1, 46);
 			PCM_Play_11K((u16)g_Data_PCM_InGoal_1);
 			SET_BANK_SEGMENT(1, 47);
@@ -237,28 +236,24 @@ void PlayPCM(u8 id){
 			SET_BANK_SEGMENT(1, 48);
 			PCM_Play_11K((u16)g_Data_PCM_InGoal_3);
 			PCM_Play_11K((u16)g_Data_PCM_InGoal_3);
-			VGM_Resume();
 			break;
 		case PCM_THROWIN:
-			VGM_Pause();
 			SET_BANK_SEGMENT(1, 49);
 			PCM_Play_11K((u16)g_Data_PCM_ThrowIn);
-			VGM_Resume();
 			break;
 		case PCM_GOALKICK:
-			VGM_Pause();
 			SET_BANK_SEGMENT(1, 50);
 			PCM_Play_11K((u16)g_Data_PCM_GoalKick);
-			VGM_Resume();
 			break;
 		case PCM_REFEREER:
-            VGM_Pause();
 			SET_BANK_SEGMENT(1, 51);
 			PCM_Play_11K((u16)g_Data_PCM_Refereer);
 			break;	
 	}
 	SET_BANK_SEGMENT(1, currentSegment);
-	
+	if(isVGMPlaying){
+		VGM_Resume();
+	}
 }
 
 // -----------

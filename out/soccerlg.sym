@@ -7,17 +7,17 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  0 _GetTeamStats                                                   00000853 GR
-  0 _InterruptHook                                                  00000832 GR
-  0 _LoadMsxVdpFonts                                                0000039F GR
+  0 _GetTeamStats                                                   0000084A GR
+  0 _InterruptHook                                                  00000829 GR
+  0 _LoadMsxVdpFonts                                                00000396 GR
     _MainSub                                                        ******** GX
-  0 _Math_Abs32                                                     0000083D GR
+  0 _Math_Abs32                                                     00000834 GR
     _PCM_Play_11K                                                   ******** GX
     _PSG_Apply                                                      ******** GX
-  0 _PlayAyFx                                                       000002CF GR
+  0 _PlayAyFx                                                       000002C6 GR
   0 _PlayPCM                                                        000001D9 GR
-  0 _PlaySounds                                                     0000086A GR
-  0 _PlayVGM                                                        000002F8 GR
+  0 _PlaySounds                                                     00000861 GR
+  0 _PlayVGM                                                        000002EF GR
     _Print_SetTextFont                                              ******** GX
     _TickGameFieldScrolling                                         ******** GX
   0 _Trampoline_BOOL_P1                                             000001B1 GR
@@ -28,26 +28,25 @@ Symbol Table
   0 _Trampoline_VOID_16_P2                                          000000F9 GR
   0 _Trampoline_VOID_P1                                             000000A4 GR
   0 _Trampoline_VOID_P2                                             000000CC GR
-  0 _V9990_ClearTextFromLayerA                                      000007AA GR
-  0 _V9990_LoadButtonsImageData                                     000003CD GR
-  0 _V9990_LoadImagePresentationData                                000005A7 GR
-  0 _V9990_LoadMenuTeamsData                                        00000629 GR
-  0 _V9990_LoadP1LayerA                                             00000453 GR
-  0 _V9990_LoadP1LayerB                                             000004EA GR
-  0 _V9990_LoadSprites                                              000006FF GR
-  0 _V9990_PrintLayerAStringAtPos                                   0000074C GR
-  0 _V9990_WaitSynch                                                000003C1 GR
+  0 _V9990_ClearTextFromLayerA                                      000007A1 GR
+  0 _V9990_LoadButtonsImageData                                     000003C4 GR
+  0 _V9990_LoadImagePresentationData                                0000059E GR
+  0 _V9990_LoadMenuTeamsData                                        00000620 GR
+  0 _V9990_LoadP1LayerA                                             0000044A GR
+  0 _V9990_LoadP1LayerB                                             000004E1 GR
+  0 _V9990_LoadSprites                                              000006F6 GR
+  0 _V9990_PrintLayerAStringAtPos                                   00000743 GR
+  0 _V9990_WaitSynch                                                000003B8 GR
     _V9_FillVRAM16_CurrentAddr                                      ******** GX
     _V9_FillVRAM_CurrentAddr                                        ******** GX
-  0 _V9_InterruptVBlank                                             000007FD GR
+  0 _V9_InterruptVBlank                                             000007F4 GR
     _V9_Poke16_CurrentAddr                                          ******** GX
     _V9_SetPaletteEntry                                             ******** GX
     _V9_SetRegister                                                 ******** GX
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
-  0 _VGMNotification                                                0000035F GR
+  0 _VGMNotification                                                00000356 GR
     _VGM_Decode                                                     ******** GX
-    _VGM_Pause                                                      ******** GX
     _VGM_Play                                                       ******** GX
     _VGM_Resume                                                     ******** GX
     _VGM_SetNotifyCB                                                ******** GX
@@ -58,12 +57,12 @@ Symbol Table
   0 __str_1                                                         0000005A R
   0 __str_2                                                         0000006F R
   0 __str_3                                                         0000007B R
+  0 __str_4                                                         00000087 R
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  0 __str_4                                                         00000087 R
   0 __str_5                                                         0000009B R
   7 __xinit__g_ActionCooldown                                       00000031 R
   7 __xinit__g_BallIsVisible                                        00000000 R
@@ -118,12 +117,12 @@ Symbol Table
   2 _g_BallIsVisible                                                00000000 GR
     _g_Bank0Segment                                                 ******** GX
     _g_CAPST                                                    =   0000FCAB G
+    _g_CASPRV                                                   =   0000FCB1 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_CASPRV                                                   =   0000FCB1 G
     _g_CGTABL                                                   =   00000004 G
     _g_CHAR_16                                                  =   00000034 G
     _g_CHRCNT                                                   =   0000FAF9 G
@@ -178,12 +177,12 @@ Symbol Table
     _g_Data_PCM_ThrowIn                                             ******** GX
     _g_Data_Palette_Buttons                                         ******** GX
     _g_Data_Palette_Gray_Scale                                      ******** GX
+    _g_Data_Palette_Teams_Colors                                    ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_Data_Palette_Teams_Colors                                    ******** GX
     _g_Data_Sprites_Part1                                           ******** GX
     _g_Data_Sprites_Part2                                           ******** GX
     _g_Data_Teams_Gray_Part1                                        ******** GX
@@ -238,12 +237,12 @@ Symbol Table
     _g_KANAMD                                                   =   0000FCAD G
     _g_KANAST                                                   =   0000FCAC G
     _g_KANJTABLE                                                =   0000F30F G
+    _g_KEYBUF                                                   =   0000FBF0 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_KEYBUF                                                   =   0000FBF0 G
     _g_LINL32                                                   =   0000F3AF G
     _g_LINL40                                                   =   0000F3AE G
     _g_LINLEN                                                   =   0000F3B0 G
@@ -298,12 +297,12 @@ Symbol Table
     _g_PSG_Ext_RegPort                                          =   00000010 
     _g_PSG_Ext_StatPort                                         =   00000012 
     _g_PSG_RegPort                                              =   000000A0 
+    _g_PSG_StatPort                                             =   000000A2 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_PSG_StatPort                                             =   000000A2 
     _g_PUTPNT                                                   =   0000F3F8 G
   1 _g_PassTargetPlayer                                             0000016D GR
   2 _g_PcmStartPlaying                                              0000002D GR
@@ -358,12 +357,12 @@ Symbol Table
     _g_RSFCB                                                    =   0000FB04 G
     _g_RSIQLN                                                   =   0000FB06 G
     _g_RSTMP                                                    =   0000FB03 G
+    _g_RTC_AddrPort                                             =   000000B4 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_RTC_AddrPort                                             =   000000B4 
     _g_RTC_DataPort                                             =   000000B5 
     _g_RTYCNT                                                   =   0000FC9A G
   1 _g_RestartKickTeamId                                            0000016C GR
@@ -418,12 +417,12 @@ Symbol Table
     _g_V9_Kanji2DataPort                                        =   0000006B 
     _g_V9_KanjiAddrHPort                                        =   00000069 
     _g_V9_KanjiAddrLPort                                        =   00000068 
+    _g_V9_KanjiDataPort                                         =   00000069 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_V9_KanjiDataPort                                         =   00000069 
     _g_V9_OutputCtrPort                                         =   0000006F 
     _g_V9_PalettePort                                           =   00000061 
     _g_V9_RegDataPort                                           =   00000063 
@@ -440,6 +439,7 @@ Symbol Table
     _g_VDP_DataPort                                             =   00000098 
     _g_VDP_RegPort                                              =   00000099 
     _g_VDP_StatPort                                             =   00000099 
+    _g_VGM_State                                                    ******** GX
     _g_VOICAQ                                                   =   0000F975 G
     _g_VOICBQ                                                   =   0000F9F5 G
     _g_VOICCQ                                                   =   0000FA75 G
@@ -455,7 +455,7 @@ Symbol Table
   2 _g_peopleState                                                  0000003D GR
   2 _g_ponPonGirlsInitailized                                       0000003E GR
   2 _g_ponPonPatternIndex                                           0000003B GR
-  0 _main                                                           0000089D GR
+  0 _main                                                           00000894 GR
 
 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
@@ -463,7 +463,7 @@ Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size      8D8   flags    0
+   0 _CODE                                      size      8CF   flags    0
    1 _DATA                                      size      18D   flags    0
    2 _INITIALIZED                               size       45   flags    0
    3 _DABS                                      size        0   flags    8

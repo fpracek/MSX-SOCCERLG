@@ -390,11 +390,13 @@ void TickAI(u8 playerId){
 							
 							// If not in trouble, only pass forward!
 							if (!isPanicPass) {
-                                bool allowSwitch = (stats->PassFreq >= 8 && adx > 80); // Strong teams switch play
+                                bool highSkill = (stats->PassFreq >= 8);
+                                bool allowSwitch = (highSkill && adx > 60); // Strong teams switch play (easier width)
                                 if (allowSwitch) {
                                     if (advanceScore < -10) continue; // Allow flat/slight back for wide balls
                                 } else {
-								    if (advanceScore < 40) continue; // Must gain at least 40px ground
+                                    i16 minAdv = highSkill ? 20 : 40;
+								    if (advanceScore < minAdv) continue; // Must gain ground
                                 }
 							} else {
 								// Panic? Just don't pass into own goal if possible
@@ -421,7 +423,8 @@ void TickAI(u8 playerId){
 							i16 threshold = isPanicPass ? -80 : 10;
 							
 							if (bestScore > threshold) {
-								if (g_Ball.PossessionTimer < 15) return; // Wait 15 frames before passing
+                                u8 waitTime = (stats->PassFreq >= 8) ? 8 : 15; // Faster release for skill teams
+								if (g_Ball.PossessionTimer < waitTime) return; 
 								Trampoline_VOID_P1(2,PerformPass,bestT);
 								return; // End tick
 							}
@@ -1383,6 +1386,10 @@ void TimeUp(){
     V9_SetBackgroundColor(1); // Ensure background is blue
     g_LastTimeCounter=g_TimeCounter;
     if (g_Team1Score == g_Team2Score) {
+        g_PonPonGirlsAreVisible=FALSE;
+        for(u8 i=0; i<6; i++){
+		    Trampoline_VOID(3,PutPonPonGirlSprite,i); 
+	    }
         PenaltyShots();
     } else {
         while(g_LastTimeCounter+2<g_TimeCounter){

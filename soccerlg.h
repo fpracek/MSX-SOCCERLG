@@ -132,6 +132,8 @@ extern bool 			g_VgmPublicPresentationEnded;
 extern u16             	g_TimeCounter;
 extern u16				g_LastTimeCounter;
 extern bool             g_BallIsVisible;
+extern bool             g_PonPonGirlsAreVisible;
+
 // ---------------
 // *** DEFINES ***
 // ---------------

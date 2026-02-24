@@ -432,6 +432,7 @@ const u16* GetTeamPaletteById(u8 id){
 }
 // +++ Game start +++
 void GameStart(){
+	g_PonPonGirlsAreVisible=TRUE;
 	g_BallIsVisible=TRUE;
 	g_TimeCounter=0;
     g_LastTimeCounter=0;

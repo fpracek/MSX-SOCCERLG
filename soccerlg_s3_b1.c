@@ -490,7 +490,7 @@ void TickTeamJoystick(u8 direction){
 			}
 		}
 
-		if((g_FrameCounter % 3)!=0){ 
+		if((g_FrameCounter % 2)!=0){ 
 			return;
 		}
 
@@ -675,7 +675,7 @@ void TickTeamJoystick(u8 direction){
 			}
 		}
 		
-		if((g_FrameCounter % 3)!=0){ 
+		if((g_FrameCounter % 2)!=0){ 
 			return;
 		}
 		static const i8 k_MoveDX[] = { 0, 0, 2, 2, 2, 0, -2, -2, -2 };
@@ -868,7 +868,7 @@ void PeopleMoving(bool isBasicMoving){
 // +++ Put Pon Pon Girl Sprite +++
 void PutPonPonGirlSprite(u8 ponPonGirlId){
 	struct V9_Sprite attr;
-	attr.D=0;
+	attr.D=!g_PonPonGirlsAreVisible;
 	
 	attr.SC=0;
 	attr.Y=g_PonPonGirls[ponPonGirlId].Y-g_FieldCurrentYPosition;

@@ -313,13 +313,27 @@ void MainGameLoop(){
 						TickAiPlayerId=0;
 					}
 					
-					// PRIORITY: Always run AI for Ball Carrier every cycle (if CPU)
-					if (g_Ball.PossessionPlayerId != NO_VALUE && g_Ball.PossessionPlayerId < 14) {
-						// Don't run twice if we just ran it in the loop
-						if (g_Ball.PossessionPlayerId != TickAiPlayerId) {
-							Trampoline_VOID_P1(5,TickAI,g_Ball.PossessionPlayerId);
-						}
-					}
+                    // PRIORITY AI UPDATES
+                    if (g_Ball.PossessionPlayerId != NO_VALUE && g_Ball.PossessionPlayerId < 14) {
+                        // 1. Ball Carrier
+                        if (g_Ball.PossessionPlayerId != TickAiPlayerId) {
+                            Trampoline_VOID_P1(5,TickAI,g_Ball.PossessionPlayerId);
+                        }
+                        // 2. Chaser (Closest Opponent)
+                        u8 carrierTeam = g_Players[g_Ball.PossessionPlayerId].TeamId;
+                        u8 chaserTeam = (carrierTeam == TEAM_1) ? TEAM_2 : TEAM_1;
+                        u8 chaserId = GetClosestPlayerToBall(chaserTeam, NO_VALUE);
+                        if (chaserId != NO_VALUE && chaserId != TickAiPlayerId) {
+                             Trampoline_VOID_P1(5,TickAI,chaserId);
+                        }
+                    } else {
+                        // Loose Ball: Update closest from both teams
+                        u8 c1 = GetClosestPlayerToBall(TEAM_1, NO_VALUE);
+                        if (c1 != NO_VALUE && c1 != TickAiPlayerId) Trampoline_VOID_P1(5,TickAI,c1);
+                        
+                        u8 c2 = GetClosestPlayerToBall(TEAM_2, NO_VALUE);
+                        if (c2 != NO_VALUE && c2 != TickAiPlayerId) Trampoline_VOID_P1(5,TickAI,c2);
+                    }
 				}
 				
             }
@@ -1624,6 +1638,8 @@ void TickPlayerToOwnTarget(){
                  allPlayersInPosition = false;
             }
 
+			u8 step = 1;
+
 			if(g_MatchStatus==MATCH_IN_ACTION){
                 const TeamStats* stats = GetTeamStats(g_Players[i].TeamId);
                 u8 speed = stats->Speed;
@@ -1644,6 +1660,12 @@ void TickPlayerToOwnTarget(){
                 else if (speed == 2) { if ((tick % 2) == 0) move = true; }
                 else if (speed == 3) { if ((tick % 3) != 2) move = true; } // 0, 1, 3, 4...
                 else if (speed == 4) { if ((tick % 4) != 3) move = true; }
+				else if (speed >= 6) { 
+					if ((tick % 2) == 0) {
+						move = true;
+						step = 4;
+					}
+				}
                 else move = true;
                 
                 if (!move) continue;
@@ -1653,42 +1675,34 @@ void TickPlayerToOwnTarget(){
 			
 			if(!playerInPosition){
 				g_Players[i].Status=PLAYER_STATUS_NONE;
-				if(g_Players[i].X<g_Players[i].TargetX && g_Players[i].Y>g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_UP_RIGHT;
-					g_Players[i].X++;
-					g_Players[i].Y--;
-				}
-				else if(g_Players[i].X>g_Players[i].TargetX && g_Players[i].Y>g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_UP_LEFT;
-					g_Players[i].X--;
-					g_Players[i].Y--;
-				}
-				else if(g_Players[i].X>g_Players[i].TargetX && g_Players[i].Y<g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_DOWN_LEFT;
-					g_Players[i].X--;
-					g_Players[i].Y++;
-				}
-				else if(g_Players[i].X<g_Players[i].TargetX && g_Players[i].Y<g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_DOWN_RIGHT;
-					g_Players[i].X++;
-					g_Players[i].Y++;
-				}
-				else if(g_Players[i].X==g_Players[i].TargetX && g_Players[i].Y>g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_UP;
-					g_Players[i].Y--;
-				}
-				else if(g_Players[i].X==g_Players[i].TargetX && g_Players[i].Y<g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_DOWN;
-					g_Players[i].Y++;
-				}
-				else if(g_Players[i].X<g_Players[i].TargetX && g_Players[i].Y==g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_RIGHT;
-					g_Players[i].X++;
-				}
-				else if(g_Players[i].X>g_Players[i].TargetX && g_Players[i].Y==g_Players[i].TargetY){
-					g_Players[i].Direction=DIRECTION_LEFT;
-					g_Players[i].X--;
-				}
+				
+				i16 dx = (i16)g_Players[i].TargetX - (i16)g_Players[i].X;
+                i16 dy = (i16)g_Players[i].TargetY - (i16)g_Players[i].Y;
+
+                if (dx > 0) {
+                    if (dx < step) g_Players[i].X = g_Players[i].TargetX;
+                    else g_Players[i].X += step;
+                } else if (dx < 0) {
+                    if (-dx < step) g_Players[i].X = g_Players[i].TargetX;
+                    else g_Players[i].X -= step;
+                }
+
+                if (dy > 0) {
+                    if (dy < step) g_Players[i].Y = g_Players[i].TargetY;
+                    else g_Players[i].Y += step;
+                } else if (dy < 0) {
+                    if (-dy < step) g_Players[i].Y = g_Players[i].TargetY;
+                    else g_Players[i].Y -= step;
+                }
+
+                if(dx > 0 && dy < 0) g_Players[i].Direction=DIRECTION_UP_RIGHT;
+				else if(dx < 0 && dy < 0) g_Players[i].Direction=DIRECTION_UP_LEFT;
+				else if(dx < 0 && dy > 0) g_Players[i].Direction=DIRECTION_DOWN_LEFT;
+				else if(dx > 0 && dy > 0) g_Players[i].Direction=DIRECTION_DOWN_RIGHT;
+				else if(dy < 0) g_Players[i].Direction=DIRECTION_UP;
+				else if(dy > 0) g_Players[i].Direction=DIRECTION_DOWN;
+				else if(dx > 0) g_Players[i].Direction=DIRECTION_RIGHT;
+				else if(dx < 0) g_Players[i].Direction=DIRECTION_LEFT;
 				
 				// Boundaries
                 if(g_Players[i].Y < FIELD_BOUND_Y_TOP) g_Players[i].Y = FIELD_BOUND_Y_TOP;
