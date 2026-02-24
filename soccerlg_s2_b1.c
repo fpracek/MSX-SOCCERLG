@@ -252,7 +252,7 @@ void MainGameLoop(){
                 g_FirstKickOff=FALSE;
                 g_Timer=0;
                 g_VgmPublicPresentationEnded=FALSE;
-                //DEBUG_LOGNUM("\nzzz",g_VgmPublicPresentationEnded);
+            
             
                 while(!g_VgmPublicPresentationEnded){
                      
@@ -283,7 +283,7 @@ void MainGameLoop(){
 			}
 			
 		}
-        //DEBUG_LOG("\avanti");
+       
         TickCornerKick(); 
         if(g_MatchStatus == MATCH_BEFORE_GOAL_KICK){
             TickGoalKick();
@@ -291,10 +291,8 @@ void MainGameLoop(){
         TickThrowIn();
 
         Trampoline_VOID(3,TickPonPonGirlsAnimation);
-		////DEBUG_PRINT("BEFORE --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		TickPlayerToOwnTarget();
-        ////DEBUG_PRINT("AFTER --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
-        if (g_SoundRequest != NO_VALUE) {
+           if (g_SoundRequest != NO_VALUE) {
             PlayPCM(g_SoundRequest);
             g_SoundRequest = NO_VALUE;
         }
@@ -337,7 +335,6 @@ void MainGameLoop(){
 		}
 		Trampoline_VOID(4,TickCheckBallBoundaries);
 		u8 joyDir=Trampoline_U8(2,GetJoystickDirection);
-        //DEBUG_LOGNUM("\njoy:",joyDir);
 		Trampoline_VOID_P1(3,TickTeamJoystick,joyDir);
 	
 		AiTickSpeed++;
@@ -380,8 +377,6 @@ void TickShowKickOff(){
 			g_MatchStatus=MATCH_IN_ACTION;
 			g_TimerActive=FALSE;
 			PlayVGM(VGM_MATCH);
-            //DEBUG_PRINT("MTI --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
-            DEBUG_LOG("MUSICON\n");
             
 	}
     if(g_MatchStatus==MATCH_BEFORE_OFFSIDE){

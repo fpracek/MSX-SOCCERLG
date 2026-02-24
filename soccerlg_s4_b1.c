@@ -734,7 +734,6 @@ void TickUpdateTime(){
 	
 }
 void BallInGoal(u8 teamScored){
-	//DEBUG_PRINT("GOAL Y:%i\n",g_Ball.Y);
 	g_Ball.Size=1;
 	// Placeholder for Goal Logic
 	V9990_PrintLayerAStringAtPos(12,18,"IN  GOAL");
@@ -753,7 +752,7 @@ void BallInGoal(u8 teamScored){
 	}
 	else{
 		// Scored DOWN (South)
-		g_Ball.Y = FIELD_BOUND_Y_BOTTOM + 24L;
+		g_Ball.Y = FIELD_BOUND_Y_BOTTOM + 12L;
 		g_Team2Score++;
 	}
 	ShowHeaderInfo();
@@ -771,7 +770,6 @@ void BallInGoal(u8 teamScored){
 }
 // +++ Goal kick +++
 void GoalKick(u8 teamId){
-	//DEBUG_PRINT("GOAL KICK Y:%i\n",g_Ball.Y);
 	// Placeholder for Goal Kick Logic
 	V9990_PrintLayerAStringAtPos(10,18,"GOAL KICK");
     PlayPCM(PCM_GOALKICK);
@@ -785,7 +783,6 @@ void GoalKick(u8 teamId){
 }
 // +++ Throw in +++
 void BallThrowIn(u8 teamId){
-	//DEBUG_PRINT("THROWIN Y:%i, X:%i\n",g_Ball.Y,g_Ball.X);
 	
 	// Placeholder for Throw-in Logic
 	V9990_PrintLayerAStringAtPos(10,18,"THROW IN");
@@ -897,7 +894,6 @@ void TickCheckBallBoundaries(){
 	// Check Side Lines (Throw-in)
 
 	if((i16)g_Ball.X < (i16)FIELD_BOUND_X_LEFT || (i16)g_Ball.X > (i16)FIELD_BOUND_X_RIGHT){
-		//DEBUG_PRINT("TI --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		BallThrowIn(opponentTeamId); //GP_USER
 		//BallThrowIn(teamId); // GP_USER
 		return;
@@ -911,12 +907,10 @@ void TickCheckBallBoundaries(){
 		// Check Goal (Significantly widened tolerance to prevent false negatives)
 		// Tolerance +/- 8 pixels (approx ball width)
 		if((i16)g_Ball.X > (i16)(GOAL_X_MIN - 8) && (i16)g_Ball.X < (i16)(GOAL_X_MAX + 8)){
-			DEBUG_LOG("66\n");
 			BallInGoal(TEAM_1); // Team 1 attacked up and scored
 		}
 		else{
 			if(teamId == TEAM_1){ // Attacker touched last
-				DEBUG_LOG("33\n");
 				GoalKick(TEAM_2);
 			}
 			else{ // Defender touched last
@@ -933,16 +927,13 @@ void TickCheckBallBoundaries(){
 
 		// Check Goal
 		if((i16)g_Ball.X > (i16)(GOAL_X_MIN - 8) && (i16)g_Ball.X < (i16)(GOAL_X_MAX + 8)){
-			DEBUG_LOG("55\n");
 			BallInGoal(TEAM_2); // Team 2 attacked down and scored
 		}
 		else{
 			if(teamId == TEAM_2){ // Attacker touched last (Team 2 attacking down)
-				DEBUG_LOG("22\n");
 				GoalKick(TEAM_1);
 			}
 			else{ // Defender touched last (Team 1 defending)
-				DEBUG_LOG("44\n");
 				Trampoline_VOID_P1(3,CornerKick,TEAM_2);
 			}
 		}
