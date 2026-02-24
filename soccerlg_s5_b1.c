@@ -13,6 +13,7 @@
 #include "debug.h"
 #include "input.h"
 #include "memory.h"
+#include "libs/vgm_player.h"
 
 // ---------------
 // *** GAME AI ***
@@ -903,6 +904,9 @@ void TickAI(u8 playerId){
 
 
 void PenaltyShots() {
+    while(g_LastTimeCounter+2<g_TimeCounter){
+        V9990_WaitSynch();
+    }
     g_MatchStatus = MATCH_PENALTY_SETUP;
     g_FieldScrollingActionInProgress = NO_VALUE;
     
@@ -1036,7 +1040,8 @@ void PenaltyShots() {
         g_Ball.X = kickSpotX;
         g_Ball.Y = kickSpotY; // Ball exactly on spot
         g_Ball.KickMoveState = 0;
-        
+        g_BallIsVisible=TRUE;
+        Trampoline_VOID(3,UpdateSpritesPositions);
         // --- WALK TO GOAL LOOP ---
         while(true) {
             V9990_WaitSynch();
@@ -1097,14 +1102,14 @@ void PenaltyShots() {
         g_Ball.PossessionPlayerId = NO_VALUE;
         g_Ball.X = kickSpotX;
         g_Ball.Y = kickSpotY;
-        
+        g_BallIsVisible=TRUE;
         Trampoline_VOID(3,UpdateSpritesPositions);
         V9990_PrintLayerAStringAtPos(10,22, g_History1);
         V9990_PrintLayerAStringAtPos(10,23, g_History2);
 
         
         for(u8 w=0; w<60; w++) V9990_WaitSynch();
-        
+        PlayPCM(PCM_REFEREER);
         // --- AIM / DECIDE ---
         u16 targetX = FIELD_POS_X_CENTER;
         u8 shotDirIdx = 1; // 0=Left, 1=Center, 2=Right
@@ -1205,7 +1210,7 @@ void PenaltyShots() {
         if (gkChoice == 0) gkDiveDir = DIRECTION_LEFT;
         else if (gkChoice == 2) gkDiveDir = DIRECTION_RIGHT;
         else gkDiveDir = DIRECTION_NONE;
-
+        PlayAyFx(AYFX_BALL);
         while (ballTimer < 60) {
             V9990_WaitSynch();
             ballTimer++;
@@ -1246,22 +1251,37 @@ void PenaltyShots() {
         if (goal) {
             resChar = 'O'; // Uppercase for visibility
             if (kickingTeam == TEAM_1) goals1++; else goals2++;
-            V9990_PrintLayerAStringAtPos(12, 10, "GOAL!");
+            V9990_PrintLayerAStringAtPos(12, 10, "IN  GOAL");
+            PlayPCM(PCM_INGOAL);
+            PlayVGM(VGM_PUBLIC_GOAL);
+            g_peopleState=!g_peopleState;
+	        Trampoline_VOID_P1(3,PeopleMoving,g_peopleState);
         } else {
             resChar = 'X'; // Uppercase for visibility
-            V9990_PrintLayerAStringAtPos(12, 10, saved ? "SAVED!" : "MISS!");
+            PlayAyFx(AYFX_BALL_ON_GOALKEEPER);
+            V9990_PrintLayerAStringAtPos(14, 10, saved ? "SAVED" : "MISS");
         }
         
         if (kickingTeam == TEAM_1) { if(h1_idx < 19) { g_History1[h1_idx++] = resChar; g_History1[h1_idx] = 0; } shots1++; } 
         else { if(h2_idx < 19) { g_History2[h2_idx++] = resChar; g_History2[h2_idx] = 0; } shots2++; }
-        
+        if (goal) {
+            g_peopleState=!g_peopleState;
+	        Trampoline_VOID_P1(3,PeopleMoving,g_peopleState);
+        }
         // Update Labels Immediately
         V9990_PrintLayerAStringAtPos(10, 22, g_History1);
         V9990_PrintLayerAStringAtPos(10, 23, g_History2);
 
         for(u8 w=0; w<120; w++) V9990_WaitSynch();
-        V9990_ClearTextFromLayerA(12, 10, 10);
         
+        if (goal) {
+            g_peopleState=!g_peopleState;
+	        Trampoline_VOID_P1(3,PeopleMoving,g_peopleState);
+        }
+
+        V9990_ClearTextFromLayerA(12, 10, 10);
+        g_BallIsVisible=FALSE;
+
         // --- WALK BACK LOOP ---
         // Set targets back to midfield slots
         if (kickerId < 7) {
@@ -1282,7 +1302,8 @@ void PenaltyShots() {
              g_Players[gkId].TargetY = 260 + (k/4)*15;
              g_Players[gkId].TargetX = 80 + (k%4)*25;
         }
-        
+       
+
         // Referee back to midfield
         g_Players[REFEREE].TargetX = 128;
         g_Players[REFEREE].TargetY = 243;
@@ -1350,17 +1371,24 @@ void PenaltyShots() {
             }
             g_Players[i].Status = PLAYER_STATUS_POSITIONED;
         }
+        
         Trampoline_VOID(3,UpdateSpritesPositions);
 
+
+        VGM_Stop();
         turn++;
     }
 }
 void TimeUp(){
     V9_SetBackgroundColor(1); // Ensure background is blue
-  
+    g_LastTimeCounter=g_TimeCounter;
     if (g_Team1Score == g_Team2Score) {
-        PenaltyShots;
+        PenaltyShots();
     } else {
+        while(g_LastTimeCounter+2<g_TimeCounter){
+            V9990_WaitSynch();
+        }
+        
         u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
         TeamVictory(winner);
     }
@@ -1391,7 +1419,7 @@ void TeamVictory(u8 teamId) {
 
     u16 timer = 0;
     u16 extraTime = 0;
-    
+    PlayVGM(VGM_PUBLIC_GOAL);
     while (true) { 
         V9990_WaitSynch();
         timer++;

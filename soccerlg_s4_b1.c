@@ -285,7 +285,8 @@ void ResetPlayersInfo(){
 
 // +++ Show menu ++++
 void ShowMenu(){
-    
+	VGM_Stop();
+    PlayVGM(VGM_MENU);
 	for(u8 i=0;i<32;i++){
 		struct V9_Sprite attr;
 		attr.D = 1;
@@ -431,6 +432,9 @@ const u16* GetTeamPaletteById(u8 id){
 }
 // +++ Game start +++
 void GameStart(){
+	g_BallIsVisible=TRUE;
+	g_TimeCounter=0;
+    g_LastTimeCounter=0;
 	g_FirstKickOff=TRUE;
     g_PcmStartPlaying=FALSE;
     g_PmcSoundPlaying=NO_VALUE;
@@ -717,17 +721,19 @@ void TickBallFlying() {
 }
 void TickUpdateTime(){
 	if(g_MatchStatus==MATCH_IN_ACTION){
-		
-		if(g_FrameCounter==58){
+		if(g_TimeCounter!=g_LastTimeCounter){
+			g_LastTimeCounter=g_TimeCounter;
 			g_SecondsToEndOfMatch--;
 			ShowHeaderInfo();
 			if(g_SecondsToEndOfMatch==0){
+				VGM_Stop();
+    			PlayVGM(VGM_REFEERER);
 				Trampoline_VOID(5,TimeUp);
 			}
 		}
 	}
 	if(g_Timer!=NO_VALUE){
-		if(g_FrameCounter==58){
+		if(g_FrameCounter==38){
 			g_Timer++;
 		}
 	}
@@ -772,6 +778,7 @@ void BallInGoal(u8 teamScored){
 void GoalKick(u8 teamId){
 	// Placeholder for Goal Kick Logic
 	V9990_PrintLayerAStringAtPos(10,18,"GOAL KICK");
+	PlayPCM(PCM_REFEREER);
     PlayPCM(PCM_GOALKICK);
 	g_MatchStatus=MATCH_BEFORE_GOAL_KICK;
 	g_RestartKickTeamId = teamId;
@@ -786,6 +793,7 @@ void BallThrowIn(u8 teamId){
 	
 	// Placeholder for Throw-in Logic
 	V9990_PrintLayerAStringAtPos(10,18,"THROW IN");
+	PlayPCM(PCM_REFEREER);
     PlayPCM(PCM_THROWIN);
 	g_MatchStatus=MATCH_BEFORE_THROW_IN;
 	g_RestartKickTeamId = teamId;

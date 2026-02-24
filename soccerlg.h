@@ -129,7 +129,9 @@ extern bool				g_TimerActive;
 extern u8				g_currentVGMPlayingSegment;
 extern bool   			g_FirstKickOff;
 extern bool 			g_VgmPublicPresentationEnded;
-
+extern u16             	g_TimeCounter;
+extern u16				g_LastTimeCounter;
+extern bool             g_BallIsVisible;
 // ---------------
 // *** DEFINES ***
 // ---------------
@@ -139,6 +141,8 @@ extern bool 			g_VgmPublicPresentationEnded;
 #define VGM_MATCH                           2
 #define VGM_PUBLIC_GOAL                     3
 #define VGM_PUBLIC_PRESENTATION             4
+#define VGM_REFEERER                 		5
+#define VGM_PENALTY_START					6
 
 #define AYFX_TEAM_SELECTION					6
 #define AYFX_BALL							5
@@ -476,3 +480,4 @@ void TickAI(u8 playerId);
 u16 GetOffsideLineY(u8 attackingTeamId);
 void TeamVictory(u8 teamId);
 void TimeUp();
+void PenaltyShots();

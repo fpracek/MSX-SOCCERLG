@@ -33,7 +33,9 @@ struct MusicEntry
 // -----------------
 // *** VARIABLES ***
 // -----------------
-
+bool            g_BallIsVisible=TRUE;
+u16             g_TimeCounter=0;
+u16				g_LastTimeCounter=0;
 bool 			g_VSynch;
 bool   			g_FirstKickOff;
 bool 			g_VgmPublicPresentationEnded;
@@ -136,7 +138,8 @@ const struct MusicEntry g_MusicEntry[] =
 	{ "Players presentation", 0x8000 + VGM_PLAYERS_PRESENTATION_VGM_REL,     VGM_PLAYERS_PRESENTATION_VGM_SEG },
 	{ "Game melody", 0x8000 + VGM_GAME_MELODY_VGM_REL,     VGM_GAME_MELODY_VGM_SEG },
 	{ "Public goal", 0x8000 + VGM_PUBLIC_GOAL_VGM_REL,     VGM_PUBLIC_GOAL_VGM_SEG },
-	{ "Public presentation", 0x8000 + VGM_PUBLIC_PRESENTATION_VGM_REL,     VGM_PUBLIC_PRESENTATION_VGM_SEG }
+	{ "Public presentation", 0x8000 + VGM_PUBLIC_PRESENTATION_VGM_REL,     VGM_PUBLIC_PRESENTATION_VGM_SEG },
+	{ "Refereer", 0x8000 + VGM_REFEREER_VGM_REL,     VGM_REFEREER_VGM_SEG }
 };
 
 // -----------------------------
@@ -278,12 +281,11 @@ void PlayAyFx(u8 id){
 // +++ Play VGM +++
 void PlayVGM(u8 vgmId){
 	
-	
 	g_currentVGMPlayerSong=vgmId;
 	u8 currentSegment = GET_BANK_SEGMENT(1);
 	g_currentVGMPlayingSegment=g_MusicEntry[vgmId].Segment;
 	SET_BANK_SEGMENT(1, g_currentVGMPlayingSegment);
-	VGM_Play((void*)g_MusicEntry[vgmId].Data,vgmId!=VGM_PLAYERS_PRESENTATION && vgmId!=VGM_PUBLIC_PRESENTATION);
+	VGM_Play((void*)g_MusicEntry[vgmId].Data,vgmId!=VGM_PLAYERS_PRESENTATION && vgmId!=VGM_PUBLIC_PRESENTATION && vgmId!=VGM_REFEERER);
 	SET_BANK_SEGMENT(1, currentSegment);
 	VGM_Resume();
 }
@@ -327,10 +329,7 @@ void V9990_WaitSynch()
 {
 	while(!g_VSynch) {}
 	g_VSynch = FALSE;
-	g_FrameCounter++;
-	if(g_FrameCounter==60){
-		g_FrameCounter=0;
-	}
+
 
 }
 void V9990_LoadButtonsImageData(){
@@ -430,8 +429,13 @@ void V9990_ClearTextFromLayerA(u8 x, u8 y, u8 length){
 // +++ VBlank interrupt +++
 void V9_InterruptVBlank(){
 	g_VSynch = TRUE;
+
+	g_FrameCounter++;
+	if(g_FrameCounter==60){
+		g_TimeCounter++;
+		g_FrameCounter=0;
+	}
 	PlaySounds();
-	
 
     g_Timer++;
 
@@ -447,6 +451,7 @@ void V9_InterruptVBlank(){
 // +++ Install VBlank interrupt +++
 void InterruptHook()
 {
+
 __asm
 	// Flush VDP interruption signal
 	in		a, (P_VDP_STAT)

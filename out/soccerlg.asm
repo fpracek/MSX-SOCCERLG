@@ -55,6 +55,9 @@
 	.globl _g_PcmStartPlaying
 	.globl _g_History2
 	.globl _g_History1
+	.globl _g_LastTimeCounter
+	.globl _g_TimeCounter
+	.globl _g_BallIsVisible
 	.globl _g_currentVGMPlayerSong
 	.globl _g_PonPonGirls
 	.globl _g_PassTargetPlayer
@@ -447,6 +450,12 @@ _g_currentVGMPlayerSong::
 ; ram data
 ;--------------------------------------------------------
 	.area _INITIALIZED
+_g_BallIsVisible::
+	.ds 1
+_g_TimeCounter::
+	.ds 2
+_g_LastTimeCounter::
+	.ds 2
 _g_History1::
 	.ds 20
 _g_History2::
@@ -517,13 +526,13 @@ _g_TimerActive::
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;./soccerlg.c:147: void Trampoline_VOID(u8 bank, void (*func)()) {
+;./soccerlg.c:150: void Trampoline_VOID(u8 bank, void (*func)()) {
 ;	---------------------------------
 ; Function Trampoline_VOID
 ; ---------------------------------
 _Trampoline_VOID::
 	ld	b, a
-;./soccerlg.c:148: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:151: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -531,7 +540,7 @@ _Trampoline_VOID::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:150: func();
+;./soccerlg.c:153: func();
 	push	bc
 	ex	de, hl
 	call	___sdcc_call_hl
@@ -542,8 +551,8 @@ _Trampoline_VOID::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:151: SET_BANK_SEGMENT(1, _old);
-;./soccerlg.c:152: }
+;./soccerlg.c:154: SET_BANK_SEGMENT(1, _old);
+;./soccerlg.c:155: }
 	ret
 _g_RDPRIM	=	0xf380
 _g_WRPRIM	=	0xf385
@@ -756,6 +765,9 @@ _g_MusicEntry:
 	.dw __str_4
 	.dw #0x8000
 	.db #0x68	; 104	'h'
+	.dw __str_5
+	.dw #0x8000
+	.db #0x6c	; 108	'l'
 __str_0:
 	.ascii "Menu"
 	.db 0x00
@@ -771,7 +783,10 @@ __str_3:
 __str_4:
 	.ascii "Public presentation"
 	.db 0x00
-;./soccerlg.c:154: void Trampoline_VOID_P1(u8 bank, void (*func)(u8), u8 p1) {
+__str_5:
+	.ascii "Refereer"
+	.db 0x00
+;./soccerlg.c:157: void Trampoline_VOID_P1(u8 bank, void (*func)(u8), u8 p1) {
 ;	---------------------------------
 ; Function Trampoline_VOID_P1
 ; ---------------------------------
@@ -780,7 +795,7 @@ _Trampoline_VOID_P1::
 	ld	ix,#0
 	add	ix,sp
 	ld	b, a
-;./soccerlg.c:155: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:158: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -788,7 +803,7 @@ _Trampoline_VOID_P1::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:157: func(p1);
+;./soccerlg.c:160: func(p1);
 	push	bc
 	ld	a, 4 (ix)
 	ex	de, hl
@@ -800,13 +815,13 @@ _Trampoline_VOID_P1::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:158: SET_BANK_SEGMENT(1, _old);
-;./soccerlg.c:159: }
+;./soccerlg.c:161: SET_BANK_SEGMENT(1, _old);
+;./soccerlg.c:162: }
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./soccerlg.c:161: void Trampoline_VOID_P2(u8 bank, void (*func)(u8, bool), u8 p1, bool p2) {
+;./soccerlg.c:164: void Trampoline_VOID_P2(u8 bank, void (*func)(u8, bool), u8 p1, bool p2) {
 ;	---------------------------------
 ; Function Trampoline_VOID_P2
 ; ---------------------------------
@@ -815,7 +830,7 @@ _Trampoline_VOID_P2::
 	ld	ix,#0
 	add	ix,sp
 	ld	b, a
-;./soccerlg.c:162: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:165: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -823,7 +838,7 @@ _Trampoline_VOID_P2::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:164: func(p1,p2);
+;./soccerlg.c:167: func(p1,p2);
 	push	bc
 	ld	l, 5 (ix)
 ;	spillPairReg hl
@@ -839,13 +854,13 @@ _Trampoline_VOID_P2::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:165: SET_BANK_SEGMENT(1, _old);
-;./soccerlg.c:166: }
+;./soccerlg.c:168: SET_BANK_SEGMENT(1, _old);
+;./soccerlg.c:169: }
 	pop	ix
 	pop	hl
 	pop	af
 	jp	(hl)
-;./soccerlg.c:168: void Trampoline_VOID_16_P2(u8 bank, void (*func)(u16,u16), u16 p1, u16 p2) {
+;./soccerlg.c:171: void Trampoline_VOID_16_P2(u8 bank, void (*func)(u16,u16), u16 p1, u16 p2) {
 ;	---------------------------------
 ; Function Trampoline_VOID_16_P2
 ; ---------------------------------
@@ -857,7 +872,7 @@ _Trampoline_VOID_16_P2::
 	ld	-1 (ix), a
 	ld	c, e
 	ld	b, d
-;./soccerlg.c:169: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:172: u8 _old = GET_BANK_SEGMENT(1);
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-2 (ix), a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
@@ -868,7 +883,7 @@ _Trampoline_VOID_16_P2::
 	ld	hl, #0x77ff
 	ld	a, -1 (ix)
 	ld	(hl), a
-;./soccerlg.c:171: func(p1,p2);
+;./soccerlg.c:174: func(p1,p2);
 	ld	e, 6 (ix)
 	ld	d, 7 (ix)
 	ld	l, 4 (ix)
@@ -888,21 +903,21 @@ _Trampoline_VOID_16_P2::
 	ld	hl, #0x77ff
 	ld	a, -2 (ix)
 	ld	(hl), a
-;./soccerlg.c:172: SET_BANK_SEGMENT(1, _old);
-;./soccerlg.c:173: }
+;./soccerlg.c:175: SET_BANK_SEGMENT(1, _old);
+;./soccerlg.c:176: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	pop	af
 	pop	af
 	jp	(hl)
-;./soccerlg.c:175: u8 Trampoline_U8(u8 bank, u8 (*func)()) {
+;./soccerlg.c:178: u8 Trampoline_U8(u8 bank, u8 (*func)()) {
 ;	---------------------------------
 ; Function Trampoline_U8
 ; ---------------------------------
 _Trampoline_U8::
 	ld	b, a
-;./soccerlg.c:177: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:180: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -910,7 +925,7 @@ _Trampoline_U8::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:179: _res = func();
+;./soccerlg.c:182: _res = func();
 	push	bc
 	ex	de, hl
 	call	___sdcc_call_hl
@@ -921,10 +936,10 @@ _Trampoline_U8::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:181: return _res;
-;./soccerlg.c:182: }
+;./soccerlg.c:184: return _res;
+;./soccerlg.c:185: }
 	ret
-;./soccerlg.c:184: u8 Trampoline_U8_P1(u8 bank, u8 (*func)(u8), u8 p1) {
+;./soccerlg.c:187: u8 Trampoline_U8_P1(u8 bank, u8 (*func)(u8), u8 p1) {
 ;	---------------------------------
 ; Function Trampoline_U8_P1
 ; ---------------------------------
@@ -933,7 +948,7 @@ _Trampoline_U8_P1::
 	ld	ix,#0
 	add	ix,sp
 	ld	b, a
-;./soccerlg.c:186: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:189: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -941,7 +956,7 @@ _Trampoline_U8_P1::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:188: _res = func(p1);
+;./soccerlg.c:191: _res = func(p1);
 	push	bc
 	ld	a, 4 (ix)
 	ex	de, hl
@@ -953,13 +968,13 @@ _Trampoline_U8_P1::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:190: return _res;
-;./soccerlg.c:191: }
+;./soccerlg.c:193: return _res;
+;./soccerlg.c:194: }
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./soccerlg.c:193: u8 Trampoline_U8_P2(u8 bank, u8 (*func)(u8, u8), u8 p1, u8 p2) {
+;./soccerlg.c:196: u8 Trampoline_U8_P2(u8 bank, u8 (*func)(u8, u8), u8 p1, u8 p2) {
 ;	---------------------------------
 ; Function Trampoline_U8_P2
 ; ---------------------------------
@@ -968,7 +983,7 @@ _Trampoline_U8_P2::
 	ld	ix,#0
 	add	ix,sp
 	ld	b, a
-;./soccerlg.c:195: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:198: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -976,7 +991,7 @@ _Trampoline_U8_P2::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:197: _res = func(p1,p2);
+;./soccerlg.c:200: _res = func(p1,p2);
 	push	bc
 	ld	l, 5 (ix)
 ;	spillPairReg hl
@@ -992,13 +1007,13 @@ _Trampoline_U8_P2::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:199: return _res;
-;./soccerlg.c:200: }
+;./soccerlg.c:202: return _res;
+;./soccerlg.c:203: }
 	pop	ix
 	pop	hl
 	pop	bc
 	jp	(hl)
-;./soccerlg.c:202: bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
+;./soccerlg.c:205: bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
 ;	---------------------------------
 ; Function Trampoline_BOOL_P1
 ; ---------------------------------
@@ -1007,7 +1022,7 @@ _Trampoline_BOOL_P1::
 	ld	ix,#0
 	add	ix,sp
 	ld	b, a
-;./soccerlg.c:204: u8 _old = GET_BANK_SEGMENT(1);
+;./soccerlg.c:207: u8 _old = GET_BANK_SEGMENT(1);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	c,(hl)
@@ -1015,7 +1030,7 @@ _Trampoline_BOOL_P1::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:206: _res = func(p1);
+;./soccerlg.c:209: _res = func(p1);
 	push	bc
 	ld	a, 4 (ix)
 	ex	de, hl
@@ -1027,13 +1042,13 @@ _Trampoline_BOOL_P1::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:208: return _res;
-;./soccerlg.c:209: }
+;./soccerlg.c:211: return _res;
+;./soccerlg.c:212: }
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./soccerlg.c:214: void PlayPCM(u8 id){
+;./soccerlg.c:217: void PlayPCM(u8 id){
 ;	---------------------------------
 ; Function PlayPCM
 ; ---------------------------------
@@ -1043,10 +1058,10 @@ _PlayPCM::
 	add	ix,sp
 	dec	sp
 	ld	c, a
-;./soccerlg.c:215: u8 currentSegment = GET_BANK_SEGMENT(1);
+;./soccerlg.c:218: u8 currentSegment = GET_BANK_SEGMENT(1);
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-1 (ix), a
-;./soccerlg.c:216: switch(id){
+;./soccerlg.c:219: switch(id){
 	ld	a, #0x05
 	sub	a, c
 	jp	C, 00107$
@@ -1063,9 +1078,9 @@ _PlayPCM::
 	jp	00104$
 	jp	00105$
 	jp	00106$
-;./soccerlg.c:217: case PCM_CORNERKICK:
+;./soccerlg.c:220: case PCM_CORNERKICK:
 00101$:
-;./soccerlg.c:218: VGM_Pause();
+;./soccerlg.c:221: VGM_Pause();
 	call	_VGM_Pause
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1073,16 +1088,16 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x2c
-;./soccerlg.c:220: PCM_Play_11K((u16)g_Data_PCM_CornerKick);
+;./soccerlg.c:223: PCM_Play_11K((u16)g_Data_PCM_CornerKick);
 	ld	hl, #_g_Data_PCM_CornerKick
 	call	_PCM_Play_11K
-;./soccerlg.c:221: VGM_Resume();
+;./soccerlg.c:224: VGM_Resume();
 	call	_VGM_Resume
-;./soccerlg.c:222: break;
+;./soccerlg.c:225: break;
 	jp	00107$
-;./soccerlg.c:223: case PCM_KICKOFF:
+;./soccerlg.c:226: case PCM_KICKOFF:
 00102$:
-;./soccerlg.c:224: VGM_Stop();
+;./soccerlg.c:227: VGM_Stop();
 	call	_VGM_Stop
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1090,14 +1105,14 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x2d
-;./soccerlg.c:226: PCM_Play_11K((u16)g_Data_PCM_KickOff);
+;./soccerlg.c:229: PCM_Play_11K((u16)g_Data_PCM_KickOff);
 	ld	hl, #_g_Data_PCM_KickOff
 	call	_PCM_Play_11K
-;./soccerlg.c:227: break;
+;./soccerlg.c:230: break;
 	jp	00107$
-;./soccerlg.c:228: case PCM_INGOAL:
+;./soccerlg.c:231: case PCM_INGOAL:
 00103$:
-;./soccerlg.c:229: VGM_Pause();
+;./soccerlg.c:232: VGM_Pause();
 	call	_VGM_Pause
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1105,7 +1120,7 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x2e
-;./soccerlg.c:231: PCM_Play_11K((u16)g_Data_PCM_InGoal_1);
+;./soccerlg.c:234: PCM_Play_11K((u16)g_Data_PCM_InGoal_1);
 	ld	hl, #_g_Data_PCM_InGoal_1
 	call	_PCM_Play_11K
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
@@ -1114,7 +1129,7 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x2f
-;./soccerlg.c:233: PCM_Play_11K((u16)g_Data_PCM_InGoal_2);
+;./soccerlg.c:236: PCM_Play_11K((u16)g_Data_PCM_InGoal_2);
 	ld	hl, #_g_Data_PCM_InGoal_2
 	call	_PCM_Play_11K
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
@@ -1123,19 +1138,19 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x30
-;./soccerlg.c:235: PCM_Play_11K((u16)g_Data_PCM_InGoal_3);
+;./soccerlg.c:238: PCM_Play_11K((u16)g_Data_PCM_InGoal_3);
 	ld	hl, #_g_Data_PCM_InGoal_3
 	call	_PCM_Play_11K
-;./soccerlg.c:236: PCM_Play_11K((u16)g_Data_PCM_InGoal_3);
+;./soccerlg.c:239: PCM_Play_11K((u16)g_Data_PCM_InGoal_3);
 	ld	hl, #_g_Data_PCM_InGoal_3
 	call	_PCM_Play_11K
-;./soccerlg.c:237: VGM_Resume();
+;./soccerlg.c:240: VGM_Resume();
 	call	_VGM_Resume
-;./soccerlg.c:238: break;
+;./soccerlg.c:241: break;
 	jp	00107$
-;./soccerlg.c:239: case PCM_THROWIN:
+;./soccerlg.c:242: case PCM_THROWIN:
 00104$:
-;./soccerlg.c:240: VGM_Pause();
+;./soccerlg.c:243: VGM_Pause();
 	call	_VGM_Pause
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1143,16 +1158,16 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x31
-;./soccerlg.c:242: PCM_Play_11K((u16)g_Data_PCM_ThrowIn);
+;./soccerlg.c:245: PCM_Play_11K((u16)g_Data_PCM_ThrowIn);
 	ld	hl, #_g_Data_PCM_ThrowIn
 	call	_PCM_Play_11K
-;./soccerlg.c:243: VGM_Resume();
+;./soccerlg.c:246: VGM_Resume();
 	call	_VGM_Resume
-;./soccerlg.c:244: break;
+;./soccerlg.c:247: break;
 	jp	00107$
-;./soccerlg.c:245: case PCM_GOALKICK:
+;./soccerlg.c:248: case PCM_GOALKICK:
 00105$:
-;./soccerlg.c:246: VGM_Pause();
+;./soccerlg.c:249: VGM_Pause();
 	call	_VGM_Pause
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1160,16 +1175,16 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x32
-;./soccerlg.c:248: PCM_Play_11K((u16)g_Data_PCM_GoalKick);
+;./soccerlg.c:251: PCM_Play_11K((u16)g_Data_PCM_GoalKick);
 	ld	hl, #_g_Data_PCM_GoalKick
 	call	_PCM_Play_11K
-;./soccerlg.c:249: VGM_Resume();
+;./soccerlg.c:252: VGM_Resume();
 	call	_VGM_Resume
-;./soccerlg.c:250: break;
+;./soccerlg.c:253: break;
 	jp	00107$
-;./soccerlg.c:251: case PCM_REFEREER:
+;./soccerlg.c:254: case PCM_REFEREER:
 00106$:
-;./soccerlg.c:252: VGM_Pause();
+;./soccerlg.c:255: VGM_Pause();
 	call	_VGM_Pause
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1177,10 +1192,10 @@ _PlayPCM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x33
-;./soccerlg.c:254: PCM_Play_11K((u16)g_Data_PCM_Refereer);
+;./soccerlg.c:257: PCM_Play_11K((u16)g_Data_PCM_Refereer);
 	ld	hl, #_g_Data_PCM_Refereer
 	call	_PCM_Play_11K
-;./soccerlg.c:256: }
+;./soccerlg.c:259: }
 00107$:
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1190,25 +1205,25 @@ _PlayPCM::
 	ld	hl, #0x77ff
 	ld	a, -1 (ix)
 	ld	(hl), a
-;./soccerlg.c:257: SET_BANK_SEGMENT(1, currentSegment);
-;./soccerlg.c:259: }
+;./soccerlg.c:260: SET_BANK_SEGMENT(1, currentSegment);
+;./soccerlg.c:262: }
 	inc	sp
 	pop	ix
 	ret
-;./soccerlg.c:264: void PlayAyFx(u8 id){
+;./soccerlg.c:267: void PlayAyFx(u8 id){
 ;	---------------------------------
 ; Function PlayAyFx
 ; ---------------------------------
 _PlayAyFx::
 	ld	b, a
-;./soccerlg.c:265: ayFX_Mute();
+;./soccerlg.c:268: ayFX_Mute();
 	push	bc
 	call	_ayFX_Mute
 	pop	bc
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:131: inline void ayFX_SetChannel(u8 chan) { ayFX_Channel = 3 - chan; }
 	ld	hl, #_ayFX_Channel
 	ld	(hl), #0x01
-;./soccerlg.c:267: u8 currentSegment = GET_BANK_SEGMENT(1);
+;./soccerlg.c:270: u8 currentSegment = GET_BANK_SEGMENT(1);
 	ld	de, #_g_Bank0Segment+1
 	ld	a, (de)
 	ld	c, a
@@ -1218,7 +1233,7 @@ _PlayAyFx::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x39
-;./soccerlg.c:269: ayFX_PlayBank(id,0);
+;./soccerlg.c:272: ayFX_PlayBank(id,0);
 	push	bc
 	push	de
 	ld	l, #0x00
@@ -1234,10 +1249,10 @@ _PlayAyFx::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), c
-;./soccerlg.c:270: SET_BANK_SEGMENT(1, currentSegment);
-;./soccerlg.c:272: }
+;./soccerlg.c:273: SET_BANK_SEGMENT(1, currentSegment);
+;./soccerlg.c:275: }
 	ret
-;./soccerlg.c:279: void PlayVGM(u8 vgmId){
+;./soccerlg.c:282: void PlayVGM(u8 vgmId){
 ;	---------------------------------
 ; Function PlayVGM
 ; ---------------------------------
@@ -1247,13 +1262,13 @@ _PlayVGM::
 	add	ix,sp
 	dec	sp
 	ld	c, a
-;./soccerlg.c:282: g_currentVGMPlayerSong=vgmId;
+;./soccerlg.c:284: g_currentVGMPlayerSong=vgmId;
 	ld	hl, #_g_currentVGMPlayerSong
 	ld	(hl), c
-;./soccerlg.c:283: u8 currentSegment = GET_BANK_SEGMENT(1);
+;./soccerlg.c:285: u8 currentSegment = GET_BANK_SEGMENT(1);
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-1 (ix), a
-;./soccerlg.c:284: g_currentVGMPlayingSegment=g_MusicEntry[vgmId].Segment;
+;./soccerlg.c:286: g_currentVGMPlayingSegment=g_MusicEntry[vgmId].Segment;
 	ld	de, #_g_MusicEntry+0
 	ld	b, #0x00
 	ld	l, c
@@ -1273,7 +1288,7 @@ _PlayVGM::
 	inc	hl
 	inc	hl
 	ld	a, (hl)
-;./soccerlg.c:285: SET_BANK_SEGMENT(1, g_currentVGMPlayingSegment);
+;./soccerlg.c:287: SET_BANK_SEGMENT(1, g_currentVGMPlayingSegment);
 	ld	(_g_currentVGMPlayingSegment+0), a
 	ld	b, a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
@@ -1281,12 +1296,14 @@ _PlayVGM::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:286: VGM_Play((void*)g_MusicEntry[vgmId].Data,vgmId!=VGM_PLAYERS_PRESENTATION && vgmId!=VGM_PUBLIC_PRESENTATION);
+;./soccerlg.c:288: VGM_Play((void*)g_MusicEntry[vgmId].Data,vgmId!=VGM_PLAYERS_PRESENTATION && vgmId!=VGM_PUBLIC_PRESENTATION && vgmId!=VGM_REFEERER);
 	ld	a, c
 	dec	a
 	jr	Z, 00120$
-	ld	a, c
-	sub	a, #0x04
+	ld	a,c
+	cp	a,#0x04
+	jr	Z, 00120$
+	sub	a, #0x05
 	jr	NZ, 00121$
 00120$:
 	ld	c, #0x00
@@ -1313,21 +1330,21 @@ _PlayVGM::
 	ld	hl, #0x77ff
 	ld	a, -1 (ix)
 	ld	(hl), a
-;./soccerlg.c:288: VGM_Resume();
+;./soccerlg.c:290: VGM_Resume();
 	call	_VGM_Resume
-;./soccerlg.c:289: }
+;./soccerlg.c:291: }
 	inc	sp
 	pop	ix
 	ret
-;./soccerlg.c:290: bool VGMNotification(u8 id)
+;./soccerlg.c:292: bool VGMNotification(u8 id)
 ;	---------------------------------
 ; Function VGMNotification
 ; ---------------------------------
 _VGMNotification::
 	ld	c, a
-;./soccerlg.c:292: __asm di __endasm;
+;./soccerlg.c:294: __asm di __endasm;
 	di	
-;./soccerlg.c:293: switch (id)
+;./soccerlg.c:295: switch (id)
 	ld	a, c
 	or	a, a
 	jr	Z, 00101$
@@ -1337,16 +1354,16 @@ _VGMNotification::
 	inc	c
 	jr	Z, 00103$
 	jp	00104$
-;./soccerlg.c:295: case 0x00: // End of data segment
+;./soccerlg.c:297: case 0x00: // End of data segment
 00101$:
-;./soccerlg.c:296: g_currentVGMPlayingSegment++;
+;./soccerlg.c:298: g_currentVGMPlayingSegment++;
 	ld	iy, #_g_currentVGMPlayingSegment
 	inc	0 (iy)
-;./soccerlg.c:297: break;
+;./soccerlg.c:299: break;
 	jp	00104$
-;./soccerlg.c:299: case 0x01: // Reach loop marker
+;./soccerlg.c:301: case 0x01: // Reach loop marker
 00102$:
-;./soccerlg.c:300: g_currentVGMPlayingSegment=g_MusicEntry[g_currentVGMPlayerSong].Segment;
+;./soccerlg.c:302: g_currentVGMPlayingSegment=g_MusicEntry[g_currentVGMPlayerSong].Segment;
 	ld	bc, #_g_MusicEntry+0
 	ld	de, (_g_currentVGMPlayerSong)
 	ld	d, #0x00
@@ -1360,27 +1377,27 @@ _VGMNotification::
 	add	hl, de
 	ld	a, (hl)
 	ld	(_g_currentVGMPlayingSegment+0), a
-;./soccerlg.c:301: break;
+;./soccerlg.c:303: break;
 	jp	00104$
-;./soccerlg.c:303: case 0xFF: // Jump to loop marker
+;./soccerlg.c:305: case 0xFF: // Jump to loop marker
 00103$:
-;./soccerlg.c:304: g_VgmPublicPresentationEnded=TRUE;
+;./soccerlg.c:306: g_VgmPublicPresentationEnded=TRUE;
 	ld	iy, #_g_VgmPublicPresentationEnded
 	ld	0 (iy), #0x01
-;./soccerlg.c:306: }
+;./soccerlg.c:308: }
 00104$:
-;./soccerlg.c:307: __asm ei __endasm;
+;./soccerlg.c:309: __asm ei __endasm;
 	ei	
-;./soccerlg.c:308: return TRUE;
+;./soccerlg.c:310: return TRUE;
 	ld	a, #0x01
-;./soccerlg.c:309: }
+;./soccerlg.c:311: }
 	ret
-;./soccerlg.c:314: void LoadMsxVdpFonts() {
+;./soccerlg.c:316: void LoadMsxVdpFonts() {
 ;	---------------------------------
 ; Function LoadMsxVdpFonts
 ; ---------------------------------
 _LoadMsxVdpFonts::
-;./soccerlg.c:315: u8 currentSegment = GET_BANK_SEGMENT(1);
+;./soccerlg.c:317: u8 currentSegment = GET_BANK_SEGMENT(1);
 	ld	bc, #_g_Bank0Segment+1
 	ld	a, (bc)
 	ld	e, a
@@ -1390,7 +1407,7 @@ _LoadMsxVdpFonts::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x1e
-;./soccerlg.c:317: Print_SetTextFont((const void*)g_Data_Fonts, 1);
+;./soccerlg.c:319: Print_SetTextFont((const void*)g_Data_Fonts, 1);
 	push	bc
 	push	de
 	ld	a, #0x01
@@ -1406,34 +1423,25 @@ _LoadMsxVdpFonts::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), e
-;./soccerlg.c:318: SET_BANK_SEGMENT(1, currentSegment);
-;./soccerlg.c:319: }
+;./soccerlg.c:320: SET_BANK_SEGMENT(1, currentSegment);
+;./soccerlg.c:321: }
 	ret
-;./soccerlg.c:326: void V9990_WaitSynch()
+;./soccerlg.c:328: void V9990_WaitSynch()
 ;	---------------------------------
 ; Function V9990_WaitSynch
 ; ---------------------------------
 _V9990_WaitSynch::
-;./soccerlg.c:328: while(!g_VSynch) {}
+;./soccerlg.c:330: while(!g_VSynch) {}
 00101$:
 	ld	a, (_g_VSynch+0)
 	or	a, a
 	jr	Z, 00101$
-;./soccerlg.c:329: g_VSynch = FALSE;
+;./soccerlg.c:331: g_VSynch = FALSE;
 	ld	hl, #_g_VSynch
 	ld	(hl), #0x00
-;./soccerlg.c:330: g_FrameCounter++;
-	ld	iy, #_g_FrameCounter
-	inc	0 (iy)
-;./soccerlg.c:331: if(g_FrameCounter==60){
-	ld	a, (_g_FrameCounter+0)
-	sub	a, #0x3c
-	ret	NZ
-;./soccerlg.c:332: g_FrameCounter=0;
-	ld	0 (iy), #0x00
-;./soccerlg.c:335: }
+;./soccerlg.c:334: }
 	ret
-;./soccerlg.c:336: void V9990_LoadButtonsImageData(){
+;./soccerlg.c:335: void V9990_LoadButtonsImageData(){
 ;	---------------------------------
 ; Function V9990_LoadButtonsImageData
 ; ---------------------------------
@@ -1442,7 +1450,7 @@ _V9990_LoadButtonsImageData::
 	ld	ix,#0
 	add	ix,sp
 	push	af
-;./soccerlg.c:337: u8 currentSegment = GET_BANK_SEGMENT(1);
+;./soccerlg.c:336: u8 currentSegment = GET_BANK_SEGMENT(1);
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-2 (ix), a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
@@ -1451,7 +1459,7 @@ _V9990_LoadButtonsImageData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x2a
-;./soccerlg.c:339: V9_WriteVRAM(V9_P1_PGT_A, g_Data_Img_Buttons_Presentation_Part1, sizeof(g_Data_Img_Buttons_Presentation_Part1)); // Load tiles (part 1)
+;./soccerlg.c:338: V9_WriteVRAM(V9_P1_PGT_A, g_Data_Img_Buttons_Presentation_Part1, sizeof(g_Data_Img_Buttons_Presentation_Part1)); // Load tiles (part 1)
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: inline void V9_WriteVRAM(u32 addr, const u8* src, u16 count) { V9_SetWriteAddress(addr); V9_WriteVRAM_CurrentAddr(src, count); }
 	ld	de, #0x0000
 	ld	hl, #0x0000
@@ -1465,7 +1473,7 @@ _V9990_LoadButtonsImageData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x2b
-;./soccerlg.c:341: V9_WriteVRAM(V9_P1_PGT_A + 16384, g_Data_Img_Buttons_Presentation_Part2, sizeof(g_Data_Img_Buttons_Presentation_Part2)); // Load tiles (part 2)	
+;./soccerlg.c:340: V9_WriteVRAM(V9_P1_PGT_A + 16384, g_Data_Img_Buttons_Presentation_Part2, sizeof(g_Data_Img_Buttons_Presentation_Part2)); // Load tiles (part 2)	
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: inline void V9_WriteVRAM(u32 addr, const u8* src, u16 count) { V9_SetWriteAddress(addr); V9_WriteVRAM_CurrentAddr(src, count); }
 	ld	de, #0x4000
 	ld	hl, #0x0000
@@ -1479,7 +1487,7 @@ _V9990_LoadButtonsImageData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
 	ld	hl, #0x77ff
 	ld	(hl), #0x27
-;./soccerlg.c:343: V9_SetPalette(0, 16, g_Data_Palette_Buttons); 
+;./soccerlg.c:342: V9_SetPalette(0, 16, g_Data_Palette_Buttons); 
 	ld	bc, #_g_Data_Palette_Buttons+0
 ;./soccerlg.c:1028: ERROR: no line number 1028 in file ./soccerlg.c
 ;	spillPairReg hl
@@ -1506,7 +1514,7 @@ _V9990_LoadButtonsImageData::
 	inc	bc
 	inc	h
 	jp	00139$
-;./soccerlg.c:343: ERROR: no line number 343 in file ./soccerlg.c
+;./soccerlg.c:342: ERROR: no line number 342 in file ./soccerlg.c
 00129$:
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1516,12 +1524,12 @@ _V9990_LoadButtonsImageData::
 	ld	hl, #0x77ff
 	ld	a, -2 (ix)
 	ld	(hl), a
+;./soccerlg.c:343: ERROR: no line number 343 in file ./soccerlg.c
 ;./soccerlg.c:344: ERROR: no line number 344 in file ./soccerlg.c
-;./soccerlg.c:345: ERROR: no line number 345 in file ./soccerlg.c
 	ld	sp, ix
 	pop	ix
 	ret
-;./soccerlg.c:347: ERROR: no line number 347 in file ./soccerlg.c
+;./soccerlg.c:346: ERROR: no line number 346 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_LoadP1LayerA
 ; ---------------------------------
@@ -1530,7 +1538,7 @@ _V9990_LoadP1LayerA::
 	ld	ix,#0
 	add	ix,sp
 	dec	sp
-;./soccerlg.c:348: ERROR: no line number 348 in file ./soccerlg.c
+;./soccerlg.c:347: ERROR: no line number 347 in file ./soccerlg.c
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-1 (ix), a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:353: ERROR: no line number 353 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
@@ -1546,7 +1554,7 @@ _V9990_LoadP1LayerA::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x23
-;./soccerlg.c:351: ERROR: no line number 351 in file ./soccerlg.c
+;./soccerlg.c:350: ERROR: no line number 350 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x0000
 	ld	hl, #0x0000
@@ -1560,7 +1568,7 @@ _V9990_LoadP1LayerA::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x24
-;./soccerlg.c:353: ERROR: no line number 353 in file ./soccerlg.c
+;./soccerlg.c:352: ERROR: no line number 352 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x2000
 	ld	hl, #0x0000
@@ -1574,7 +1582,7 @@ _V9990_LoadP1LayerA::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x25
-;./soccerlg.c:355: ERROR: no line number 355 in file ./soccerlg.c
+;./soccerlg.c:354: ERROR: no line number 354 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x6000
 	ld	hl, #0x0000
@@ -1597,12 +1605,12 @@ _V9990_LoadP1LayerA::
 	ld	hl, #0x77ff
 	ld	a, -1 (ix)
 	ld	(hl), a
+;./soccerlg.c:356: ERROR: no line number 356 in file ./soccerlg.c
 ;./soccerlg.c:357: ERROR: no line number 357 in file ./soccerlg.c
-;./soccerlg.c:358: ERROR: no line number 358 in file ./soccerlg.c
 	inc	sp
 	pop	ix
 	ret
-;./soccerlg.c:359: ERROR: no line number 359 in file ./soccerlg.c
+;./soccerlg.c:358: ERROR: no line number 358 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_LoadP1LayerB
 ; ---------------------------------
@@ -1611,7 +1619,7 @@ _V9990_LoadP1LayerB::
 	ld	ix,#0
 	add	ix,sp
 	dec	sp
-;./soccerlg.c:360: ERROR: no line number 360 in file ./soccerlg.c
+;./soccerlg.c:359: ERROR: no line number 359 in file ./soccerlg.c
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-1 (ix), a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:353: ERROR: no line number 353 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
@@ -1627,7 +1635,7 @@ _V9990_LoadP1LayerB::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x34
-;./soccerlg.c:363: ERROR: no line number 363 in file ./soccerlg.c
+;./soccerlg.c:362: ERROR: no line number 362 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x0000
 	ld	hl, #0x0004
@@ -1641,7 +1649,7 @@ _V9990_LoadP1LayerB::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x35
-;./soccerlg.c:365: ERROR: no line number 365 in file ./soccerlg.c
+;./soccerlg.c:364: ERROR: no line number 364 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x4000
 	ld	hl, #0x0004
@@ -1655,7 +1663,7 @@ _V9990_LoadP1LayerB::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x36
-;./soccerlg.c:367: ERROR: no line number 367 in file ./soccerlg.c
+;./soccerlg.c:366: ERROR: no line number 366 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x8000
 	ld	hl, #0x0004
@@ -1669,7 +1677,7 @@ _V9990_LoadP1LayerB::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x37
-;./soccerlg.c:369: ERROR: no line number 369 in file ./soccerlg.c
+;./soccerlg.c:368: ERROR: no line number 368 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0xc000
 	ld	hl, #0x0004
@@ -1683,7 +1691,8 @@ _V9990_LoadP1LayerB::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x38
-;./soccerlg.c:371: ERROR: no line number 371 in file ./soccerlg.c
+;./soccerlg.c:370: ERROR: no line number 370 in file ./soccerlg.c
+;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x0000
 	ld	hl, #0x0005
 	call	_V9_SetWriteAddress
@@ -1698,17 +1707,17 @@ _V9990_LoadP1LayerB::
 	ld	hl, #0x77ff
 	ld	a, -1 (ix)
 	ld	(hl), a
-;./soccerlg.c:372: ERROR: no line number 372 in file ./soccerlg.c
-;./soccerlg.c:374: ERROR: no line number 374 in file ./soccerlg.c
+;./soccerlg.c:371: ERROR: no line number 371 in file ./soccerlg.c
+;./soccerlg.c:373: ERROR: no line number 373 in file ./soccerlg.c
 	inc	sp
 	pop	ix
 	ret
-;./soccerlg.c:376: ERROR: no line number 376 in file ./soccerlg.c
+;./soccerlg.c:375: ERROR: no line number 375 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_LoadImagePresentationData
 ; ---------------------------------
 _V9990_LoadImagePresentationData::
-;./soccerlg.c:377: ERROR: no line number 377 in file ./soccerlg.c
+;./soccerlg.c:376: ERROR: no line number 376 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	b,(hl)
@@ -1716,7 +1725,7 @@ _V9990_LoadImagePresentationData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x1f
-;./soccerlg.c:379: ERROR: no line number 379 in file ./soccerlg.c
+;./soccerlg.c:378: ERROR: no line number 378 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x0000
 	ld	hl, #0x0000
@@ -1732,7 +1741,7 @@ _V9990_LoadImagePresentationData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x20
-;./soccerlg.c:381: ERROR: no line number 381 in file ./soccerlg.c
+;./soccerlg.c:380: ERROR: no line number 380 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x4000
 	ld	hl, #0x0000
@@ -1748,7 +1757,7 @@ _V9990_LoadImagePresentationData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x21
-;./soccerlg.c:383: ERROR: no line number 383 in file ./soccerlg.c
+;./soccerlg.c:382: ERROR: no line number 382 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x8000
 	ld	hl, #0x0000
@@ -1764,7 +1773,7 @@ _V9990_LoadImagePresentationData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x22
-;./soccerlg.c:385: ERROR: no line number 385 in file ./soccerlg.c
+;./soccerlg.c:384: ERROR: no line number 384 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0xc000
 	ld	hl, #0x0000
@@ -1780,10 +1789,10 @@ _V9990_LoadImagePresentationData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), b
+;./soccerlg.c:385: ERROR: no line number 385 in file ./soccerlg.c
 ;./soccerlg.c:386: ERROR: no line number 386 in file ./soccerlg.c
-;./soccerlg.c:387: ERROR: no line number 387 in file ./soccerlg.c
 	ret
-;./soccerlg.c:389: ERROR: no line number 389 in file ./soccerlg.c
+;./soccerlg.c:388: ERROR: no line number 388 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_LoadMenuTeamsData
 ; ---------------------------------
@@ -1794,7 +1803,7 @@ _V9990_LoadMenuTeamsData::
 	ld	hl, #-5
 	add	hl, sp
 	ld	sp, hl
-;./soccerlg.c:390: ERROR: no line number 390 in file ./soccerlg.c
+;./soccerlg.c:389: ERROR: no line number 389 in file ./soccerlg.c
 	ld	a, (#(_g_Bank0Segment + 1) + 0)
 	ld	-5 (ix), a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
@@ -1803,7 +1812,7 @@ _V9990_LoadMenuTeamsData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x26
-;./soccerlg.c:392: ERROR: no line number 392 in file ./soccerlg.c
+;./soccerlg.c:391: ERROR: no line number 391 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x2000
 	ld	hl, #0x0004
@@ -1817,7 +1826,7 @@ _V9990_LoadMenuTeamsData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x27
-;./soccerlg.c:394: ERROR: no line number 394 in file ./soccerlg.c
+;./soccerlg.c:393: ERROR: no line number 393 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x6000
 	ld	hl, #0x0004
@@ -1832,7 +1841,7 @@ _V9990_LoadMenuTeamsData::
 	ld	de, #0x1000
 	ld	hl, #0x0000
 	call	_V9_FillVRAM16_CurrentAddr
-;./soccerlg.c:396: ERROR: no line number 396 in file ./soccerlg.c
+;./soccerlg.c:395: ERROR: no line number 395 in file ./soccerlg.c
 	ld	-4 (ix), #<(_g_Data_Palette_Gray_Scale)
 	ld	-3 (ix), #>(_g_Data_Palette_Gray_Scale)
 ;./soccerlg.c:1028: ERROR: no line number 1028 in file ./soccerlg.c
@@ -1856,7 +1865,7 @@ _V9990_LoadMenuTeamsData::
 00179$:
 	inc	-1 (ix)
 	jp	00142$
-;./soccerlg.c:396: ERROR: no line number 396 in file ./soccerlg.c
+;./soccerlg.c:395: ERROR: no line number 395 in file ./soccerlg.c
 00122$:
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1864,7 +1873,7 @@ _V9990_LoadMenuTeamsData::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x25
-;./soccerlg.c:398: ERROR: no line number 398 in file ./soccerlg.c
+;./soccerlg.c:397: ERROR: no line number 397 in file ./soccerlg.c
 	ld	bc, #_g_Data_Palette_Teams_Colors+0
 ;./soccerlg.c:1028: ERROR: no line number 1028 in file ./soccerlg.c
 ;	spillPairReg hl
@@ -1891,7 +1900,7 @@ _V9990_LoadMenuTeamsData::
 	inc	bc
 	inc	h
 	jp	00145$
-;./soccerlg.c:398: ERROR: no line number 398 in file ./soccerlg.c
+;./soccerlg.c:397: ERROR: no line number 397 in file ./soccerlg.c
 00132$:
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
 	ld	hl, #(_g_Bank0Segment + 1)
@@ -1901,17 +1910,17 @@ _V9990_LoadMenuTeamsData::
 	ld	hl, #0x77ff
 	ld	a, -5 (ix)
 	ld	(hl), a
+;./soccerlg.c:398: ERROR: no line number 398 in file ./soccerlg.c
 ;./soccerlg.c:399: ERROR: no line number 399 in file ./soccerlg.c
-;./soccerlg.c:400: ERROR: no line number 400 in file ./soccerlg.c
 	ld	sp, ix
 	pop	ix
 	ret
-;./soccerlg.c:402: ERROR: no line number 402 in file ./soccerlg.c
+;./soccerlg.c:401: ERROR: no line number 401 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_LoadSprites
 ; ---------------------------------
 _V9990_LoadSprites::
-;./soccerlg.c:403: ERROR: no line number 403 in file ./soccerlg.c
+;./soccerlg.c:402: ERROR: no line number 402 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
 	ld	hl,#(_g_Bank0Segment + 1)
 	ld	b,(hl)
@@ -1925,7 +1934,7 @@ _V9990_LoadSprites::
 ;	spillPairReg hl
 	ld	a, #0x19
 	call	_V9_SetRegister
-;./soccerlg.c:406: ERROR: no line number 406 in file ./soccerlg.c
+;./soccerlg.c:405: ERROR: no line number 405 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0x8000
 	ld	hl, #0x0000
@@ -1941,7 +1950,7 @@ _V9990_LoadSprites::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x29
-;./soccerlg.c:408: ERROR: no line number 408 in file ./soccerlg.c
+;./soccerlg.c:407: ERROR: no line number 407 in file ./soccerlg.c
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: ERROR: no line number 371 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h
 	ld	de, #0xc000
 	ld	hl, #0x0000
@@ -1957,10 +1966,10 @@ _V9990_LoadSprites::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), b
-;./soccerlg.c:409: ERROR: no line number 409 in file ./soccerlg.c
-;./soccerlg.c:411: ERROR: no line number 411 in file ./soccerlg.c
+;./soccerlg.c:408: ERROR: no line number 408 in file ./soccerlg.c
+;./soccerlg.c:410: ERROR: no line number 410 in file ./soccerlg.c
 	ret
-;./soccerlg.c:413: ERROR: no line number 413 in file ./soccerlg.c
+;./soccerlg.c:412: ERROR: no line number 412 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_PrintLayerAStringAtPos
 ; ---------------------------------
@@ -1972,14 +1981,14 @@ _V9990_PrintLayerAStringAtPos::
 	push	af
 	ld	-1 (ix), a
 	ld	-2 (ix), l
-;./soccerlg.c:416: ERROR: no line number 416 in file ./soccerlg.c
+;./soccerlg.c:415: ERROR: no line number 415 in file ./soccerlg.c
 	ld	e, 4 (ix)
 	ld	d, 5 (ix)
 00101$:
 	ld	a, (de)
 	or	a, a
 	jr	Z, 00106$
-;./soccerlg.c:417: ERROR: no line number 417 in file ./soccerlg.c
+;./soccerlg.c:416: ERROR: no line number 416 in file ./soccerlg.c
 	inc	de
 	ld	-4 (ix), a
 	ld	-3 (ix), #0x00
@@ -2030,18 +2039,18 @@ _V9990_PrintLayerAStringAtPos::
 	pop	hl
 	push	hl
 	call	_V9_Poke16_CurrentAddr
-;./soccerlg.c:418: ERROR: no line number 418 in file ./soccerlg.c
+;./soccerlg.c:417: ERROR: no line number 417 in file ./soccerlg.c
 	inc	-1 (ix)
-;./soccerlg.c:419: ERROR: no line number 419 in file ./soccerlg.c
+;./soccerlg.c:418: ERROR: no line number 418 in file ./soccerlg.c
 	jp	00101$
 00106$:
-;./soccerlg.c:422: ERROR: no line number 422 in file ./soccerlg.c
+;./soccerlg.c:421: ERROR: no line number 421 in file ./soccerlg.c
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	pop	af
 	jp	(hl)
-;./soccerlg.c:424: ERROR: no line number 424 in file ./soccerlg.c
+;./soccerlg.c:423: ERROR: no line number 423 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9990_ClearTextFromLayerA
 ; ---------------------------------
@@ -2052,7 +2061,7 @@ _V9990_ClearTextFromLayerA::
 	push	af
 	ld	c, a
 	ld	-2 (ix), l
-;./soccerlg.c:425: ERROR: no line number 425 in file ./soccerlg.c
+;./soccerlg.c:424: ERROR: no line number 424 in file ./soccerlg.c
 	ld	-1 (ix), #0x00
 00105$:
 	ld	a, -1 (ix)
@@ -2098,54 +2107,68 @@ _V9990_ClearTextFromLayerA::
 	pop	bc
 	ld	hl, #0x0000
 	call	_V9_Poke16_CurrentAddr
-;./soccerlg.c:427: ERROR: no line number 427 in file ./soccerlg.c
+;./soccerlg.c:426: ERROR: no line number 426 in file ./soccerlg.c
 	inc	c
-;./soccerlg.c:425: ERROR: no line number 425 in file ./soccerlg.c
+;./soccerlg.c:424: ERROR: no line number 424 in file ./soccerlg.c
 	inc	-1 (ix)
 	jp	00105$
 00107$:
-;./soccerlg.c:429: ERROR: no line number 429 in file ./soccerlg.c
+;./soccerlg.c:428: ERROR: no line number 428 in file ./soccerlg.c
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;./soccerlg.c:431: ERROR: no line number 431 in file ./soccerlg.c
+;./soccerlg.c:430: ERROR: no line number 430 in file ./soccerlg.c
 ;	---------------------------------
 ; Function V9_InterruptVBlank
 ; ---------------------------------
 _V9_InterruptVBlank::
-;./soccerlg.c:432: ERROR: no line number 432 in file ./soccerlg.c
+;./soccerlg.c:431: ERROR: no line number 431 in file ./soccerlg.c
 	ld	hl, #_g_VSynch
 	ld	(hl), #0x01
 ;./soccerlg.c:433: ERROR: no line number 433 in file ./soccerlg.c
-	call	_PlaySounds
+	ld	iy, #_g_FrameCounter
+	inc	0 (iy)
+;./soccerlg.c:434: ERROR: no line number 434 in file ./soccerlg.c
+	ld	a, (_g_FrameCounter+0)
+	sub	a, #0x3c
+	jr	NZ, 00102$
+;./soccerlg.c:435: ERROR: no line number 435 in file ./soccerlg.c
+	ld	hl, (_g_TimeCounter)
+	inc	hl
+	ld	(_g_TimeCounter), hl
 ;./soccerlg.c:436: ERROR: no line number 436 in file ./soccerlg.c
+	ld	0 (iy), #0x00
+00102$:
+;./soccerlg.c:438: ERROR: no line number 438 in file ./soccerlg.c
+	call	_PlaySounds
+;./soccerlg.c:440: ERROR: no line number 440 in file ./soccerlg.c
 	ld	iy, #_g_Timer
 	inc	0 (iy)
-;./soccerlg.c:440: ERROR: no line number 440 in file ./soccerlg.c
+;./soccerlg.c:444: ERROR: no line number 444 in file ./soccerlg.c
 	ld	a, (_g_FieldScrollingActionInProgress+0)
 	inc	a
 	ret	Z
-;./soccerlg.c:441: ERROR: no line number 441 in file ./soccerlg.c
+;./soccerlg.c:445: ERROR: no line number 445 in file ./soccerlg.c
 	ld	de, #_TickGameFieldScrolling
 	ld	a, #0x02
-;./soccerlg.c:446: ERROR: no line number 446 in file ./soccerlg.c
+;./soccerlg.c:450: ERROR: no line number 450 in file ./soccerlg.c
 	jp	_Trampoline_VOID
-;./soccerlg.c:448: ERROR: no line number 448 in file ./soccerlg.c
+;./soccerlg.c:452: ERROR: no line number 452 in file ./soccerlg.c
 ;	---------------------------------
 ; Function InterruptHook
 ; ---------------------------------
 _InterruptHook::
-;./soccerlg.c:460: ERROR: no line number 460 in file ./soccerlg.c
+;./soccerlg.c:465: ERROR: no line number 465 in file ./soccerlg.c
 	in	a, (0x99)
 	in	a, (0x66)
 	out	(0x66), a
 	rra
 	call	c, _V9_InterruptVBlank
-;./soccerlg.c:461: ERROR: no line number 461 in file ./soccerlg.c
+;./soccerlg.c:466: ERROR: no line number 466 in file ./soccerlg.c
 	ret
-;./soccerlg.c:467: ERROR: no line number 467 in file ./soccerlg.c
+;./soccerlg.c:472: ERROR: no line number 472 in file ./soccerlg.c
 ;	---------------------------------
 ; Function Math_Abs32
 ; ---------------------------------
@@ -2169,20 +2192,20 @@ _Math_Abs32::
 ;	spillPairReg hl
 ;	spillPairReg hl
 	ret
-;./soccerlg.c:469: ERROR: no line number 469 in file ./soccerlg.c
+;./soccerlg.c:474: ERROR: no line number 474 in file ./soccerlg.c
 ;	---------------------------------
 ; Function GetTeamStats
 ; ---------------------------------
 _GetTeamStats::
 	ld	c, a
-;./soccerlg.c:470: ERROR: no line number 470 in file ./soccerlg.c
+;./soccerlg.c:475: ERROR: no line number 475 in file ./soccerlg.c
 	ld	a, #0x05
 	sub	a, c
 	jr	NC, 00102$
 	ld	de, #_g_TeamStats
 	ret
 00102$:
-;./soccerlg.c:471: ERROR: no line number 471 in file ./soccerlg.c
+;./soccerlg.c:476: ERROR: no line number 476 in file ./soccerlg.c
 	ld	b, #0x00
 	ld	l, c
 	ld	h, b
@@ -2192,22 +2215,22 @@ _GetTeamStats::
 	ld	de, #_g_TeamStats
 	add	hl, de
 	ex	de, hl
-;./soccerlg.c:472: ERROR: no line number 472 in file ./soccerlg.c
+;./soccerlg.c:477: ERROR: no line number 477 in file ./soccerlg.c
 	ret
-;./soccerlg.c:473: ERROR: no line number 473 in file ./soccerlg.c
+;./soccerlg.c:478: ERROR: no line number 478 in file ./soccerlg.c
 ;	---------------------------------
 ; Function PlaySounds
 ; ---------------------------------
 _PlaySounds::
-;./soccerlg.c:474: ERROR: no line number 474 in file ./soccerlg.c
+;./soccerlg.c:479: ERROR: no line number 479 in file ./soccerlg.c
 	ld	a, (_g_currentVGMPlayingSegment+0)
 	inc	a
 	ret	Z
-;./soccerlg.c:475: ERROR: no line number 475 in file ./soccerlg.c
+;./soccerlg.c:480: ERROR: no line number 480 in file ./soccerlg.c
 	ld	bc, #_g_Bank0Segment+1
 	ld	a, (bc)
 	ld	e, a
-;./soccerlg.c:476: ERROR: no line number 476 in file ./soccerlg.c
+;./soccerlg.c:481: ERROR: no line number 481 in file ./soccerlg.c
 	ld	a, (_g_currentVGMPlayingSegment+0)
 	ld	d, a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
@@ -2215,7 +2238,7 @@ _PlaySounds::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), d
-;./soccerlg.c:477: ERROR: no line number 477 in file ./soccerlg.c
+;./soccerlg.c:482: ERROR: no line number 482 in file ./soccerlg.c
 	push	bc
 	push	de
 	call	_VGM_Decode
@@ -2227,7 +2250,7 @@ _PlaySounds::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x39
-;./soccerlg.c:479: ERROR: no line number 479 in file ./soccerlg.c
+;./soccerlg.c:484: ERROR: no line number 484 in file ./soccerlg.c
 	push	bc
 	push	de
 	call	_ayFX_Update
@@ -2240,15 +2263,15 @@ _PlaySounds::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), e
-;./soccerlg.c:481: ERROR: no line number 481 in file ./soccerlg.c
-;./soccerlg.c:483: ERROR: no line number 483 in file ./soccerlg.c
+;./soccerlg.c:486: ERROR: no line number 486 in file ./soccerlg.c
+;./soccerlg.c:488: ERROR: no line number 488 in file ./soccerlg.c
 	ret
-;./soccerlg.c:487: ERROR: no line number 487 in file ./soccerlg.c
+;./soccerlg.c:492: ERROR: no line number 492 in file ./soccerlg.c
 ;	---------------------------------
 ; Function main
 ; ---------------------------------
 _main::
-;./soccerlg.c:488: ERROR: no line number 488 in file ./soccerlg.c
+;./soccerlg.c:493: ERROR: no line number 493 in file ./soccerlg.c
 	ld	bc, #_InterruptHook
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h:37: ERROR: no line number 37 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h
 	ld	hl, #0xfd9a
@@ -2258,7 +2281,7 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h:62: ERROR: no line number 62 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h
 	ld	l, #0x9f
 	ld	(hl), #0xc9
-;./soccerlg.c:490: ERROR: no line number 490 in file ./soccerlg.c
+;./soccerlg.c:495: ERROR: no line number 495 in file ./soccerlg.c
 	ld	hl, #_VGMNotification
 	call	_VGM_SetNotifyCB
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
@@ -2267,7 +2290,7 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x39
-;./soccerlg.c:492: ERROR: no line number 492 in file ./soccerlg.c
+;./soccerlg.c:497: ERROR: no line number 497 in file ./soccerlg.c
 	ld	hl, #_g_Data_AYFX_Bank
 	call	_ayFX_InitBank
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:131: ERROR: no line number 131 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h
@@ -2276,13 +2299,19 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:124: ERROR: no line number 124 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h
 	ld	iy, #_ayFX_Mode
 	ld	0 (iy), #0x00
-;./soccerlg.c:495: ERROR: no line number 495 in file ./soccerlg.c
+;./soccerlg.c:500: ERROR: no line number 500 in file ./soccerlg.c
 	ld	de, #_MainSub
 	ld	a, #0x02
-;./soccerlg.c:496: ERROR: no line number 496 in file ./soccerlg.c
+;./soccerlg.c:501: ERROR: no line number 501 in file ./soccerlg.c
 	jp	_Trampoline_VOID
 	.area _CODE
 	.area _INITIALIZER
+__xinit__g_BallIsVisible:
+	.db #0x01	; 1
+__xinit__g_TimeCounter:
+	.dw #0x0000
+__xinit__g_LastTimeCounter:
+	.dw #0x0000
 __xinit__g_History1:
 	.ascii "PLY:      "
 	.db 0x00

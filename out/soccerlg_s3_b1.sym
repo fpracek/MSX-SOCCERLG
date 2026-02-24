@@ -7,33 +7,33 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  7 _CornerKick                                                     000015A8 GR
+  7 _CornerKick                                                     000015BA GR
     _GetBestPassTarget                                              ******** GX
     _GetClosestPlayerToBall                                         ******** GX
     _GetNoMovingPlayerPatternId                                     ******** GX
     _GetPlayerIdByRole                                              ******** GX
   7 _InitPonPonGirls                                                000000F2 GR
     _IsTeamJoystickTriggerPressed                                   ******** GX
-  7 _PeopleMoving                                                   000019F9 GR
+  7 _PeopleMoving                                                   00001A10 GR
     _PerformPass                                                    ******** GX
     _PerformShot                                                    ******** GX
     _PlayAyFx                                                       ******** GX
     _PlayPCM                                                        ******** GX
     _PutBallOnPlayerFeet                                            ******** GX
   7 _PutBallSprite                                                  00000547 GR
-  7 _PutBallSprite_k_BallPatterns_65539_1216                        00000692 R
+  7 _PutBallSprite_k_BallPatterns_65539_1216                        000006A4 R
   1 _PutBallSprite_s_StopCooldown_65538_1213                        00000000 R
     _PutPlayerSprite                                                ******** GX
-  7 _PutPonPonGirlSprite                                            00001A90 GR
+  7 _PutPonPonGirlSprite                                            00001AA7 GR
     _SetPlayerBallPossession                                        ******** GX
     _SetPlayerTarget                                                ******** GX
   7 _TickGoalCelebration                                            0000014C GR
   7 _TickGoalCelebration_k_CelebDX_131073_1185                      0000051D R
   7 _TickGoalCelebration_k_CelebDY_131073_1185                      00000526 R
-  7 _TickPonPonGirlsAnimation                                       0000069A GR
-  7 _TickTeamJoystick                                               00000714 GR
-  7 _TickTeamJoystick_k_MoveDX_131075_1294                          00001596 R
-  7 _TickTeamJoystick_k_MoveDY_131075_1294                          0000159F R
+  7 _TickPonPonGirlsAnimation                                       000006AC GR
+  7 _TickTeamJoystick                                               00000726 GR
+  7 _TickTeamJoystick_k_MoveDX_131075_1294                          000015A8 R
+  7 _TickTeamJoystick_k_MoveDY_131075_1294                          000015B1 R
     _Trampoline_U8                                                  ******** GX
     _Trampoline_U8_P1                                               ******** GX
     _Trampoline_U8_P2                                               ******** GX
@@ -52,7 +52,7 @@ Symbol Table
     _V9_SetScreenMode                                               ******** GX
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
-  7 ___str_0                                                        000019ED R
+  7 ___str_0                                                        00001A04 R
     __modsint                                                       ******** GX
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
@@ -75,6 +75,7 @@ Symbol Table
     _g_BRDATR                                                   =   0000FCB2 G
     _g_BREAKV                                                   =   0000F325 G
     _g_Ball                                                         ******** GX
+    _g_BallIsVisible                                                ******** GX
     _g_CAPST                                                    =   0000FCAB G
     _g_CASPRV                                                   =   0000FCB1 G
     _g_CGTABL                                                   =   00000004 G
@@ -117,12 +118,12 @@ Symbol Table
     _g_FLBMEM                                                   =   0000FCAE G
     _g_FNKFLG                                                   =   0000FBCE G
     _g_FNKSTR                                                   =   0000F87F G
-    _g_FNKSWI                                                   =   0000FBCD G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_FNKSWI                                                   =   0000FBCD G
     _g_FORCLR                                                   =   0000F3E9 G
     _g_FRCNEW                                                   =   0000F3F5 G
     _g_FSTPOS                                                   =   0000FBCA G
@@ -177,12 +178,12 @@ Symbol Table
     _g_MLTPAT                                                   =   0000F3D9 G
     _g_MNROM                                                    =   0000FCC1 G
     _g_MODE                                                     =   0000FAFC G
-    _g_MSXAudio_DataPort                                        =   000000C1 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_MSXAudio_DataPort                                        =   000000C1 
     _g_MSXAudio_DataPort2                                       =   000000C3 
     _g_MSXAudio_IndexPort                                       =   000000C0 
     _g_MSXAudio_IndexPort2                                      =   000000C2 
@@ -237,12 +238,12 @@ Symbol Table
     _g_RG10SAV                                                  =   0000FFE9 G
     _g_RG11SAV                                                  =   0000FFEA G
     _g_RG12SAV                                                  =   0000FFEB G
-    _g_RG13SAV                                                  =   0000FFEC G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_RG13SAV                                                  =   0000FFEC G
     _g_RG14SAV                                                  =   0000FFED G
     _g_RG15SAV                                                  =   0000FFEE G
     _g_RG16SAV                                                  =   0000FFEF G
@@ -297,12 +298,12 @@ Symbol Table
     _g_TRGFLG                                                   =   0000F3E8 G
     _g_TRPTBL                                                   =   0000FC4C G
     _g_TXTATR                                                   =   0000F3B9 G
-    _g_TXTCGP                                                   =   0000F3B7 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_TXTCGP                                                   =   0000F3B7 G
     _g_TXTCOL                                                   =   0000F3B5 G
     _g_TXTNAM                                                   =   0000F3B3 G
     _g_TXTPAT                                                   =   0000F3BB G
@@ -346,7 +347,6 @@ Symbol Table
     _g_ponPonGirlsInitailized                                       ******** GX
     _g_ponPonPatternIndex                                           ******** GX
 
-
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
 Hexadecimal [32-Bits]
 
@@ -359,7 +359,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        8   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG3                                      size     1B2D   flags    0
+   7 _SEG3                                      size     1B44   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

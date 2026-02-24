@@ -108,7 +108,8 @@ RawFiles = [
     { segment:90, file:"vgm/vgm_players_presentation.vgm" },
     { segment:95, file:"vgm/vgm_game_melody.vgm" },
     { segment:100, file:"vgm/vgm_public_goal.vgm" },
-    { segment:104, file:"vgm/vgm_public_presentation.vgm" }
+    { segment:104, file:"vgm/vgm_public_presentation.vgm" },
+    { segment:108, file:"vgm/vgm_refereer.vgm" }
 ];
 
 //-- Size of the final disk (.DSK file). Can be "360K" or "720K" (string)

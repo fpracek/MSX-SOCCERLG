@@ -226,7 +226,7 @@ void MainSub(){
 
 	LoadPresentation();
 	Trampoline_VOID(3,V9990_InitMenuLayers);
-	PlayVGM(VGM_MENU);
+	
 	Trampoline_VOID(4,ShowMenu);
 	MainGameLoop();
 	V9_SetPort(V9_P15, 0x10);	
@@ -237,7 +237,9 @@ void MainGameLoop(){
 	u8 AiTickSpeed=0;
 
 	for(;;){
-        Trampoline_VOID(4,TickUpdateTime);
+        if(g_MatchStatus==MATCH_IN_ACTION){
+		    Trampoline_VOID(4,TickUpdateTime);
+	    }
 		V9990_WaitSynch();
 		
 		if(g_PcmStartPlaying){

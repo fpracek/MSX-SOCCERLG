@@ -214,7 +214,7 @@ void UpdateSpritesPositions(){
 // +++ Put ball on screen +++
 void PutBallSprite(){
 	struct V9_Sprite attr;
-	attr.D=0;
+	attr.D=!g_BallIsVisible;
 	attr.SC=0;
 	attr.Y = g_Ball.Y-g_FieldCurrentYPosition;
 
@@ -711,6 +711,7 @@ void TickTeamJoystick(u8 direction){
 void CornerKick(u8 teamId){
 	// Placeholder for Corner Kick Logic
 	V9990_PrintLayerAStringAtPos(10,12,"CORNER KICK");
+	PlayPCM(PCM_REFEREER);
     PlayPCM(PCM_CORNERKICK);
 	g_MatchStatus=MATCH_BEFORE_CORNER_KICK;
 	g_RestartKickTeamId = teamId;
