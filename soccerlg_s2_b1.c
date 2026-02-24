@@ -148,21 +148,21 @@ void TickGameFieldScrolling(){
     switch (g_FieldScrollingActionInProgress) {
     case FIELD_NORTH_ZONE:
         g_FieldCurrentYPosition = g_FieldCurrentYPosition - g_FieldScrollSpeed;
-        if (g_FieldCurrentYPosition < 0) {
-            g_FieldCurrentYPosition = 1;
+        if (g_FieldCurrentYPosition < FIELD_TOP_Y) {
+            g_FieldCurrentYPosition = FIELD_TOP_Y;
             g_FieldScrollingActionInProgress = NO_VALUE;
             g_ActiveFieldZone = FIELD_NORTH_ZONE;
         }
         break;
     case FIELD_CENTRAL_ZONE:
-        if (g_FieldCurrentYPosition != 136) {
+        if (g_FieldCurrentYPosition != FIELD_CENTRAL_Y) {
             if (g_FieldCurrentYPosition > FIELD_CENTRAL_Y) {
                 g_FieldCurrentYPosition = g_FieldCurrentYPosition - g_FieldScrollSpeed;
-                if(g_FieldCurrentYPosition < 136) g_FieldCurrentYPosition = 136;
+                if(g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition = FIELD_CENTRAL_Y;
             }
             else {
                 g_FieldCurrentYPosition = g_FieldCurrentYPosition + g_FieldScrollSpeed;
-                if(g_FieldCurrentYPosition > 136) g_FieldCurrentYPosition = 136;
+                if(g_FieldCurrentYPosition > FIELD_CENTRAL_Y) g_FieldCurrentYPosition = FIELD_CENTRAL_Y;
             }
 
         }
@@ -174,6 +174,7 @@ void TickGameFieldScrolling(){
     case FIELD_SOUTH_ZONE:
         g_FieldCurrentYPosition = g_FieldCurrentYPosition + g_FieldScrollSpeed;
         if (g_FieldCurrentYPosition >= FIELD_BOTTOM_Y) {
+            g_FieldCurrentYPosition = FIELD_BOTTOM_Y;
             g_ActiveFieldZone = FIELD_SOUTH_ZONE;
             g_FieldScrollingActionInProgress = NO_VALUE;
         }
@@ -299,7 +300,7 @@ void MainGameLoop(){
             g_SoundRequest = NO_VALUE;
         }
 		Trampoline_VOID(3,TickGoalCelebration);
-		TickActiveFieldZone();
+		Trampoline_VOID(4,TickActiveFieldZone);
 		if(g_FieldScrollingActionInProgress==NO_VALUE){
             // AI runs during ACTION and GK_BALL
             if(g_MatchStatus == MATCH_IN_ACTION || g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
@@ -631,7 +632,6 @@ void PutBallOnPlayerFeet(u8 playerId){
 			g_Ball.Y=g_Players[playerId].Y + distY + BallAlignCorrectY[calcDir];
 			break;
 	}
-	g_Ball.PreviousY=g_Ball.Y;
 	g_Ball.Direction=dir;
 }
 // Get no moving plaer pattern id +++
@@ -1926,24 +1926,6 @@ void UpdatePlayerPatternByDirection(u8 playerId){
 			g_Players[playerId].PatternId=GetPatternIdByPoseAndDirection(playerId);
 		}
 	}
-}
-// +++ Active field zone +++
-void TickActiveFieldZone(){
-
-	// Disable auto-camera zone switching during presentation/cutscenes
-	if (g_MatchStatus != MATCH_IN_ACTION) return;
-
-    if (g_ActiveFieldZone == FIELD_CENTRAL_ZONE) {
-        if (g_Ball.Y < 170) g_FieldScrollingActionInProgress=FIELD_NORTH_ZONE;
-        else if (g_Ball.Y > 320) g_FieldScrollingActionInProgress=FIELD_SOUTH_ZONE;
-    } 
-    else if (g_ActiveFieldZone == FIELD_NORTH_ZONE) {
-        if (g_Ball.Y > 190) g_FieldScrollingActionInProgress=FIELD_CENTRAL_ZONE;
-    }
-    else { // SOUTH
-        if (g_Ball.Y < 300) g_FieldScrollingActionInProgress=FIELD_CENTRAL_ZONE;
-    }
-	g_Ball.PreviousY=g_Ball.Y;
 }
 // +++ Get pattern id by pose and direction +++
 u8 GetPatternIdByPoseAndDirection(u8 playerId){

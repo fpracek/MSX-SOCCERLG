@@ -718,7 +718,29 @@ void TickBallFlying() {
 		}
 	}
 	
-	g_Ball.PreviousY = g_Ball.Y;
+}
+// +++ Active field zone +++
+void TickActiveFieldZone(){
+
+	// Disable auto-camera zone switching during presentation/cutscenes
+	if (g_MatchStatus != MATCH_IN_ACTION) return;
+
+    if (g_ActiveFieldZone == FIELD_CENTRAL_ZONE) {
+        // To North: Trigger at 165 (Screen Y ~40 in Center View 125)
+        if (g_Ball.Y < 165) g_FieldScrollingActionInProgress=FIELD_NORTH_ZONE;
+        
+        // To South: Trigger at 297 (Screen Y ~172 in Center View 125)
+        else if (g_Ball.Y > 297) g_FieldScrollingActionInProgress=FIELD_SOUTH_ZONE;
+    } 
+    else if (g_ActiveFieldZone == FIELD_NORTH_ZONE) {
+        // Return to Center: Trigger at 173 (Screen Y ~172 in North View 1)
+        if (g_Ball.Y > 173) g_FieldScrollingActionInProgress=FIELD_CENTRAL_ZONE;
+    }
+    else { // SOUTH
+        // Return to Center: Trigger at 290 (Screen Y ~40 in South View 250)
+        if (g_Ball.Y < 290) g_FieldScrollingActionInProgress=FIELD_CENTRAL_ZONE;
+    }
+	g_Ball.PreviousY=g_Ball.Y;
 }
 void TickUpdateTime(){
 	if(g_MatchStatus==MATCH_IN_ACTION){

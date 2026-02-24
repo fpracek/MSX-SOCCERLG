@@ -204,9 +204,9 @@ extern bool             g_PonPonGirlsAreVisible;
 #define FIELD_SCROLL_GAME_SPEED             5
 #define FIELD_SCROLL_PRESENTATION_SPEED     1
 
-#define FIELD_TOP_Y                         1
-#define FIELD_BOTTOM_Y                      280
-#define FIELD_CENTRAL_Y                     140
+#define FIELD_TOP_Y                         0
+#define FIELD_BOTTOM_Y                      250
+#define FIELD_CENTRAL_Y                     125
 
 #define DIRECTION_NONE  			        0
 #define DIRECTION_UP    			        1
@@ -430,7 +430,6 @@ void TickPlayerToOwnTarget();
 void PutPlayerSprite(u8 playerId);
 void UpdatePlayerPatternByDirection(u8 playerId);
 u8 GetPatternIdByPoseAndDirection(u8 playerId);
-void TickActiveFieldZone();
 void TickShotCursor();
 void EnforcePenaltyBoxRestriction();
 void TickShowKickOff();
@@ -476,6 +475,7 @@ void PrintTeamName(u8 x, u8 teamPaletteId) ;
 char *GetNumberString(u16 value);
 void TickBallFlying();
 void PerformShot(u16 targetX, u16 targetY);
+void TickActiveFieldZone();
 
 // +++ SEGMENT 5 +++
 void TickAI(u8 playerId);

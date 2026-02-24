@@ -924,7 +924,7 @@ void PenaltyShots() {
     g_FieldScrollingActionInProgress = NO_VALUE;
     
     // 1. Scroll to Midfield
-    u16 centerScroll = 137;
+    u16 centerScroll = FIELD_CENTRAL_Y;
     while (g_FieldCurrentYPosition != centerScroll) {
         if (g_FieldCurrentYPosition < centerScroll) g_FieldCurrentYPosition++;
         else g_FieldCurrentYPosition--;
@@ -1365,12 +1365,12 @@ void PenaltyShots() {
             g_Players[REFEREE].Status = animStatus;
             
             // Camera Scroll (Return to 137)
-            if (g_FieldCurrentYPosition < 137) g_FieldCurrentYPosition++;
+            if (g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition++;
             
             V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
             Trampoline_VOID(3,UpdateSpritesPositions);
             
-            if (kDone && gDone && rDone && g_FieldCurrentYPosition >= 137) break;
+            if (kDone && gDone && rDone && g_FieldCurrentYPosition >= FIELD_CENTRAL_Y) break;
         }
         
         // Reset all players to standing pose to clear celebration

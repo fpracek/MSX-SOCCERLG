@@ -5230,11 +5230,11 @@ _PenaltyShots::
 00107$:
 	ld	hl, (_g_FieldCurrentYPosition)
 	ld	a, l
-	sub	a, #0x89
+	sub	a, #0x7d
 	or	a, h
 	jr	Z, 00109$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:929: if (g_FieldCurrentYPosition < centerScroll) g_FieldCurrentYPosition++;
-	ld	de, #0x0089
+	ld	de, #0x007d
 	cp	a, a
 	sbc	hl, de
 	jr	NC, 00105$
@@ -8120,9 +8120,9 @@ _PenaltyShots::
 	inc	hl
 	ld	a, -12 (ix)
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1368: if (g_FieldCurrentYPosition < 137) g_FieldCurrentYPosition++;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1368: if (g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition++;
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0x89
+	sub	a, #0x7d
 	ld	a, (_g_FieldCurrentYPosition+1)
 	rla
 	ccf
@@ -8140,7 +8140,7 @@ _PenaltyShots::
 	ld	de, #_UpdateSpritesPositions
 	ld	a, #0x03
 	call	_Trampoline_VOID
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1373: if (kDone && gDone && rDone && g_FieldCurrentYPosition >= 137) break;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1373: if (kDone && gDone && rDone && g_FieldCurrentYPosition >= FIELD_CENTRAL_Y) break;
 	ld	a, -16 (ix)
 	or	a, a
 	jp	Z, 00343$
@@ -8151,7 +8151,7 @@ _PenaltyShots::
 	or	a, a
 	jp	Z, 00343$
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0x89
+	sub	a, #0x7d
 	ld	a, (_g_FieldCurrentYPosition+1)
 	rla
 	ccf
