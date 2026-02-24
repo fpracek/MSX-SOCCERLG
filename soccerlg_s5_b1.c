@@ -309,6 +309,16 @@ void TickAI(u8 playerId){
                                 if ((g_FrameCounter % 10) > stats->ShotFreq) return;
 
                                 u16 shotX = 86 + ((g_FrameCounter + playerId * 13) % 68);
+                                
+                                // Skilled teams (BRA/GER) aim for corners
+                                if (stats->Speed >= 6) {
+                                     // 75% chance to aim for corners
+                                     if ((g_FrameCounter & 3) != 0) {
+                                          if ((g_FrameCounter & 4) == 0) shotX = GOAL_X_MIN + 3;
+                                          else shotX = GOAL_X_MAX - 3;
+                                     }
+                                }
+
 								Trampoline_VOID_16_P2(4,PerformShot,shotX, goalTargetY);
 								return;
 							}
@@ -1388,7 +1398,7 @@ void TimeUp(){
     if (g_Team1Score == g_Team2Score) {
         g_PonPonGirlsAreVisible=FALSE;
         for(u8 i=0; i<6; i++){
-		    Trampoline_VOID(3,PutPonPonGirlSprite,i); 
+		    Trampoline_VOID_P1(3,PutPonPonGirlSprite,i); 
 	    }
         PenaltyShots();
     } else {

@@ -4871,10 +4871,23 @@ _PutPonPonGirlSprite::
 	add	hl, sp
 	ld	sp, hl
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:871: attr.D=0;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:871: attr.D=!g_PonPonGirlsAreVisible;
+	ld	a, (_g_PonPonGirlsAreVisible+0)
+	sub	a,#0x01
+	ld	a, #0x00
+	rla
 	ld	hl, #3
 	add	hl, sp
-	res	4, (hl)
+	rlca
+	rlca
+	rlca
+	rlca
+	and	a, #0x10
+	ld	c, a
+	ld	a, (hl)
+	and	a, #0xef
+	or	a, c
+	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:873: attr.SC=0;
 	ld	hl, #3
 	add	hl, sp

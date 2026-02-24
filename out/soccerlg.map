@@ -32,8 +32,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000002E  _g_MSXMID                          print
      00000034  _g_CHAR_16                         print
      00000041  l__GSINIT                       
-     00000055  l__INITIALIZED                  
-     00000055  l__INITIALIZER                  
+     00000056  l__INITIALIZED                  
+     00000056  l__INITIALIZER                  
      0000014E  l__SEG57                        
      000001F5  l__HOME                         
      0000023A  l__DATA                         
@@ -41,19 +41,19 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001030  l__SEG37                        
      00001060  l__SEG39                        
      000015A5  l__SEG51                        
-     00001B26  l__SEG3                         
+     00001B38  l__SEG3                         
      00002089  l__SEG34                        
      0000265C  l__CODE                         
      000028A4  l__SEG44                        
      000028F4  l__SEG50                        
-     00002CA6  l__SEG4                         
+     00002CAB  l__SEG4                         
      00003320  l__SEG48                        
      0000359A  l__SEG49                        
      000035D9  l__SEG45                        
      0000376A  l__SEG47                        
      00003C00  l__SEG55                        
      00003DB0  l__SEG46                        
-     00003F0C  l__SEG5                         
+     00003F52  l__SEG5                         
      00003FCE  l__SEG2                         
      00004000  l__SEG31                        
      00004000  l__SEG32                        
@@ -82,13 +82,13 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000665C  s__HOME                         
      00006851  s__INITIALIZER                  
      00006851  s__RODATA                       
-     000068A6  s__GSINIT                       
-     000068E7  s__GSFINAL                      
+     000068A7  s__GSINIT                       
+     000068E8  s__GSFINAL                      
      0000C000  s__DATA                         
      0000C23A  s__INITIALIZED                  
-     0000C28F  s__BSEG                         
-     0000C28F  s__BSS                          
-     0000C28F  s__HEAP                         
+     0000C290  s__BSEG                         
+     0000C290  s__BSS                          
+     0000C290  s__HEAP                         
      0000F30F  _g_KANJTABLE                       soccerlg_s5_b1
      0000F323  _g_DISKVE                          soccerlg_s5_b1
      0000F325  _g_BREAKV                          soccerlg_s5_b1
@@ -587,7 +587,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZER                        00006851    00000055 =          85. bytes (REL,CON)
+_INITIALIZER                        00006851    00000056 =          86. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -596,7 +596,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSINIT                             000068A6    00000041 =          65. bytes (REL,CON)
+_GSINIT                             000068A7    00000041 =          65. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -605,11 +605,11 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSFINAL                            000068E7    00000000 =           0. bytes (REL,CON)
+_GSFINAL                            000068E8    00000000 =           0. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     000068E7  _g_LastAddr                        crt0
+     000068E8  _g_LastAddr                        crt0
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 15.
 Hexadecimal  [32-Bits]
@@ -690,46 +690,46 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZED                        0000C23A    00000055 =          85. bytes (REL,CON)
+_INITIALIZED                        0000C23A    00000056 =          86. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     0000C23A  _g_BallIsVisible                   soccerlg
-     0000C23B  _g_TimeCounter                     soccerlg
-     0000C23D  _g_LastTimeCounter                 soccerlg
-     0000C23F  _g_History1                        soccerlg
-     0000C253  _g_History2                        soccerlg
-     0000C267  _g_PcmStartPlaying                 soccerlg
-     0000C268  _g_PmcSoundPlaying                 soccerlg
-     0000C269  _g_CornerKickTargetId              soccerlg
-     0000C26A  _g_CornerKickSide                  soccerlg
-     0000C26B  _g_ActionCooldown                  soccerlg
-     0000C26C  _g_ShootCooldown                   soccerlg
-     0000C26D  _g_GameWith2Players                soccerlg
-     0000C26E  _g_GkIsGroundKick                  soccerlg
-     0000C26F  _g_GkAnimPlayerId                  soccerlg
-     0000C270  _g_GkRecoilY                       soccerlg
-     0000C271  _g_GoalKickSide                    soccerlg
-     0000C272  _g_GkAnimTimer                     soccerlg
-     0000C273  _g_ThrowInPlayerId                 soccerlg
-     0000C274  _g_GoalScorerId                    soccerlg
-     0000C275  _g_ponPonPatternIndex              soccerlg
-     0000C276  _g_PonPonGrilsPoseCounter          soccerlg
-     0000C277  _g_peopleState                     soccerlg
-     0000C278  _g_ponPonGirlsInitailized          soccerlg
-     0000C279  _g_SoundRequest                    soccerlg
-     0000C27A  _g_ShotCursorX                     soccerlg
-     0000C27C  _g_ShotCursorDir                   soccerlg
-     0000C27D  _g_currentVGMPlayingSegment        soccerlg
-     0000C27E  _g_TimerActive                     soccerlg
-     0000C27F  _g_VGM_NotifyCallback              vgm_player
-     0000C281  _g_VDPInitilized                   vdp
-     0000C282  _ayFX_Mode                         ayfx_player
-     0000C283  _ayFX_Priority                     ayfx_player
-     0000C284  _ayFX_Channel                      ayfx_player
-     0000C285  _ayFX_Finish                       ayfx_player
-     0000C287  _g_PrintInvalid                    print
-
+     0000C23A  _g_PonPonGirlsAreVisible           soccerlg
+     0000C23B  _g_BallIsVisible                   soccerlg
+     0000C23C  _g_TimeCounter                     soccerlg
+     0000C23E  _g_LastTimeCounter                 soccerlg
+     0000C240  _g_History1                        soccerlg
+     0000C254  _g_History2                        soccerlg
+     0000C268  _g_PcmStartPlaying                 soccerlg
+     0000C269  _g_PmcSoundPlaying                 soccerlg
+     0000C26A  _g_CornerKickTargetId              soccerlg
+     0000C26B  _g_CornerKickSide                  soccerlg
+     0000C26C  _g_ActionCooldown                  soccerlg
+     0000C26D  _g_ShootCooldown                   soccerlg
+     0000C26E  _g_GameWith2Players                soccerlg
+     0000C26F  _g_GkIsGroundKick                  soccerlg
+     0000C270  _g_GkAnimPlayerId                  soccerlg
+     0000C271  _g_GkRecoilY                       soccerlg
+     0000C272  _g_GoalKickSide                    soccerlg
+     0000C273  _g_GkAnimTimer                     soccerlg
+     0000C274  _g_ThrowInPlayerId                 soccerlg
+     0000C275  _g_GoalScorerId                    soccerlg
+     0000C276  _g_ponPonPatternIndex              soccerlg
+     0000C277  _g_PonPonGrilsPoseCounter          soccerlg
+     0000C278  _g_peopleState                     soccerlg
+     0000C279  _g_ponPonGirlsInitailized          soccerlg
+     0000C27A  _g_SoundRequest                    soccerlg
+     0000C27B  _g_ShotCursorX                     soccerlg
+     0000C27D  _g_ShotCursorDir                   soccerlg
+     0000C27E  _g_currentVGMPlayingSegment        soccerlg
+     0000C27F  _g_TimerActive                     soccerlg
+     0000C280  _g_VGM_NotifyCallback              vgm_player
+     0000C282  _g_VDPInitilized                   vdp
+     0000C283  _ayFX_Mode                         ayfx_player
+     0000C284  _ayFX_Priority                     ayfx_player
+     0000C285  _ayFX_Channel                      ayfx_player
+     0000C286  _ayFX_Finish                       ayfx_player
+     0000C288  _g_PrintInvalid                    print
 ASxxxx Linker V03.00 + NoICE + sdld,  page 18.
 Hexadecimal  [32-Bits]
 
@@ -771,7 +771,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG3                               00038000    00001B26 =        6950. bytes (REL,CON)
+_SEG3                               00038000    00001B38 =        6968. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -795,7 +795,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG4                               00048000    00002CA6 =       11430. bytes (REL,CON)
+_SEG4                               00048000    00002CAB =       11435. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -813,39 +813,39 @@ _SEG4                               00048000    00002CA6 =       11430. bytes (R
      000488D1  _SetTeam2Palette                   soccerlg_s4_b1
      000488FE  _GetTeamPaletteById                soccerlg_s4_b1
      00048939  _GameStart                         soccerlg_s4_b1
-     000489CD  _PerformShot                       soccerlg_s4_b1
-     00048CB1  _TickBallFlying                    soccerlg_s4_b1
-     000495C9  _TickUpdateTime                    soccerlg_s4_b1
-     00049617  _BallInGoal                        soccerlg_s4_b1
-     000496C2  _GoalKick                          soccerlg_s4_b1
-     00049709  _BallThrowIn                       soccerlg_s4_b1
-     00049811  _TickCheckBallBoundaries           soccerlg_s4_b1
-     00049A5D  _TickGoalkeeperAnimation           soccerlg_s4_b1
-     00049E6F  _UpdatePassTarget                  soccerlg_s4_b1
-     00049EAC  _GetBestPassTarget                 soccerlg_s4_b1
-     0004A299  _TickBallCollision                 soccerlg_s4_b1
-     0004A693  _PrintTeamName                     soccerlg_s4_b1
-     0004A793  _GetNumberString                   soccerlg_s4_b1
-     0004A7D2  _ShowHeaderInfo                    soccerlg_s4_b1
-     0004A8AE  _SetTeamsPresentationSpritesPosi   soccerlg_s4_b1
-     0004AA08  _ResetBallInfo                     soccerlg_s4_b1
-     0004AA29  _SetPlayerTarget                   soccerlg_s4_b1
-     0004ABD6  _ShowField                         soccerlg_s4_b1
+     000489D2  _PerformShot                       soccerlg_s4_b1
+     00048CB6  _TickBallFlying                    soccerlg_s4_b1
+     000495CE  _TickUpdateTime                    soccerlg_s4_b1
+     0004961C  _BallInGoal                        soccerlg_s4_b1
+     000496C7  _GoalKick                          soccerlg_s4_b1
+     0004970E  _BallThrowIn                       soccerlg_s4_b1
+     00049816  _TickCheckBallBoundaries           soccerlg_s4_b1
+     00049A62  _TickGoalkeeperAnimation           soccerlg_s4_b1
+     00049E74  _UpdatePassTarget                  soccerlg_s4_b1
+     00049EB1  _GetBestPassTarget                 soccerlg_s4_b1
+     0004A29E  _TickBallCollision                 soccerlg_s4_b1
+     0004A698  _PrintTeamName                     soccerlg_s4_b1
+     0004A798  _GetNumberString                   soccerlg_s4_b1
+     0004A7D7  _ShowHeaderInfo                    soccerlg_s4_b1
+     0004A8B3  _SetTeamsPresentationSpritesPosi   soccerlg_s4_b1
+     0004AA0D  _ResetBallInfo                     soccerlg_s4_b1
+     0004AA2E  _SetPlayerTarget                   soccerlg_s4_b1
+     0004ABDB  _ShowField                         soccerlg_s4_b1
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 21.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG5                               00058000    00003F0C =       16140. bytes (REL,CON)
+_SEG5                               00058000    00003F52 =       16210. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
      00058000  _TickAI                            soccerlg_s5_b1
-     00059F9B  _PenaltyShots                      soccerlg_s5_b1
-     0005B5F7  _TimeUp                            soccerlg_s5_b1
-     0005B644  _TeamVictory                       soccerlg_s5_b1
-     0005BE2B  _GetOffsideLineY                   soccerlg_s5_b1
+     00059FC5  _PenaltyShots                      soccerlg_s5_b1
+     0005B621  _TimeUp                            soccerlg_s5_b1
+     0005B68A  _TeamVictory                       soccerlg_s5_b1
+     0005BE71  _GetOffsideLineY                   soccerlg_s5_b1
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 22.
 Hexadecimal  [32-Bits]

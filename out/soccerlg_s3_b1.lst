@@ -4872,122 +4872,135 @@
     00001A94 39               [11] 4871 	add	hl, sp
     00001A95 F9               [ 6] 4872 	ld	sp, hl
     00001A96 DD 77 FF         [19] 4873 	ld	-1 (ix), a
-                                   4874 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:871: attr.D=0;
-    00001A99 21 03 00         [10] 4875 	ld	hl, #3
-    00001A9C 39               [11] 4876 	add	hl, sp
-    00001A9D CB A6            [15] 4877 	res	4, (hl)
-                                   4878 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:873: attr.SC=0;
-    00001A9F 21 03 00         [10] 4879 	ld	hl, #3
-    00001AA2 39               [11] 4880 	add	hl, sp
-    00001AA3 7E               [ 7] 4881 	ld	a, (hl)
-    00001AA4 E6 3F            [ 7] 4882 	and	a, #0x3f
-    00001AA6 77               [ 7] 4883 	ld	(hl), a
-                                   4884 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:874: attr.Y=g_PonPonGirls[ponPonGirlId].Y-g_FieldCurrentYPosition;
-    00001AA7 01r00r00         [10] 4885 	ld	bc, #_g_PonPonGirls+0
-    00001AAA DD 5E FF         [19] 4886 	ld	e, -1 (ix)
-    00001AAD 16 00            [ 7] 4887 	ld	d, #0x00
-    00001AAF 6B               [ 4] 4888 	ld	l, e
-    00001AB0 62               [ 4] 4889 	ld	h, d
-    00001AB1 29               [11] 4890 	add	hl, hl
-    00001AB2 29               [11] 4891 	add	hl, hl
-    00001AB3 19               [11] 4892 	add	hl, de
-    00001AB4 09               [11] 4893 	add	hl, bc
-    00001AB5 EB               [ 4] 4894 	ex	de, hl
-    00001AB6 1A               [ 7] 4895 	ld	a, (de)
-    00001AB7 6F               [ 4] 4896 	ld	l, a
-                                   4897 ;	spillPairReg hl
-                                   4898 ;	spillPairReg hl
-    00001AB8 3Ar00r00         [13] 4899 	ld	a, (_g_FieldCurrentYPosition+0)
-    00001ABB 4F               [ 4] 4900 	ld	c, a
-    00001ABC 7D               [ 4] 4901 	ld	a, l
-    00001ABD 91               [ 4] 4902 	sub	a, c
-    00001ABE DD 77 FB         [19] 4903 	ld	-5 (ix), a
-                                   4904 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:875: attr.X=g_PonPonGirls[ponPonGirlId].X;
-    00001AC1 6B               [ 4] 4905 	ld	l, e
-                                   4906 ;	spillPairReg hl
-                                   4907 ;	spillPairReg hl
-    00001AC2 62               [ 4] 4908 	ld	h, d
-                                   4909 ;	spillPairReg hl
+                                   4874 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:871: attr.D=!g_PonPonGirlsAreVisible;
+    00001A99 3Ar00r00         [13] 4875 	ld	a, (_g_PonPonGirlsAreVisible+0)
+    00001A9C D6 01            [ 7] 4876 	sub	a,#0x01
+    00001A9E 3E 00            [ 7] 4877 	ld	a, #0x00
+    00001AA0 17               [ 4] 4878 	rla
+    00001AA1 21 03 00         [10] 4879 	ld	hl, #3
+    00001AA4 39               [11] 4880 	add	hl, sp
+    00001AA5 07               [ 4] 4881 	rlca
+    00001AA6 07               [ 4] 4882 	rlca
+    00001AA7 07               [ 4] 4883 	rlca
+    00001AA8 07               [ 4] 4884 	rlca
+    00001AA9 E6 10            [ 7] 4885 	and	a, #0x10
+    00001AAB 4F               [ 4] 4886 	ld	c, a
+    00001AAC 7E               [ 7] 4887 	ld	a, (hl)
+    00001AAD E6 EF            [ 7] 4888 	and	a, #0xef
+    00001AAF B1               [ 4] 4889 	or	a, c
+    00001AB0 77               [ 7] 4890 	ld	(hl), a
+                                   4891 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:873: attr.SC=0;
+    00001AB1 21 03 00         [10] 4892 	ld	hl, #3
+    00001AB4 39               [11] 4893 	add	hl, sp
+    00001AB5 7E               [ 7] 4894 	ld	a, (hl)
+    00001AB6 E6 3F            [ 7] 4895 	and	a, #0x3f
+    00001AB8 77               [ 7] 4896 	ld	(hl), a
+                                   4897 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:874: attr.Y=g_PonPonGirls[ponPonGirlId].Y-g_FieldCurrentYPosition;
+    00001AB9 01r00r00         [10] 4898 	ld	bc, #_g_PonPonGirls+0
+    00001ABC DD 5E FF         [19] 4899 	ld	e, -1 (ix)
+    00001ABF 16 00            [ 7] 4900 	ld	d, #0x00
+    00001AC1 6B               [ 4] 4901 	ld	l, e
+    00001AC2 62               [ 4] 4902 	ld	h, d
+    00001AC3 29               [11] 4903 	add	hl, hl
+    00001AC4 29               [11] 4904 	add	hl, hl
+    00001AC5 19               [11] 4905 	add	hl, de
+    00001AC6 09               [11] 4906 	add	hl, bc
+    00001AC7 EB               [ 4] 4907 	ex	de, hl
+    00001AC8 1A               [ 7] 4908 	ld	a, (de)
+    00001AC9 6F               [ 4] 4909 	ld	l, a
                                    4910 ;	spillPairReg hl
-    00001AC3 23               [ 6] 4911 	inc	hl
-    00001AC4 23               [ 6] 4912 	inc	hl
-    00001AC5 4E               [ 7] 4913 	ld	c, (hl)
-    00001AC6 23               [ 6] 4914 	inc	hl
-    00001AC7 46               [ 7] 4915 	ld	b, (hl)
-    00001AC8 21 02 00         [10] 4916 	ld	hl, #2
-    00001ACB 39               [11] 4917 	add	hl, sp
-    00001ACC 71               [ 7] 4918 	ld	(hl), c
-    00001ACD 23               [ 6] 4919 	inc	hl
-    00001ACE 78               [ 4] 4920 	ld	a, b
-    00001ACF E6 03            [ 7] 4921 	and	a, #0x03
-    00001AD1 4F               [ 4] 4922 	ld	c,a
-    00001AD2 7E               [ 7] 4923 	ld	a, (hl)
-    00001AD3 E6 FC            [ 7] 4924 	and	a, #0xfc
-    00001AD5 B1               [ 4] 4925 	or	a, c
-    00001AD6 77               [ 7] 4926 	ld	(hl), a
-                                   4927 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:876: if(g_ActiveFieldZone!=FIELD_NORTH_ZONE||attr.Y>100){
-    00001AD7 3Ar00r00         [13] 4928 	ld	a, (_g_ActiveFieldZone+0)
-    00001ADA B7               [ 4] 4929 	or	a, a
-    00001ADB 20 08            [12] 4930 	jr	NZ, 00101$
-    00001ADD DD 4E FB         [19] 4931 	ld	c, -5 (ix)
-    00001AE0 3E 64            [ 7] 4932 	ld	a, #0x64
-    00001AE2 91               [ 4] 4933 	sub	a, c
-    00001AE3 30 06            [12] 4934 	jr	NC, 00102$
-    00001AE5                       4935 00101$:
-                                   4936 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:877: attr.D=1;
-    00001AE5 21 03 00         [10] 4937 	ld	hl, #3
-    00001AE8 39               [11] 4938 	add	hl, sp
-    00001AE9 CB E6            [15] 4939 	set	4, (hl)
-    00001AEB                       4940 00102$:
-                                   4941 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:879: attr.Pattern = g_PonPonGirls[ponPonGirlId].PatternId;
-    00001AEB 21 04 00         [10] 4942 	ld	hl, #4
-    00001AEE 19               [11] 4943 	add	hl, de
-    00001AEF 7E               [ 7] 4944 	ld	a, (hl)
-    00001AF0 DD 77 FC         [19] 4945 	ld	-4 (ix), a
-                                   4946 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:880: attr.P = 1;
-    00001AF3 21 03 00         [10] 4947 	ld	hl, #3
-    00001AF6 39               [11] 4948 	add	hl, sp
-    00001AF7 CB EE            [15] 4949 	set	5, (hl)
-                                   4950 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:881: V9_SetSpriteP1(ponPonGirlId+20, &attr);
-    00001AF9 DD 7E FF         [19] 4951 	ld	a, -1 (ix)
-    00001AFC C6 14            [ 7] 4952 	add	a, #0x14
-                                   4953 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:781: inline void V9_SetSpriteP1(u8 id, const V9_Sprite* attr) { V9_WriteVRAM(V9_P1_SPAT + (id * 4), (const u8*)attr, 4); }
-    00001AFE 6F               [ 4] 4954 	ld	l, a
-                                   4955 ;	spillPairReg hl
-                                   4956 ;	spillPairReg hl
-    00001AFF 26 00            [ 7] 4957 	ld	h, #0x00
-                                   4958 ;	spillPairReg hl
-                                   4959 ;	spillPairReg hl
-    00001B01 29               [11] 4960 	add	hl, hl
-    00001B02 29               [11] 4961 	add	hl, hl
-    00001B03 7C               [ 4] 4962 	ld	a, h
-    00001B04 07               [ 4] 4963 	rlca
-    00001B05 9F               [ 4] 4964 	sbc	a, a
-    00001B06 5F               [ 4] 4965 	ld	e, a
-    00001B07 57               [ 4] 4966 	ld	d, a
-    00001B08 7C               [ 4] 4967 	ld	a, h
-    00001B09 C6 FE            [ 7] 4968 	add	a, #0xfe
-    00001B0B 67               [ 4] 4969 	ld	h, a
-                                   4970 ;	spillPairReg hl
+                                   4911 ;	spillPairReg hl
+    00001ACA 3Ar00r00         [13] 4912 	ld	a, (_g_FieldCurrentYPosition+0)
+    00001ACD 4F               [ 4] 4913 	ld	c, a
+    00001ACE 7D               [ 4] 4914 	ld	a, l
+    00001ACF 91               [ 4] 4915 	sub	a, c
+    00001AD0 DD 77 FB         [19] 4916 	ld	-5 (ix), a
+                                   4917 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:875: attr.X=g_PonPonGirls[ponPonGirlId].X;
+    00001AD3 6B               [ 4] 4918 	ld	l, e
+                                   4919 ;	spillPairReg hl
+                                   4920 ;	spillPairReg hl
+    00001AD4 62               [ 4] 4921 	ld	h, d
+                                   4922 ;	spillPairReg hl
+                                   4923 ;	spillPairReg hl
+    00001AD5 23               [ 6] 4924 	inc	hl
+    00001AD6 23               [ 6] 4925 	inc	hl
+    00001AD7 4E               [ 7] 4926 	ld	c, (hl)
+    00001AD8 23               [ 6] 4927 	inc	hl
+    00001AD9 46               [ 7] 4928 	ld	b, (hl)
+    00001ADA 21 02 00         [10] 4929 	ld	hl, #2
+    00001ADD 39               [11] 4930 	add	hl, sp
+    00001ADE 71               [ 7] 4931 	ld	(hl), c
+    00001ADF 23               [ 6] 4932 	inc	hl
+    00001AE0 78               [ 4] 4933 	ld	a, b
+    00001AE1 E6 03            [ 7] 4934 	and	a, #0x03
+    00001AE3 4F               [ 4] 4935 	ld	c,a
+    00001AE4 7E               [ 7] 4936 	ld	a, (hl)
+    00001AE5 E6 FC            [ 7] 4937 	and	a, #0xfc
+    00001AE7 B1               [ 4] 4938 	or	a, c
+    00001AE8 77               [ 7] 4939 	ld	(hl), a
+                                   4940 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:876: if(g_ActiveFieldZone!=FIELD_NORTH_ZONE||attr.Y>100){
+    00001AE9 3Ar00r00         [13] 4941 	ld	a, (_g_ActiveFieldZone+0)
+    00001AEC B7               [ 4] 4942 	or	a, a
+    00001AED 20 08            [12] 4943 	jr	NZ, 00101$
+    00001AEF DD 4E FB         [19] 4944 	ld	c, -5 (ix)
+    00001AF2 3E 64            [ 7] 4945 	ld	a, #0x64
+    00001AF4 91               [ 4] 4946 	sub	a, c
+    00001AF5 30 06            [12] 4947 	jr	NC, 00102$
+    00001AF7                       4948 00101$:
+                                   4949 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:877: attr.D=1;
+    00001AF7 21 03 00         [10] 4950 	ld	hl, #3
+    00001AFA 39               [11] 4951 	add	hl, sp
+    00001AFB CB E6            [15] 4952 	set	4, (hl)
+    00001AFD                       4953 00102$:
+                                   4954 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:879: attr.Pattern = g_PonPonGirls[ponPonGirlId].PatternId;
+    00001AFD 21 04 00         [10] 4955 	ld	hl, #4
+    00001B00 19               [11] 4956 	add	hl, de
+    00001B01 7E               [ 7] 4957 	ld	a, (hl)
+    00001B02 DD 77 FC         [19] 4958 	ld	-4 (ix), a
+                                   4959 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:880: attr.P = 1;
+    00001B05 21 03 00         [10] 4960 	ld	hl, #3
+    00001B08 39               [11] 4961 	add	hl, sp
+    00001B09 CB EE            [15] 4962 	set	5, (hl)
+                                   4963 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:881: V9_SetSpriteP1(ponPonGirlId+20, &attr);
+    00001B0B DD 7E FF         [19] 4964 	ld	a, -1 (ix)
+    00001B0E C6 14            [ 7] 4965 	add	a, #0x14
+                                   4966 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:781: inline void V9_SetSpriteP1(u8 id, const V9_Sprite* attr) { V9_WriteVRAM(V9_P1_SPAT + (id * 4), (const u8*)attr, 4); }
+    00001B10 6F               [ 4] 4967 	ld	l, a
+                                   4968 ;	spillPairReg hl
+                                   4969 ;	spillPairReg hl
+    00001B11 26 00            [ 7] 4970 	ld	h, #0x00
                                    4971 ;	spillPairReg hl
-    00001B0C 7B               [ 4] 4972 	ld	a, e
-    00001B0D CE 03            [ 7] 4973 	adc	a, #0x03
-    00001B0F 5F               [ 4] 4974 	ld	e, a
-    00001B10 30 01            [12] 4975 	jr	NC, 00113$
-    00001B12 14               [ 4] 4976 	inc	d
-    00001B13                       4977 00113$:
-                                   4978 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: inline void V9_WriteVRAM(u32 addr, const u8* src, u16 count) { V9_SetWriteAddress(addr); V9_WriteVRAM_CurrentAddr(src, count); }
-    00001B13 EB               [ 4] 4979 	ex	de, hl
-    00001B14 CDr00r00         [17] 4980 	call	_V9_SetWriteAddress
-    00001B17 11 04 00         [10] 4981 	ld	de, #0x0004
-    00001B1A 21 00 00         [10] 4982 	ld	hl, #0
-    00001B1D 39               [11] 4983 	add	hl, sp
-    00001B1E CDr00r00         [17] 4984 	call	_V9_WriteVRAM_CurrentAddr
-                                   4985 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:881: V9_SetSpriteP1(ponPonGirlId+20, &attr);
-                                   4986 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:882: }
-    00001B21 DD F9            [10] 4987 	ld	sp, ix
-    00001B23 DD E1            [14] 4988 	pop	ix
-    00001B25 C9               [10] 4989 	ret
-                                   4990 	.area _SEG3
-                                   4991 	.area _INITIALIZER
-                                   4992 	.area _CABS (ABS)
+                                   4972 ;	spillPairReg hl
+    00001B13 29               [11] 4973 	add	hl, hl
+    00001B14 29               [11] 4974 	add	hl, hl
+    00001B15 7C               [ 4] 4975 	ld	a, h
+    00001B16 07               [ 4] 4976 	rlca
+    00001B17 9F               [ 4] 4977 	sbc	a, a
+    00001B18 5F               [ 4] 4978 	ld	e, a
+    00001B19 57               [ 4] 4979 	ld	d, a
+    00001B1A 7C               [ 4] 4980 	ld	a, h
+    00001B1B C6 FE            [ 7] 4981 	add	a, #0xfe
+    00001B1D 67               [ 4] 4982 	ld	h, a
+                                   4983 ;	spillPairReg hl
+                                   4984 ;	spillPairReg hl
+    00001B1E 7B               [ 4] 4985 	ld	a, e
+    00001B1F CE 03            [ 7] 4986 	adc	a, #0x03
+    00001B21 5F               [ 4] 4987 	ld	e, a
+    00001B22 30 01            [12] 4988 	jr	NC, 00113$
+    00001B24 14               [ 4] 4989 	inc	d
+    00001B25                       4990 00113$:
+                                   4991 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: inline void V9_WriteVRAM(u32 addr, const u8* src, u16 count) { V9_SetWriteAddress(addr); V9_WriteVRAM_CurrentAddr(src, count); }
+    00001B25 EB               [ 4] 4992 	ex	de, hl
+    00001B26 CDr00r00         [17] 4993 	call	_V9_SetWriteAddress
+    00001B29 11 04 00         [10] 4994 	ld	de, #0x0004
+    00001B2C 21 00 00         [10] 4995 	ld	hl, #0
+    00001B2F 39               [11] 4996 	add	hl, sp
+    00001B30 CDr00r00         [17] 4997 	call	_V9_WriteVRAM_CurrentAddr
+                                   4998 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:881: V9_SetSpriteP1(ponPonGirlId+20, &attr);
+                                   4999 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:882: }
+    00001B33 DD F9            [10] 5000 	ld	sp, ix
+    00001B35 DD E1            [14] 5001 	pop	ix
+    00001B37 C9               [10] 5002 	ret
+                                   5003 	.area _SEG3
+                                   5004 	.area _INITIALIZER
+                                   5005 	.area _CABS (ABS)
