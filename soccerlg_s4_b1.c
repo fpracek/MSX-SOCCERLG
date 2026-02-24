@@ -1086,7 +1086,7 @@ void UpdatePassTarget() {
 // +++ Get best pass target +++
 u8 GetBestPassTarget(u8 passerId) {
 	u8 bestTarget = NO_VALUE;
-	i32 bestScore = -2100000000;
+	i32 bestScore = 0;//-2100000000;
 	u8 teamId = g_Players[passerId].TeamId;
 	u8 dir = g_Players[passerId].Direction;
     i16 px = (i16)g_Players[passerId].X;

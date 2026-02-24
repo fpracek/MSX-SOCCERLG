@@ -14,7 +14,7 @@ Symbol Table
   7 _GetBestPassTarget                                              00001EAC GR
     _GetClosestPlayerToBall                                         ******** GX
     _GetJoystickDirection                                           ******** GX
-  7 _GetNumberString                                                00002796 GR
+  7 _GetNumberString                                                00002793 GR
   1 _GetNumberString_str_65536_1586                                 00000001 R
   7 _GetTeamPaletteById                                             000008FE GR
     _GetTeamStats                                                   ******** GX
@@ -29,25 +29,25 @@ Symbol Table
     _PlayAyFx                                                       ******** GX
     _PlayPCM                                                        ******** GX
     _PlayVGM                                                        ******** GX
-  7 _PrintTeamName                                                  00002696 GR
+  7 _PrintTeamName                                                  00002693 GR
     _PutBallOnPlayerFeet                                            ******** GX
     _PutBallSprite                                                  ******** GX
-  7 _ResetBallInfo                                                  00002A0B GR
+  7 _ResetBallInfo                                                  00002A08 GR
   7 _ResetPlayersInfo                                               000003FF GR
   7 _SelectTeam                                                     00000000 GR
     _SetPlayerBallPossession                                        ******** GX
-  7 _SetPlayerTarget                                                00002A2C GR
-  7 _SetPlayerTarget_k_KO_X_196608_1608                             00002BB6 R
-  7 _SetPlayerTarget_k_KO_Y_T1_196608_1608                          00002BBD R
-  7 _SetPlayerTarget_k_KO_Y_T2_196608_1608                          00002BCB R
+  7 _SetPlayerTarget                                                00002A29 GR
+  7 _SetPlayerTarget_k_KO_X_196608_1608                             00002BB3 R
+  7 _SetPlayerTarget_k_KO_Y_T1_196608_1608                          00002BBA R
+  7 _SetPlayerTarget_k_KO_Y_T2_196608_1608                          00002BC8 R
   7 _SetTeam1Palette                                                000008A4 GR
   7 _SetTeam2Palette                                                000008D1 GR
-  7 _SetTeamsPresentationSpritesPosition                            000028B1 GR
-  7 _SetTeamsPresentationSpritesPosition_k_PlayerRoles_65537_159    00002A04 R
-  7 _ShowField                                                      00002BD9 GR
-  7 _ShowHeaderInfo                                                 000027D5 GR
+  7 _SetTeamsPresentationSpritesPosition                            000028AE GR
+  7 _SetTeamsPresentationSpritesPosition_k_PlayerRoles_65537_159    00002A01 R
+  7 _ShowField                                                      00002BD6 GR
+  7 _ShowHeaderInfo                                                 000027D2 GR
   7 _ShowMenu                                                       00000460 GR
-  7 _TickBallCollision                                              0000229C GR
+  7 _TickBallCollision                                              00002299 GR
   7 _TickBallFlying                                                 00000CB1 GR
   7 _TickCheckBallBoundaries                                        00001811 GR
   7 _TickGoalkeeperAnimation                                        00001A5D GR
@@ -86,19 +86,19 @@ Symbol Table
     ___mulsint2slong                                                ******** GX
   7 ___str_0                                                        00000875 R
   7 ___str_1                                                        0000088C R
-  7 ___str_10                                                       0000278E R
-  7 ___str_11                                                       00002792 R
-  7 ___str_12                                                       000028AB R
-  7 ___str_13                                                       000028AD R
-  7 ___str_14                                                       000028AF R
+  7 ___str_10                                                       0000278B R
+  7 ___str_11                                                       0000278F R
+  7 ___str_12                                                       000028A8 R
+  7 ___str_13                                                       000028AA R
+  7 ___str_14                                                       000028AC R
   7 ___str_2                                                        000016B9 R
   7 ___str_3                                                        000016FF R
   7 ___str_4                                                        00001808 R
-  7 ___str_5                                                        0000277A R
-  7 ___str_6                                                        0000277E R
-  7 ___str_7                                                        00002782 R
-  7 ___str_8                                                        00002786 R
-  7 ___str_9                                                        0000278A R
+  7 ___str_5                                                        00002777 R
+  7 ___str_6                                                        0000277B R
+  7 ___str_7                                                        0000277F R
+  7 ___str_8                                                        00002783 R
+  7 ___str_9                                                        00002787 R
     __divsint                                                       ******** GX
     __divslong                                                      ******** GX
     __divuint                                                       ******** GX
@@ -426,7 +426,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        8   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG4                                      size     2CA9   flags    0
+   7 _SEG4                                      size     2CA6   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
