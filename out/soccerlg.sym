@@ -7,17 +7,17 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  0 _GetTeamStats                                                   00000834 GR
-  0 _InterruptHook                                                  00000813 GR
-  0 _LoadMsxVdpFonts                                                00000388 GR
+  0 _GetTeamStats                                                   00000839 GR
+  0 _InterruptHook                                                  00000818 GR
+  0 _LoadMsxVdpFonts                                                0000038D GR
     _MainSub                                                        ******** GX
-  0 _Math_Abs32                                                     0000081E GR
+  0 _Math_Abs32                                                     00000823 GR
     _PCM_Play_11K                                                   ******** GX
     _PSG_Apply                                                      ******** GX
-  0 _PlayAyFx                                                       000002BC GR
+  0 _PlayAyFx                                                       000002C1 GR
   0 _PlayPCM                                                        000001CB GR
-  0 _PlaySounds                                                     0000084B GR
-  0 _PlayVGM                                                        000002E5 GR
+  0 _PlaySounds                                                     00000850 GR
+  0 _PlayVGM                                                        000002EA GR
     _Print_SetTextFont                                              ******** GX
     _TickGameFieldScrolling                                         ******** GX
   0 _Trampoline_BOOL_P1                                             000001A3 GR
@@ -28,24 +28,24 @@ Symbol Table
   0 _Trampoline_VOID_16_P2                                          000000EB GR
   0 _Trampoline_VOID_P1                                             00000096 GR
   0 _Trampoline_VOID_P2                                             000000BE GR
-  0 _V9990_ClearTextFromLayerA                                      000007A4 GR
-  0 _V9990_LoadButtonsImageData                                     000003C7 GR
-  0 _V9990_LoadImagePresentationData                                000005A1 GR
-  0 _V9990_LoadMenuTeamsData                                        00000623 GR
-  0 _V9990_LoadP1LayerA                                             0000044D GR
-  0 _V9990_LoadP1LayerB                                             000004E4 GR
-  0 _V9990_LoadSprites                                              000006F9 GR
-  0 _V9990_PrintLayerAStringAtPos                                   00000746 GR
-  0 _V9990_WaitSynch                                                000003AA GR
+  0 _V9990_ClearTextFromLayerA                                      000007A9 GR
+  0 _V9990_LoadButtonsImageData                                     000003CC GR
+  0 _V9990_LoadImagePresentationData                                000005A6 GR
+  0 _V9990_LoadMenuTeamsData                                        00000628 GR
+  0 _V9990_LoadP1LayerA                                             00000452 GR
+  0 _V9990_LoadP1LayerB                                             000004E9 GR
+  0 _V9990_LoadSprites                                              000006FE GR
+  0 _V9990_PrintLayerAStringAtPos                                   0000074B GR
+  0 _V9990_WaitSynch                                                000003AF GR
     _V9_FillVRAM16_CurrentAddr                                      ******** GX
     _V9_FillVRAM_CurrentAddr                                        ******** GX
-  0 _V9_InterruptVBlank                                             000007F7 GR
+  0 _V9_InterruptVBlank                                             000007FC GR
     _V9_Poke16_CurrentAddr                                          ******** GX
     _V9_SetPaletteEntry                                             ******** GX
     _V9_SetRegister                                                 ******** GX
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
-  0 _VGMNotification                                                00000348 GR
+  0 _VGMNotification                                                0000034D GR
     _VGM_Decode                                                     ******** GX
     _VGM_Pause                                                      ******** GX
     _VGM_Play                                                       ******** GX
@@ -448,14 +448,14 @@ Symbol Table
   2 _g_peopleState                                                  00000038 GR
   2 _g_ponPonGirlsInitailized                                       00000039 GR
   2 _g_ponPonPatternIndex                                           00000036 GR
-  0 _main                                                           0000087E GR
+  0 _main                                                           00000883 GR
 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
 Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size      8B9   flags    0
+   0 _CODE                                      size      8BE   flags    0
    1 _DATA                                      size      18D   flags    0
    2 _INITIALIZED                               size       40   flags    0
    3 _DABS                                      size        0   flags    8

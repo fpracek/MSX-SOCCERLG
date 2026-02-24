@@ -9,7 +9,7 @@ Symbol Table
     .__.H$L.                                                    =   00000000 L
     _GetClosestPlayerToBall                                         ******** GX
     _GetJoystickDirection                                           ******** GX
-  7 _GetOffsideLineY                                                00003D44 GR
+  7 _GetOffsideLineY                                                00003D34 GR
     _GetTeamStats                                                   ******** GX
     _IsJoystickTriggerPressed                                       ******** GX
     _IsOffside                                                      ******** GX
@@ -20,7 +20,7 @@ Symbol Table
     _PutBallOnPlayerFeet                                            ******** GX
     _ShowHeaderInfo                                                 ******** GX
     _ShowMenu                                                       ******** GX
-  7 _TeamVictory                                                    00003564 GR
+  7 _TeamVictory                                                    00003554 GR
   7 _TickAI                                                         00000000 GR
   7 _TimeUp                                                         0000352B GR
     _Trampoline_BOOL_P1                                             ******** GX
@@ -338,7 +338,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG5                                      size     3E25   flags    0
+   7 _SEG5                                      size     3E15   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

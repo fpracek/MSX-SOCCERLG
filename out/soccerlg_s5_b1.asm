@@ -8124,33 +8124,24 @@ _TimeUp::
 	call	_V9_SetRegister
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1361: if (g_Team1Score == g_Team2Score) {
 	ld	a, (_g_Team1Score+0)
-	ld	iy, #_g_Team2Score
-	sub	a, 0 (iy)
-	jr	NZ, 00102$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1362: Trampoline_VOID(5,PenaltyShots);
-	ld	de, #_PenaltyShots
-	ld	a, #0x05
-	jp	_Trampoline_VOID
-00102$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1364: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
-	ld	a, (#_g_Team2Score)
-	ld	hl, #_g_Team1Score
+	ld	hl, #_g_Team2Score
 	sub	a, (hl)
+	ret	Z
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1364: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
+	ld	hl, #_g_Team2Score
+	ld	a, (hl)
+	ld	iy, #_g_Team1Score
+	sub	a, 0 (iy)
 	jr	NC, 00107$
 	ld	bc, #0x0001
 	jp	00108$
 00107$:
 	ld	bc, #0x0002
 00108$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1365: TeamVictory(winner);
 	ld	a, c
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1365: Trampoline_VOID_P1(5,TeamVictory,winner);
-	push	af
-	inc	sp
-	ld	de, #_TeamVictory
-	ld	a, #0x05
-	call	_Trampoline_VOID_P1
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1368: }
-	ret
+	jp	_TeamVictory
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1369: void TeamVictory(u8 teamId) {
 ;	---------------------------------
 ; Function TeamVictory

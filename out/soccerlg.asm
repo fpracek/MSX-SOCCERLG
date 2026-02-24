@@ -1138,7 +1138,10 @@ _PlayPCM::
 ;./soccerlg.c:240: VGM_Pause();
 	call	_VGM_Pause
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: g_Bank0Segment[b] = s;
-	ld	hl, #(_g_Bank0Segment + 2)
+	ld	hl, #(_g_Bank0Segment + 1)
+	ld	(hl), #0x31
+;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: inline void Poke(u16 addr, u8 val) { *(u8*)addr = val; }
+	ld	hl, #0x77ff
 	ld	(hl), #0x31
 ;./soccerlg.c:242: PCM_Play_11K((u16)g_Data_PCM_ThrowIn);
 	ld	hl, #_g_Data_PCM_ThrowIn

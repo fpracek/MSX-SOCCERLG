@@ -734,6 +734,7 @@ void TickUpdateTime(){
 	
 }
 void BallInGoal(u8 teamScored){
+	//DEBUG_PRINT("GOAL Y:%i\n",g_Ball.Y);
 	g_Ball.Size=1;
 	// Placeholder for Goal Logic
 	V9990_PrintLayerAStringAtPos(12,18,"IN  GOAL");
@@ -770,6 +771,7 @@ void BallInGoal(u8 teamScored){
 }
 // +++ Goal kick +++
 void GoalKick(u8 teamId){
+	//DEBUG_PRINT("GOAL KICK Y:%i\n",g_Ball.Y);
 	// Placeholder for Goal Kick Logic
 	V9990_PrintLayerAStringAtPos(10,18,"GOAL KICK");
     PlayPCM(PCM_GOALKICK);
@@ -783,7 +785,8 @@ void GoalKick(u8 teamId){
 }
 // +++ Throw in +++
 void BallThrowIn(u8 teamId){
-	u8 i; // C89 declaration
+	//DEBUG_PRINT("THROWIN Y:%i, X:%i\n",g_Ball.Y,g_Ball.X);
+	
 	// Placeholder for Throw-in Logic
 	V9990_PrintLayerAStringAtPos(10,18,"THROW IN");
     PlayPCM(PCM_THROWIN);
@@ -797,7 +800,7 @@ void BallThrowIn(u8 teamId){
 	g_Ball.PossessionPlayerId = NO_VALUE;
 	
 	// FIX: Freeze all players at current positions to prevent walking to old targets
-	for(i=0; i<14; i++) {
+	for(u8 i=0; i<14; i++) {
 		g_Players[i].TargetX = g_Players[i].X;
 		g_Players[i].TargetY = g_Players[i].Y;
 		// If outside bounds, clamp targets so they move to the line and stop
@@ -845,7 +848,7 @@ void TickCheckBallBoundaries(){
              if(destY < g_Ball.Y) return;
         }
     }
-    // YES! That is the problem.
+   
     // We need to ensure ball starts INSIDE the field when kicked by GK.
     
     // Let's fix it in PerformPass / PerformShot (or TickGoalkeeperAnimation) instead of here.
@@ -892,7 +895,9 @@ void TickCheckBallBoundaries(){
     //if (teamId == TEAM_1) opponentTeamId = TEAM_1; //GP_USER
 
 	// Check Side Lines (Throw-in)
+
 	if((i16)g_Ball.X < (i16)FIELD_BOUND_X_LEFT || (i16)g_Ball.X > (i16)FIELD_BOUND_X_RIGHT){
+		//DEBUG_PRINT("TI --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		BallThrowIn(opponentTeamId); //GP_USER
 		//BallThrowIn(teamId); // GP_USER
 		return;
@@ -906,10 +911,12 @@ void TickCheckBallBoundaries(){
 		// Check Goal (Significantly widened tolerance to prevent false negatives)
 		// Tolerance +/- 8 pixels (approx ball width)
 		if((i16)g_Ball.X > (i16)(GOAL_X_MIN - 8) && (i16)g_Ball.X < (i16)(GOAL_X_MAX + 8)){
+			DEBUG_LOG("66\n");
 			BallInGoal(TEAM_1); // Team 1 attacked up and scored
 		}
 		else{
 			if(teamId == TEAM_1){ // Attacker touched last
+				DEBUG_LOG("33\n");
 				GoalKick(TEAM_2);
 			}
 			else{ // Defender touched last
@@ -926,13 +933,16 @@ void TickCheckBallBoundaries(){
 
 		// Check Goal
 		if((i16)g_Ball.X > (i16)(GOAL_X_MIN - 8) && (i16)g_Ball.X < (i16)(GOAL_X_MAX + 8)){
+			DEBUG_LOG("55\n");
 			BallInGoal(TEAM_2); // Team 2 attacked down and scored
 		}
 		else{
 			if(teamId == TEAM_2){ // Attacker touched last (Team 2 attacking down)
+				DEBUG_LOG("22\n");
 				GoalKick(TEAM_1);
 			}
 			else{ // Defender touched last (Team 1 defending)
+				DEBUG_LOG("44\n");
 				Trampoline_VOID_P1(3,CornerKick,TEAM_2);
 			}
 		}

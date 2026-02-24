@@ -238,7 +238,7 @@ void PlayPCM(u8 id){
 			break;
 		case PCM_THROWIN:
 			VGM_Pause();
-			SET_BANK_SEGMENT(2, 49);
+			SET_BANK_SEGMENT(1, 49);
 			PCM_Play_11K((u16)g_Data_PCM_ThrowIn);
 			VGM_Resume();
 			break;

@@ -1359,10 +1359,10 @@ void TimeUp(){
     V9_SetBackgroundColor(1); // Ensure background is blue
   
     if (g_Team1Score == g_Team2Score) {
-        Trampoline_VOID(5,PenaltyShots);
+        PenaltyShots;
     } else {
         u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
-        Trampoline_VOID_P1(5,TeamVictory,winner);
+        TeamVictory(winner);
     }
 
 }

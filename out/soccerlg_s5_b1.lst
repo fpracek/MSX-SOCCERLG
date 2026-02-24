@@ -3061,7 +3061,7 @@
     00001313                       3061 00482$:
                                    3062 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:579: u16 offsideY = GetOffsideLineY(playerTeamId);
     00001313 DD 7E DC         [19] 3063 	ld	a, -36 (ix)
-    00001316 CDr44r3D         [17] 3064 	call	_GetOffsideLineY
+    00001316 CDr34r3D         [17] 3064 	call	_GetOffsideLineY
     00001319 DD 73 FB         [19] 3065 	ld	-5 (ix), e
     0000131C DD 72 FC         [19] 3066 	ld	-4 (ix), d
                                    3067 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:443: g_Players[playerId].TargetY = finalTargetY;
@@ -5704,7 +5704,7 @@
     00002309                       5704 01069$:
     00002309 F2r14r23         [10] 5705 	jp	P, 00138$
     0000230C 3E 01            [ 7] 5706 	ld	a, #0x01
-    0000230E CDr64r35         [17] 5707 	call	_TeamVictory
+    0000230E CDr54r35         [17] 5707 	call	_TeamVictory
     00002311 C3r02r35         [10] 5708 	jp	00370$
     00002314                       5709 00138$:
                                    5710 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:990: if (goals2 > goals1 + rem1) { TeamVictory(TEAM_2); return; }
@@ -5726,7 +5726,7 @@
     00002341                       5726 01070$:
     00002341 F2r74r23         [10] 5727 	jp	P, 00149$
     00002344 3E 02            [ 7] 5728 	ld	a, #0x02
-    00002346 CDr64r35         [17] 5729 	call	_TeamVictory
+    00002346 CDr54r35         [17] 5729 	call	_TeamVictory
     00002349 C3r02r35         [10] 5730 	jp	00370$
     0000234C                       5731 00148$:
                                    5732 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:993: if (shots1 == shots2) {
@@ -5738,7 +5738,7 @@
     00002357 DD 96 F9         [19] 5738 	sub	a, -7 (ix)
     0000235A 30 08            [12] 5739 	jr	NC, 00142$
     0000235C 3E 01            [ 7] 5740 	ld	a, #0x01
-    0000235E CDr64r35         [17] 5741 	call	_TeamVictory
+    0000235E CDr54r35         [17] 5741 	call	_TeamVictory
     00002361 C3r02r35         [10] 5742 	jp	00370$
     00002364                       5743 00142$:
                                    5744 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:995: if (goals2 > goals1) { TeamVictory(TEAM_2); return; }
@@ -5746,7 +5746,7 @@
     00002367 DD 96 F8         [19] 5746 	sub	a, -8 (ix)
     0000236A 30 08            [12] 5747 	jr	NC, 00149$
     0000236C 3E 02            [ 7] 5748 	ld	a, #0x02
-    0000236E CDr64r35         [17] 5749 	call	_TeamVictory
+    0000236E CDr54r35         [17] 5749 	call	_TeamVictory
     00002371 C3r02r35         [10] 5750 	jp	00370$
     00002374                       5751 00149$:
                                    5752 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1000: u8 kickingTeam = (turn % 2 == 0) ? TEAM_1 : TEAM_2;
@@ -8126,1290 +8126,1281 @@
     0000352F CDr00r00         [17] 8124 	call	_V9_SetRegister
                                    8125 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1361: if (g_Team1Score == g_Team2Score) {
     00003532 3Ar00r00         [13] 8126 	ld	a, (_g_Team1Score+0)
-    00003535 FD 21r00r00      [14] 8127 	ld	iy, #_g_Team2Score
-    00003539 FD 96 00         [19] 8128 	sub	a, 0 (iy)
-    0000353C 20 08            [12] 8129 	jr	NZ, 00102$
-                                   8130 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1362: Trampoline_VOID(5,PenaltyShots);
-    0000353E 11r4Ar1F         [10] 8131 	ld	de, #_PenaltyShots
-    00003541 3E 05            [ 7] 8132 	ld	a, #0x05
-    00003543 C3r00r00         [10] 8133 	jp	_Trampoline_VOID
-    00003546                       8134 00102$:
-                                   8135 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1364: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
-    00003546 3Ar00r00         [13] 8136 	ld	a, (#_g_Team2Score)
-    00003549 21r00r00         [10] 8137 	ld	hl, #_g_Team1Score
-    0000354C 96               [ 7] 8138 	sub	a, (hl)
-    0000354D 30 06            [12] 8139 	jr	NC, 00107$
-    0000354F 01 01 00         [10] 8140 	ld	bc, #0x0001
-    00003552 C3r58r35         [10] 8141 	jp	00108$
-    00003555                       8142 00107$:
-    00003555 01 02 00         [10] 8143 	ld	bc, #0x0002
-    00003558                       8144 00108$:
-    00003558 79               [ 4] 8145 	ld	a, c
-                                   8146 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1365: Trampoline_VOID_P1(5,TeamVictory,winner);
-    00003559 F5               [11] 8147 	push	af
-    0000355A 33               [ 6] 8148 	inc	sp
-    0000355B 11r64r35         [10] 8149 	ld	de, #_TeamVictory
-    0000355E 3E 05            [ 7] 8150 	ld	a, #0x05
-    00003560 CDr00r00         [17] 8151 	call	_Trampoline_VOID_P1
-                                   8152 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1368: }
-    00003563 C9               [10] 8153 	ret
-                                   8154 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1369: void TeamVictory(u8 teamId) {
-                                   8155 ;	---------------------------------
-                                   8156 ; Function TeamVictory
-                                   8157 ; ---------------------------------
-    00003564                       8158 _TeamVictory::
-    00003564 DD E5            [15] 8159 	push	ix
-    00003566 DD 21 00 00      [14] 8160 	ld	ix,#0
-    0000356A DD 39            [15] 8161 	add	ix,sp
-    0000356C 21 D8 FF         [10] 8162 	ld	hl, #-40
-    0000356F 39               [11] 8163 	add	hl, sp
-    00003570 F9               [ 6] 8164 	ld	sp, hl
-    00003571 DD 77 F9         [19] 8165 	ld	-7 (ix), a
-                                   8166 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1370: g_MatchStatus = MATCH_VICTORY_LAP;
-    00003574 21r00r00         [10] 8167 	ld	hl, #_g_MatchStatus
-    00003577 36 10            [10] 8168 	ld	(hl), #0x10
-                                   8169 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1371: g_FieldScrollingActionInProgress = NO_VALUE; // Disable ISR scrolling
-    00003579 21r00r00         [10] 8170 	ld	hl, #_g_FieldScrollingActionInProgress
-    0000357C 36 FF            [10] 8171 	ld	(hl), #0xff
-                                   8172 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1374: u16 targetX = g_Ball.X;
-    0000357E 21r02r00         [10] 8173 	ld	hl, #_g_Ball + 2
-    00003581 7E               [ 7] 8174 	ld	a, (hl)
-    00003582 DD 77 DC         [19] 8175 	ld	-36 (ix), a
-    00003585 23               [ 6] 8176 	inc	hl
-    00003586 7E               [ 7] 8177 	ld	a, (hl)
-    00003587 DD 77 DD         [19] 8178 	ld	-35 (ix), a
-                                   8179 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1375: u16 targetY = g_Ball.Y;
-    0000358A 21r00r00         [10] 8180 	ld	hl, #_g_Ball
-    0000358D 7E               [ 7] 8181 	ld	a, (hl)
-    0000358E DD 77 DE         [19] 8182 	ld	-34 (ix), a
-    00003591 23               [ 6] 8183 	inc	hl
-    00003592 7E               [ 7] 8184 	ld	a, (hl)
-    00003593 DD 77 DF         [19] 8185 	ld	-33 (ix), a
-                                   8186 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1378: g_Ball.Y = g_FieldCurrentYPosition + 240; 
-    00003596 2Ar00r00         [16] 8187 	ld	hl, (_g_FieldCurrentYPosition)
-    00003599 11 F0 00         [10] 8188 	ld	de, #0x00f0
-    0000359C 19               [11] 8189 	add	hl, de
-    0000359D EB               [ 4] 8190 	ex	de, hl
-    0000359E ED 53r00r00      [20] 8191 	ld	(_g_Ball), de
-                                   8192 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1381: if (targetY < g_FieldCurrentYPosition || targetY > g_FieldCurrentYPosition + 212) {
-    000035A2 DD 4E DE         [19] 8193 	ld	c, -34 (ix)
-    000035A5 DD 46 DF         [19] 8194 	ld	b, -33 (ix)
-    000035A8 2Ar00r00         [16] 8195 	ld	hl, (_g_FieldCurrentYPosition)
-    000035AB 79               [ 4] 8196 	ld	a, c
-    000035AC 95               [ 4] 8197 	sub	a, l
-    000035AD 78               [ 4] 8198 	ld	a, b
-    000035AE 9C               [ 4] 8199 	sbc	a, h
-    000035AF 38 0C            [12] 8200 	jr	C, 00101$
-    000035B1 2Ar00r00         [16] 8201 	ld	hl, (_g_FieldCurrentYPosition)
-    000035B4 11 D4 00         [10] 8202 	ld	de, #0x00d4
-    000035B7 19               [11] 8203 	add	hl, de
-    000035B8 AF               [ 4] 8204 	xor	a, a
-    000035B9 ED 42            [15] 8205 	sbc	hl, bc
-    000035BB 30 15            [12] 8206 	jr	NC, 00200$
-    000035BD                       8207 00101$:
-                                   8208 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1382: targetY = g_FieldCurrentYPosition + 106;
-    000035BD 2Ar00r00         [16] 8209 	ld	hl, (_g_FieldCurrentYPosition)
-    000035C0 11 6A 00         [10] 8210 	ld	de, #0x006a
-    000035C3 19               [11] 8211 	add	hl, de
-    000035C4 DD 75 DE         [19] 8212 	ld	-34 (ix), l
-    000035C7 DD 74 DF         [19] 8213 	ld	-33 (ix), h
-                                   8214 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1383: targetX = 128;
-    000035CA DD 36 DC 80      [19] 8215 	ld	-36 (ix), #0x80
-    000035CE DD 36 DD 00      [19] 8216 	ld	-35 (ix), #0
-                                   8217 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1387: for(u8 i=0; i<15; i++) {
-    000035D2                       8218 00200$:
-    000035D2 11r00r00         [10] 8219 	ld	de, #_g_Players+0
-    000035D5 0E 00            [ 7] 8220 	ld	c, #0x00
-    000035D7                       8221 00178$:
-    000035D7 79               [ 4] 8222 	ld	a, c
-    000035D8 D6 0F            [ 7] 8223 	sub	a, #0x0f
-    000035DA 30 19            [12] 8224 	jr	NC, 00104$
-                                   8225 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1389: g_Players[i].Status = PLAYER_STATUS_NONE; // Active for movement
-    000035DC 06 00            [ 7] 8226 	ld	b, #0x00
-    000035DE 69               [ 4] 8227 	ld	l, c
-    000035DF 60               [ 4] 8228 	ld	h, b
-    000035E0 29               [11] 8229 	add	hl, hl
-    000035E1 29               [11] 8230 	add	hl, hl
-    000035E2 09               [11] 8231 	add	hl, bc
-    000035E3 29               [11] 8232 	add	hl, hl
-    000035E4 29               [11] 8233 	add	hl, hl
-    000035E5 09               [11] 8234 	add	hl, bc
-    000035E6 19               [11] 8235 	add	hl, de
-    000035E7 D5               [11] 8236 	push	de
-    000035E8 11 12 00         [10] 8237 	ld	de, #0x0012
-    000035EB 19               [11] 8238 	add	hl, de
-    000035EC D1               [10] 8239 	pop	de
-    000035ED AF               [ 4] 8240 	xor	a, a
-    000035EE 77               [ 7] 8241 	ld	(hl), a
-    000035EF 23               [ 6] 8242 	inc	hl
-    000035F0 77               [ 7] 8243 	ld	(hl), a
-                                   8244 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1387: for(u8 i=0; i<15; i++) {
-    000035F1 0C               [ 4] 8245 	inc	c
-    000035F2 C3rD7r35         [10] 8246 	jp	00178$
-    000035F5                       8247 00104$:
-                                   8248 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1395: while (true) { 
-    000035F5 AF               [ 4] 8249 	xor	a, a
-    000035F6 DD 77 FA         [19] 8250 	ld	-6 (ix), a
-    000035F9 DD 77 FB         [19] 8251 	ld	-5 (ix), a
-    000035FC AF               [ 4] 8252 	xor	a, a
-    000035FD DD 77 FC         [19] 8253 	ld	-4 (ix), a
-    00003600 DD 77 FD         [19] 8254 	ld	-3 (ix), a
-    00003603                       8255 00175$:
-                                   8256 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1396: V9990_WaitSynch();
-    00003603 CDr00r00         [17] 8257 	call	_V9990_WaitSynch
-                                   8258 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1397: timer++;
-    00003606 DD 34 FC         [23] 8259 	inc	-4 (ix)
-    00003609 20 03            [12] 8260 	jr	NZ, 00391$
-    0000360B DD 34 FD         [23] 8261 	inc	-3 (ix)
-    0000360E                       8262 00391$:
-                                   8263 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1401: for(u8 i=0; i<15; i++) { // Loop 0 to 14 (Includes Referee)
-    0000360E DD 7E FC         [19] 8264 	ld	a, -4 (ix)
-    00003611 E6 01            [ 7] 8265 	and	a, #0x01
-    00003613 DD 77 E0         [19] 8266 	ld	-32 (ix), a
-    00003616 DD 36 E1 00      [19] 8267 	ld	-31 (ix), #0x00
-    0000361A DD 36 FE 00      [19] 8268 	ld	-2 (ix), #0x00
-    0000361E DD 36 FF 00      [19] 8269 	ld	-1 (ix), #0x00
-    00003622                       8270 00181$:
-    00003622 DD 7E FF         [19] 8271 	ld	a, -1 (ix)
-    00003625 D6 0F            [ 7] 8272 	sub	a, #0x0f
-    00003627 D2rF0r3C         [10] 8273 	jp	NC, 00167$
-                                   8274 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1403: bool isWinner = (g_Players[i].TeamId == teamId);
-    0000362A DD 4E FF         [19] 8275 	ld	c, -1 (ix)
-    0000362D 06 00            [ 7] 8276 	ld	b, #0x00
-    0000362F 69               [ 4] 8277 	ld	l, c
-    00003630 60               [ 4] 8278 	ld	h, b
-    00003631 29               [11] 8279 	add	hl, hl
-    00003632 29               [11] 8280 	add	hl, hl
-    00003633 09               [11] 8281 	add	hl, bc
-    00003634 29               [11] 8282 	add	hl, hl
-    00003635 29               [11] 8283 	add	hl, hl
-    00003636 09               [11] 8284 	add	hl, bc
-    00003637 DD 75 F7         [19] 8285 	ld	-9 (ix), l
-    0000363A DD 74 F8         [19] 8286 	ld	-8 (ix), h
-    0000363D DD 7E F7         [19] 8287 	ld	a, -9 (ix)
-    00003640 C6r00            [ 7] 8288 	add	a, #<(_g_Players)
-    00003642 DD 77 E2         [19] 8289 	ld	-30 (ix), a
-    00003645 DD 7E F8         [19] 8290 	ld	a, -8 (ix)
-    00003648 CEs00            [ 7] 8291 	adc	a, #>(_g_Players)
-    0000364A DD 77 E3         [19] 8292 	ld	-29 (ix), a
-    0000364D DD 7E E2         [19] 8293 	ld	a, -30 (ix)
-    00003650 DD 77 F7         [19] 8294 	ld	-9 (ix), a
-    00003653 DD 7E E3         [19] 8295 	ld	a, -29 (ix)
-    00003656 DD 77 F8         [19] 8296 	ld	-8 (ix), a
-    00003659 DD 6E F7         [19] 8297 	ld	l, -9 (ix)
-    0000365C DD 66 F8         [19] 8298 	ld	h, -8 (ix)
-    0000365F 11 09 00         [10] 8299 	ld	de, #0x0009
-    00003662 19               [11] 8300 	add	hl, de
-    00003663 7E               [ 7] 8301 	ld	a, (hl)
-    00003664 DD 77 F8         [19] 8302 	ld	-8 (ix), a
-    00003667 DD 7E F9         [19] 8303 	ld	a, -7 (ix)
-    0000366A DD 96 F8         [19] 8304 	sub	a, -8 (ix)
-    0000366D 3E 01            [ 7] 8305 	ld	a, #0x01
-    0000366F 28 01            [12] 8306 	jr	Z, 00393$
-    00003671 AF               [ 4] 8307 	xor	a, a
-    00003672                       8308 00393$:
-    00003672 DD 77 F8         [19] 8309 	ld	-8 (ix), a
-    00003675 DD 77 F6         [19] 8310 	ld	-10 (ix), a
-                                   8311 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1404: if (i == REFEREE) isWinner = false; // Force Referee to be "loser" (exit field)
-    00003678 DD 7E FF         [19] 8312 	ld	a, -1 (ix)
-    0000367B D6 0E            [ 7] 8313 	sub	a, #0x0e
-    0000367D 20 04            [12] 8314 	jr	NZ, 00106$
-    0000367F DD 36 F6 00      [19] 8315 	ld	-10 (ix), #0x00
-    00003683                       8316 00106$:
-                                   8317 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1410: i16 dx = (i16)targetX - (i16)g_Players[i].X;
-    00003683 DD 7E E2         [19] 8318 	ld	a, -30 (ix)
-    00003686 C6 02            [ 7] 8319 	add	a, #0x02
-    00003688 DD 77 E4         [19] 8320 	ld	-28 (ix), a
-    0000368B DD 7E E3         [19] 8321 	ld	a, -29 (ix)
-    0000368E CE 00            [ 7] 8322 	adc	a, #0x00
-    00003690 DD 77 E5         [19] 8323 	ld	-27 (ix), a
-    00003693 DD 6E E4         [19] 8324 	ld	l, -28 (ix)
-    00003696 DD 66 E5         [19] 8325 	ld	h, -27 (ix)
-    00003699 7E               [ 7] 8326 	ld	a, (hl)
-    0000369A DD 77 F7         [19] 8327 	ld	-9 (ix), a
-    0000369D 23               [ 6] 8328 	inc	hl
-    0000369E 7E               [ 7] 8329 	ld	a, (hl)
-    0000369F DD 77 F8         [19] 8330 	ld	-8 (ix), a
-                                   8331 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1406: if (isWinner) {
-    000036A2 DD 7E F6         [19] 8332 	ld	a, -10 (ix)
-    000036A5 B7               [ 4] 8333 	or	a, a
-    000036A6 CAr65r3B         [10] 8334 	jp	Z, 00164$
-                                   8335 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1410: i16 dx = (i16)targetX - (i16)g_Players[i].X;
-    000036A9 DD 7E DC         [19] 8336 	ld	a, -36 (ix)
-    000036AC DD 77 F3         [19] 8337 	ld	-13 (ix), a
-    000036AF DD 7E DD         [19] 8338 	ld	a, -35 (ix)
-    000036B2 DD 77 F4         [19] 8339 	ld	-12 (ix), a
-    000036B5 DD 7E F7         [19] 8340 	ld	a, -9 (ix)
-    000036B8 DD 77 F5         [19] 8341 	ld	-11 (ix), a
-    000036BB DD 7E F8         [19] 8342 	ld	a, -8 (ix)
-    000036BE DD 77 F6         [19] 8343 	ld	-10 (ix), a
-    000036C1 DD 7E F3         [19] 8344 	ld	a, -13 (ix)
-    000036C4 DD 96 F5         [19] 8345 	sub	a, -11 (ix)
-    000036C7 DD 77 F7         [19] 8346 	ld	-9 (ix), a
-    000036CA DD 7E F4         [19] 8347 	ld	a, -12 (ix)
-    000036CD DD 9E F6         [19] 8348 	sbc	a, -10 (ix)
-    000036D0 DD 77 F8         [19] 8349 	ld	-8 (ix), a
-    000036D3 DD 7E F7         [19] 8350 	ld	a, -9 (ix)
-    000036D6 DD 77 E6         [19] 8351 	ld	-26 (ix), a
-    000036D9 DD 7E F8         [19] 8352 	ld	a, -8 (ix)
-    000036DC DD 77 E7         [19] 8353 	ld	-25 (ix), a
-                                   8354 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1411: i16 dy = (i16)targetY - (i16)g_Players[i].Y;
-    000036DF DD 7E DE         [19] 8355 	ld	a, -34 (ix)
-    000036E2 DD 77 F3         [19] 8356 	ld	-13 (ix), a
-    000036E5 DD 7E DF         [19] 8357 	ld	a, -33 (ix)
-    000036E8 DD 77 F4         [19] 8358 	ld	-12 (ix), a
-    000036EB DD 6E E2         [19] 8359 	ld	l, -30 (ix)
-    000036EE DD 66 E3         [19] 8360 	ld	h, -29 (ix)
-    000036F1 7E               [ 7] 8361 	ld	a, (hl)
-    000036F2 DD 77 F7         [19] 8362 	ld	-9 (ix), a
-    000036F5 23               [ 6] 8363 	inc	hl
-    000036F6 7E               [ 7] 8364 	ld	a, (hl)
-    000036F7 DD 77 F8         [19] 8365 	ld	-8 (ix), a
-    000036FA DD 7E F7         [19] 8366 	ld	a, -9 (ix)
-    000036FD DD 77 F5         [19] 8367 	ld	-11 (ix), a
-    00003700 DD 7E F8         [19] 8368 	ld	a, -8 (ix)
-    00003703 DD 77 F6         [19] 8369 	ld	-10 (ix), a
-    00003706 DD 7E F3         [19] 8370 	ld	a, -13 (ix)
-    00003709 DD 96 F5         [19] 8371 	sub	a, -11 (ix)
-    0000370C DD 77 F7         [19] 8372 	ld	-9 (ix), a
-    0000370F DD 7E F4         [19] 8373 	ld	a, -12 (ix)
-    00003712 DD 9E F6         [19] 8374 	sbc	a, -10 (ix)
-    00003715 DD 77 F8         [19] 8375 	ld	-8 (ix), a
-                                   8376 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1414: u16 dist = (u16)(Math_Abs32(dx) + Math_Abs32(dy));
-    00003718 DD 7E E6         [19] 8377 	ld	a, -26 (ix)
-    0000371B DD 77 E8         [19] 8378 	ld	-24 (ix), a
-    0000371E DD 7E E7         [19] 8379 	ld	a, -25 (ix)
-    00003721 DD 77 E9         [19] 8380 	ld	-23 (ix), a
-    00003724 07               [ 4] 8381 	rlca
-    00003725 9F               [ 4] 8382 	sbc	a, a
-    00003726 DD 77 EA         [19] 8383 	ld	-22 (ix), a
-    00003729 DD 77 EB         [19] 8384 	ld	-21 (ix), a
-    0000372C DD 5E E8         [19] 8385 	ld	e, -24 (ix)
-    0000372F DD 56 E9         [19] 8386 	ld	d, -23 (ix)
-    00003732 DD 6E EA         [19] 8387 	ld	l, -22 (ix)
-                                   8388 ;	spillPairReg hl
-                                   8389 ;	spillPairReg hl
-    00003735 DD 66 EB         [19] 8390 	ld	h, -21 (ix)
-                                   8391 ;	spillPairReg hl
-                                   8392 ;	spillPairReg hl
-    00003738 CDr00r00         [17] 8393 	call	_Math_Abs32
-    0000373B DD 73 F3         [19] 8394 	ld	-13 (ix), e
-    0000373E DD 72 F4         [19] 8395 	ld	-12 (ix), d
-    00003741 DD 75 F5         [19] 8396 	ld	-11 (ix), l
-    00003744 DD 74 F6         [19] 8397 	ld	-10 (ix), h
-    00003747 DD 7E F7         [19] 8398 	ld	a, -9 (ix)
-    0000374A DD 77 EC         [19] 8399 	ld	-20 (ix), a
-    0000374D DD 7E F8         [19] 8400 	ld	a, -8 (ix)
-    00003750 DD 77 ED         [19] 8401 	ld	-19 (ix), a
-    00003753 07               [ 4] 8402 	rlca
-    00003754 9F               [ 4] 8403 	sbc	a, a
-    00003755 DD 77 EE         [19] 8404 	ld	-18 (ix), a
-    00003758 DD 77 EF         [19] 8405 	ld	-17 (ix), a
-    0000375B DD 5E EC         [19] 8406 	ld	e, -20 (ix)
-    0000375E DD 56 ED         [19] 8407 	ld	d, -19 (ix)
-    00003761 DD 6E EE         [19] 8408 	ld	l, -18 (ix)
-                                   8409 ;	spillPairReg hl
-                                   8410 ;	spillPairReg hl
-    00003764 DD 66 EF         [19] 8411 	ld	h, -17 (ix)
-                                   8412 ;	spillPairReg hl
-                                   8413 ;	spillPairReg hl
-    00003767 CDr00r00         [17] 8414 	call	_Math_Abs32
-    0000376A 33               [ 6] 8415 	inc	sp
-    0000376B 33               [ 6] 8416 	inc	sp
-    0000376C D5               [11] 8417 	push	de
-    0000376D DD 75 DA         [19] 8418 	ld	-38 (ix), l
-    00003770 DD 74 DB         [19] 8419 	ld	-37 (ix), h
-    00003773 DD 7E F3         [19] 8420 	ld	a, -13 (ix)
-    00003776 DD 77 F1         [19] 8421 	ld	-15 (ix), a
-    00003779 DD 7E F4         [19] 8422 	ld	a, -12 (ix)
-    0000377C DD 77 F2         [19] 8423 	ld	-14 (ix), a
-    0000377F DD 7E D8         [19] 8424 	ld	a, -40 (ix)
-    00003782 DD 77 F3         [19] 8425 	ld	-13 (ix), a
-    00003785 DD 7E D9         [19] 8426 	ld	a, -39 (ix)
-    00003788 DD 77 F4         [19] 8427 	ld	-12 (ix), a
-    0000378B DD 7E F3         [19] 8428 	ld	a, -13 (ix)
-    0000378E DD 86 F1         [19] 8429 	add	a, -15 (ix)
-    00003791 DD 77 F5         [19] 8430 	ld	-11 (ix), a
-    00003794 DD 7E F4         [19] 8431 	ld	a, -12 (ix)
-    00003797 DD 8E F2         [19] 8432 	adc	a, -14 (ix)
-    0000379A DD 77 F6         [19] 8433 	ld	-10 (ix), a
-    0000379D DD 7E F5         [19] 8434 	ld	a, -11 (ix)
-    000037A0 DD 77 DA         [19] 8435 	ld	-38 (ix), a
-    000037A3 DD 7E F6         [19] 8436 	ld	a, -10 (ix)
-    000037A6 DD 77 DB         [19] 8437 	ld	-37 (ix), a
-                                   8438 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1417: u8 stopDist = 35 + (i % 7) * 10; 
-    000037A9 DD 7E FF         [19] 8439 	ld	a, -1 (ix)
-    000037AC DD 77 F0         [19] 8440 	ld	-16 (ix), a
-    000037AF DD 36 F1 00      [19] 8441 	ld	-15 (ix), #0x00
-    000037B3 11 07 00         [10] 8442 	ld	de, #0x0007
-    000037B6 DD 6E F0         [19] 8443 	ld	l, -16 (ix)
-                                   8444 ;	spillPairReg hl
-                                   8445 ;	spillPairReg hl
-    000037B9 DD 66 F1         [19] 8446 	ld	h, -15 (ix)
-                                   8447 ;	spillPairReg hl
-                                   8448 ;	spillPairReg hl
-    000037BC CDr00r00         [17] 8449 	call	__modsint
-    000037BF DD 73 F5         [19] 8450 	ld	-11 (ix), e
-    000037C2 DD 72 F6         [19] 8451 	ld	-10 (ix), d
-    000037C5 DD 7E F5         [19] 8452 	ld	a, -11 (ix)
-    000037C8 DD 77 F6         [19] 8453 	ld	-10 (ix), a
-    000037CB 4F               [ 4] 8454 	ld	c, a
-    000037CC 87               [ 4] 8455 	add	a, a
-    000037CD 87               [ 4] 8456 	add	a, a
-    000037CE 81               [ 4] 8457 	add	a, c
-    000037CF 87               [ 4] 8458 	add	a, a
-    000037D0 DD 77 F6         [19] 8459 	ld	-10 (ix), a
-    000037D3 C6 23            [ 7] 8460 	add	a, #0x23
-                                   8461 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1419: if (dist > stopDist) {
-    000037D5 DD 77 F2         [19] 8462 	ld	-14 (ix), a
-    000037D8 DD 77 F3         [19] 8463 	ld	-13 (ix), a
-    000037DB DD 36 F4 00      [19] 8464 	ld	-12 (ix), #0x00
-                                   8465 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1431: g_Players[i].Status = PLAYER_STATUS_NONE; // Running animation
-    000037DF DD 7E E2         [19] 8466 	ld	a, -30 (ix)
-    000037E2 C6 12            [ 7] 8467 	add	a, #0x12
-    000037E4 DD 77 F5         [19] 8468 	ld	-11 (ix), a
-    000037E7 DD 7E E3         [19] 8469 	ld	a, -29 (ix)
-    000037EA CE 00            [ 7] 8470 	adc	a, #0x00
-    000037EC DD 77 F6         [19] 8471 	ld	-10 (ix), a
-                                   8472 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1419: if (dist > stopDist) {
-    000037EF DD 7E F3         [19] 8473 	ld	a, -13 (ix)
-    000037F2 DD 96 DA         [19] 8474 	sub	a, -38 (ix)
-    000037F5 DD 7E F4         [19] 8475 	ld	a, -12 (ix)
-    000037F8 DD 9E DB         [19] 8476 	sbc	a, -37 (ix)
-    000037FB D2r70r39         [10] 8477 	jp	NC, 00144$
-                                   8478 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1421: if (dx > 0) g_Players[i].X++; else if (dx < 0) g_Players[i].X--;
-    000037FE DD 7E E6         [19] 8479 	ld	a, -26 (ix)
-    00003801 DD 77 F3         [19] 8480 	ld	-13 (ix), a
-    00003804 DD 7E E7         [19] 8481 	ld	a, -25 (ix)
-    00003807 DD 77 F4         [19] 8482 	ld	-12 (ix), a
-    0000380A AF               [ 4] 8483 	xor	a, a
-    0000380B DD BE F3         [19] 8484 	cp	a, -13 (ix)
-    0000380E DD 9E F4         [19] 8485 	sbc	a, -12 (ix)
-    00003811 E2r16r38         [10] 8486 	jp	PO, 00396$
-    00003814 EE 80            [ 7] 8487 	xor	a, #0x80
-    00003816                       8488 00396$:
-    00003816 07               [ 4] 8489 	rlca
-    00003817 E6 01            [ 7] 8490 	and	a,#0x01
-    00003819 DD 77 F0         [19] 8491 	ld	-16 (ix), a
-    0000381C B7               [ 4] 8492 	or	a, a
-    0000381D 28 31            [12] 8493 	jr	Z, 00110$
-    0000381F DD 6E E4         [19] 8494 	ld	l, -28 (ix)
-    00003822 DD 66 E5         [19] 8495 	ld	h, -27 (ix)
-    00003825 7E               [ 7] 8496 	ld	a, (hl)
-    00003826 DD 77 F1         [19] 8497 	ld	-15 (ix), a
-    00003829 23               [ 6] 8498 	inc	hl
-    0000382A 7E               [ 7] 8499 	ld	a, (hl)
-    0000382B DD 77 F2         [19] 8500 	ld	-14 (ix), a
-    0000382E DD 7E F1         [19] 8501 	ld	a, -15 (ix)
-    00003831 C6 01            [ 7] 8502 	add	a, #0x01
-    00003833 DD 77 F3         [19] 8503 	ld	-13 (ix), a
-    00003836 DD 7E F2         [19] 8504 	ld	a, -14 (ix)
-    00003839 CE 00            [ 7] 8505 	adc	a, #0x00
-    0000383B DD 77 F4         [19] 8506 	ld	-12 (ix), a
-    0000383E DD 6E E4         [19] 8507 	ld	l, -28 (ix)
-    00003841 DD 66 E5         [19] 8508 	ld	h, -27 (ix)
-    00003844 DD 7E F3         [19] 8509 	ld	a, -13 (ix)
-    00003847 77               [ 7] 8510 	ld	(hl), a
-    00003848 23               [ 6] 8511 	inc	hl
-    00003849 DD 7E F4         [19] 8512 	ld	a, -12 (ix)
-    0000384C 77               [ 7] 8513 	ld	(hl), a
-    0000384D C3r69r38         [10] 8514 	jp	00111$
-    00003850                       8515 00110$:
-    00003850 DD CB F4 7E      [20] 8516 	bit	7, -12 (ix)
-    00003854 28 13            [12] 8517 	jr	Z, 00111$
-    00003856 DD 6E E4         [19] 8518 	ld	l, -28 (ix)
-    00003859 DD 66 E5         [19] 8519 	ld	h, -27 (ix)
-    0000385C 4E               [ 7] 8520 	ld	c, (hl)
-    0000385D 23               [ 6] 8521 	inc	hl
-    0000385E 46               [ 7] 8522 	ld	b, (hl)
-    0000385F 0B               [ 6] 8523 	dec	bc
-    00003860 DD 6E E4         [19] 8524 	ld	l, -28 (ix)
-    00003863 DD 66 E5         [19] 8525 	ld	h, -27 (ix)
-    00003866 71               [ 7] 8526 	ld	(hl), c
-    00003867 23               [ 6] 8527 	inc	hl
-    00003868 70               [ 7] 8528 	ld	(hl), b
-    00003869                       8529 00111$:
-                                   8530 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1422: if (dy > 0) g_Players[i].Y++; else if (dy < 0) g_Players[i].Y--;
-    00003869 AF               [ 4] 8531 	xor	a, a
-    0000386A DD BE F7         [19] 8532 	cp	a, -9 (ix)
-    0000386D DD 9E F8         [19] 8533 	sbc	a, -8 (ix)
-    00003870 E2r75r38         [10] 8534 	jp	PO, 00397$
-    00003873 EE 80            [ 7] 8535 	xor	a, #0x80
-    00003875                       8536 00397$:
-    00003875 07               [ 4] 8537 	rlca
-    00003876 E6 01            [ 7] 8538 	and	a,#0x01
-    00003878 DD 77 F2         [19] 8539 	ld	-14 (ix), a
-    0000387B B7               [ 4] 8540 	or	a, a
-    0000387C 28 31            [12] 8541 	jr	Z, 00115$
-    0000387E DD 6E E2         [19] 8542 	ld	l, -30 (ix)
-    00003881 DD 66 E3         [19] 8543 	ld	h, -29 (ix)
-    00003884 7E               [ 7] 8544 	ld	a, (hl)
-    00003885 DD 77 F3         [19] 8545 	ld	-13 (ix), a
-    00003888 23               [ 6] 8546 	inc	hl
-    00003889 7E               [ 7] 8547 	ld	a, (hl)
-    0000388A DD 77 F4         [19] 8548 	ld	-12 (ix), a
-    0000388D DD 7E F3         [19] 8549 	ld	a, -13 (ix)
-    00003890 C6 01            [ 7] 8550 	add	a, #0x01
-    00003892 DD 77 F7         [19] 8551 	ld	-9 (ix), a
-    00003895 DD 7E F4         [19] 8552 	ld	a, -12 (ix)
-    00003898 CE 00            [ 7] 8553 	adc	a, #0x00
-    0000389A DD 77 F8         [19] 8554 	ld	-8 (ix), a
-    0000389D DD 6E E2         [19] 8555 	ld	l, -30 (ix)
-    000038A0 DD 66 E3         [19] 8556 	ld	h, -29 (ix)
-    000038A3 DD 7E F7         [19] 8557 	ld	a, -9 (ix)
-    000038A6 77               [ 7] 8558 	ld	(hl), a
-    000038A7 23               [ 6] 8559 	inc	hl
-    000038A8 DD 7E F8         [19] 8560 	ld	a, -8 (ix)
-    000038AB 77               [ 7] 8561 	ld	(hl), a
-    000038AC C3rC8r38         [10] 8562 	jp	00116$
-    000038AF                       8563 00115$:
-    000038AF DD CB F8 7E      [20] 8564 	bit	7, -8 (ix)
-    000038B3 28 13            [12] 8565 	jr	Z, 00116$
-    000038B5 DD 6E E2         [19] 8566 	ld	l, -30 (ix)
-    000038B8 DD 66 E3         [19] 8567 	ld	h, -29 (ix)
-    000038BB 4E               [ 7] 8568 	ld	c, (hl)
-    000038BC 23               [ 6] 8569 	inc	hl
-    000038BD 46               [ 7] 8570 	ld	b, (hl)
-    000038BE 0B               [ 6] 8571 	dec	bc
-    000038BF DD 6E E2         [19] 8572 	ld	l, -30 (ix)
-    000038C2 DD 66 E3         [19] 8573 	ld	h, -29 (ix)
-    000038C5 71               [ 7] 8574 	ld	(hl), c
-    000038C6 23               [ 6] 8575 	inc	hl
-    000038C7 70               [ 7] 8576 	ld	(hl), b
-    000038C8                       8577 00116$:
-                                   8578 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1425: if (Math_Abs32(dx) > Math_Abs32(dy)) {
-    000038C8 DD 5E E8         [19] 8579 	ld	e, -24 (ix)
-    000038CB DD 56 E9         [19] 8580 	ld	d, -23 (ix)
-    000038CE DD 6E EA         [19] 8581 	ld	l, -22 (ix)
-                                   8582 ;	spillPairReg hl
-                                   8583 ;	spillPairReg hl
-    000038D1 DD 66 EB         [19] 8584 	ld	h, -21 (ix)
-                                   8585 ;	spillPairReg hl
+    00003535 21r00r00         [10] 8127 	ld	hl, #_g_Team2Score
+    00003538 96               [ 7] 8128 	sub	a, (hl)
+    00003539 C8               [11] 8129 	ret	Z
+                                   8130 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1364: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
+    0000353A 21r00r00         [10] 8131 	ld	hl, #_g_Team2Score
+    0000353D 7E               [ 7] 8132 	ld	a, (hl)
+    0000353E FD 21r00r00      [14] 8133 	ld	iy, #_g_Team1Score
+    00003542 FD 96 00         [19] 8134 	sub	a, 0 (iy)
+    00003545 30 06            [12] 8135 	jr	NC, 00107$
+    00003547 01 01 00         [10] 8136 	ld	bc, #0x0001
+    0000354A C3r50r35         [10] 8137 	jp	00108$
+    0000354D                       8138 00107$:
+    0000354D 01 02 00         [10] 8139 	ld	bc, #0x0002
+    00003550                       8140 00108$:
+                                   8141 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1365: TeamVictory(winner);
+    00003550 79               [ 4] 8142 	ld	a, c
+                                   8143 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1368: }
+    00003551 C3r54r35         [10] 8144 	jp	_TeamVictory
+                                   8145 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1369: void TeamVictory(u8 teamId) {
+                                   8146 ;	---------------------------------
+                                   8147 ; Function TeamVictory
+                                   8148 ; ---------------------------------
+    00003554                       8149 _TeamVictory::
+    00003554 DD E5            [15] 8150 	push	ix
+    00003556 DD 21 00 00      [14] 8151 	ld	ix,#0
+    0000355A DD 39            [15] 8152 	add	ix,sp
+    0000355C 21 D8 FF         [10] 8153 	ld	hl, #-40
+    0000355F 39               [11] 8154 	add	hl, sp
+    00003560 F9               [ 6] 8155 	ld	sp, hl
+    00003561 DD 77 F9         [19] 8156 	ld	-7 (ix), a
+                                   8157 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1370: g_MatchStatus = MATCH_VICTORY_LAP;
+    00003564 21r00r00         [10] 8158 	ld	hl, #_g_MatchStatus
+    00003567 36 10            [10] 8159 	ld	(hl), #0x10
+                                   8160 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1371: g_FieldScrollingActionInProgress = NO_VALUE; // Disable ISR scrolling
+    00003569 21r00r00         [10] 8161 	ld	hl, #_g_FieldScrollingActionInProgress
+    0000356C 36 FF            [10] 8162 	ld	(hl), #0xff
+                                   8163 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1374: u16 targetX = g_Ball.X;
+    0000356E 21r02r00         [10] 8164 	ld	hl, #_g_Ball + 2
+    00003571 7E               [ 7] 8165 	ld	a, (hl)
+    00003572 DD 77 DC         [19] 8166 	ld	-36 (ix), a
+    00003575 23               [ 6] 8167 	inc	hl
+    00003576 7E               [ 7] 8168 	ld	a, (hl)
+    00003577 DD 77 DD         [19] 8169 	ld	-35 (ix), a
+                                   8170 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1375: u16 targetY = g_Ball.Y;
+    0000357A 21r00r00         [10] 8171 	ld	hl, #_g_Ball
+    0000357D 7E               [ 7] 8172 	ld	a, (hl)
+    0000357E DD 77 DE         [19] 8173 	ld	-34 (ix), a
+    00003581 23               [ 6] 8174 	inc	hl
+    00003582 7E               [ 7] 8175 	ld	a, (hl)
+    00003583 DD 77 DF         [19] 8176 	ld	-33 (ix), a
+                                   8177 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1378: g_Ball.Y = g_FieldCurrentYPosition + 240; 
+    00003586 2Ar00r00         [16] 8178 	ld	hl, (_g_FieldCurrentYPosition)
+    00003589 11 F0 00         [10] 8179 	ld	de, #0x00f0
+    0000358C 19               [11] 8180 	add	hl, de
+    0000358D EB               [ 4] 8181 	ex	de, hl
+    0000358E ED 53r00r00      [20] 8182 	ld	(_g_Ball), de
+                                   8183 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1381: if (targetY < g_FieldCurrentYPosition || targetY > g_FieldCurrentYPosition + 212) {
+    00003592 DD 4E DE         [19] 8184 	ld	c, -34 (ix)
+    00003595 DD 46 DF         [19] 8185 	ld	b, -33 (ix)
+    00003598 2Ar00r00         [16] 8186 	ld	hl, (_g_FieldCurrentYPosition)
+    0000359B 79               [ 4] 8187 	ld	a, c
+    0000359C 95               [ 4] 8188 	sub	a, l
+    0000359D 78               [ 4] 8189 	ld	a, b
+    0000359E 9C               [ 4] 8190 	sbc	a, h
+    0000359F 38 0C            [12] 8191 	jr	C, 00101$
+    000035A1 2Ar00r00         [16] 8192 	ld	hl, (_g_FieldCurrentYPosition)
+    000035A4 11 D4 00         [10] 8193 	ld	de, #0x00d4
+    000035A7 19               [11] 8194 	add	hl, de
+    000035A8 AF               [ 4] 8195 	xor	a, a
+    000035A9 ED 42            [15] 8196 	sbc	hl, bc
+    000035AB 30 15            [12] 8197 	jr	NC, 00200$
+    000035AD                       8198 00101$:
+                                   8199 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1382: targetY = g_FieldCurrentYPosition + 106;
+    000035AD 2Ar00r00         [16] 8200 	ld	hl, (_g_FieldCurrentYPosition)
+    000035B0 11 6A 00         [10] 8201 	ld	de, #0x006a
+    000035B3 19               [11] 8202 	add	hl, de
+    000035B4 DD 75 DE         [19] 8203 	ld	-34 (ix), l
+    000035B7 DD 74 DF         [19] 8204 	ld	-33 (ix), h
+                                   8205 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1383: targetX = 128;
+    000035BA DD 36 DC 80      [19] 8206 	ld	-36 (ix), #0x80
+    000035BE DD 36 DD 00      [19] 8207 	ld	-35 (ix), #0
+                                   8208 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1387: for(u8 i=0; i<15; i++) {
+    000035C2                       8209 00200$:
+    000035C2 11r00r00         [10] 8210 	ld	de, #_g_Players+0
+    000035C5 0E 00            [ 7] 8211 	ld	c, #0x00
+    000035C7                       8212 00178$:
+    000035C7 79               [ 4] 8213 	ld	a, c
+    000035C8 D6 0F            [ 7] 8214 	sub	a, #0x0f
+    000035CA 30 19            [12] 8215 	jr	NC, 00104$
+                                   8216 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1389: g_Players[i].Status = PLAYER_STATUS_NONE; // Active for movement
+    000035CC 06 00            [ 7] 8217 	ld	b, #0x00
+    000035CE 69               [ 4] 8218 	ld	l, c
+    000035CF 60               [ 4] 8219 	ld	h, b
+    000035D0 29               [11] 8220 	add	hl, hl
+    000035D1 29               [11] 8221 	add	hl, hl
+    000035D2 09               [11] 8222 	add	hl, bc
+    000035D3 29               [11] 8223 	add	hl, hl
+    000035D4 29               [11] 8224 	add	hl, hl
+    000035D5 09               [11] 8225 	add	hl, bc
+    000035D6 19               [11] 8226 	add	hl, de
+    000035D7 D5               [11] 8227 	push	de
+    000035D8 11 12 00         [10] 8228 	ld	de, #0x0012
+    000035DB 19               [11] 8229 	add	hl, de
+    000035DC D1               [10] 8230 	pop	de
+    000035DD AF               [ 4] 8231 	xor	a, a
+    000035DE 77               [ 7] 8232 	ld	(hl), a
+    000035DF 23               [ 6] 8233 	inc	hl
+    000035E0 77               [ 7] 8234 	ld	(hl), a
+                                   8235 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1387: for(u8 i=0; i<15; i++) {
+    000035E1 0C               [ 4] 8236 	inc	c
+    000035E2 C3rC7r35         [10] 8237 	jp	00178$
+    000035E5                       8238 00104$:
+                                   8239 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1395: while (true) { 
+    000035E5 AF               [ 4] 8240 	xor	a, a
+    000035E6 DD 77 FA         [19] 8241 	ld	-6 (ix), a
+    000035E9 DD 77 FB         [19] 8242 	ld	-5 (ix), a
+    000035EC AF               [ 4] 8243 	xor	a, a
+    000035ED DD 77 FC         [19] 8244 	ld	-4 (ix), a
+    000035F0 DD 77 FD         [19] 8245 	ld	-3 (ix), a
+    000035F3                       8246 00175$:
+                                   8247 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1396: V9990_WaitSynch();
+    000035F3 CDr00r00         [17] 8248 	call	_V9990_WaitSynch
+                                   8249 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1397: timer++;
+    000035F6 DD 34 FC         [23] 8250 	inc	-4 (ix)
+    000035F9 20 03            [12] 8251 	jr	NZ, 00391$
+    000035FB DD 34 FD         [23] 8252 	inc	-3 (ix)
+    000035FE                       8253 00391$:
+                                   8254 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1401: for(u8 i=0; i<15; i++) { // Loop 0 to 14 (Includes Referee)
+    000035FE DD 7E FC         [19] 8255 	ld	a, -4 (ix)
+    00003601 E6 01            [ 7] 8256 	and	a, #0x01
+    00003603 DD 77 E0         [19] 8257 	ld	-32 (ix), a
+    00003606 DD 36 E1 00      [19] 8258 	ld	-31 (ix), #0x00
+    0000360A DD 36 FE 00      [19] 8259 	ld	-2 (ix), #0x00
+    0000360E DD 36 FF 00      [19] 8260 	ld	-1 (ix), #0x00
+    00003612                       8261 00181$:
+    00003612 DD 7E FF         [19] 8262 	ld	a, -1 (ix)
+    00003615 D6 0F            [ 7] 8263 	sub	a, #0x0f
+    00003617 D2rE0r3C         [10] 8264 	jp	NC, 00167$
+                                   8265 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1403: bool isWinner = (g_Players[i].TeamId == teamId);
+    0000361A DD 4E FF         [19] 8266 	ld	c, -1 (ix)
+    0000361D 06 00            [ 7] 8267 	ld	b, #0x00
+    0000361F 69               [ 4] 8268 	ld	l, c
+    00003620 60               [ 4] 8269 	ld	h, b
+    00003621 29               [11] 8270 	add	hl, hl
+    00003622 29               [11] 8271 	add	hl, hl
+    00003623 09               [11] 8272 	add	hl, bc
+    00003624 29               [11] 8273 	add	hl, hl
+    00003625 29               [11] 8274 	add	hl, hl
+    00003626 09               [11] 8275 	add	hl, bc
+    00003627 DD 75 F7         [19] 8276 	ld	-9 (ix), l
+    0000362A DD 74 F8         [19] 8277 	ld	-8 (ix), h
+    0000362D DD 7E F7         [19] 8278 	ld	a, -9 (ix)
+    00003630 C6r00            [ 7] 8279 	add	a, #<(_g_Players)
+    00003632 DD 77 E2         [19] 8280 	ld	-30 (ix), a
+    00003635 DD 7E F8         [19] 8281 	ld	a, -8 (ix)
+    00003638 CEs00            [ 7] 8282 	adc	a, #>(_g_Players)
+    0000363A DD 77 E3         [19] 8283 	ld	-29 (ix), a
+    0000363D DD 7E E2         [19] 8284 	ld	a, -30 (ix)
+    00003640 DD 77 F7         [19] 8285 	ld	-9 (ix), a
+    00003643 DD 7E E3         [19] 8286 	ld	a, -29 (ix)
+    00003646 DD 77 F8         [19] 8287 	ld	-8 (ix), a
+    00003649 DD 6E F7         [19] 8288 	ld	l, -9 (ix)
+    0000364C DD 66 F8         [19] 8289 	ld	h, -8 (ix)
+    0000364F 11 09 00         [10] 8290 	ld	de, #0x0009
+    00003652 19               [11] 8291 	add	hl, de
+    00003653 7E               [ 7] 8292 	ld	a, (hl)
+    00003654 DD 77 F8         [19] 8293 	ld	-8 (ix), a
+    00003657 DD 7E F9         [19] 8294 	ld	a, -7 (ix)
+    0000365A DD 96 F8         [19] 8295 	sub	a, -8 (ix)
+    0000365D 3E 01            [ 7] 8296 	ld	a, #0x01
+    0000365F 28 01            [12] 8297 	jr	Z, 00393$
+    00003661 AF               [ 4] 8298 	xor	a, a
+    00003662                       8299 00393$:
+    00003662 DD 77 F8         [19] 8300 	ld	-8 (ix), a
+    00003665 DD 77 F6         [19] 8301 	ld	-10 (ix), a
+                                   8302 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1404: if (i == REFEREE) isWinner = false; // Force Referee to be "loser" (exit field)
+    00003668 DD 7E FF         [19] 8303 	ld	a, -1 (ix)
+    0000366B D6 0E            [ 7] 8304 	sub	a, #0x0e
+    0000366D 20 04            [12] 8305 	jr	NZ, 00106$
+    0000366F DD 36 F6 00      [19] 8306 	ld	-10 (ix), #0x00
+    00003673                       8307 00106$:
+                                   8308 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1410: i16 dx = (i16)targetX - (i16)g_Players[i].X;
+    00003673 DD 7E E2         [19] 8309 	ld	a, -30 (ix)
+    00003676 C6 02            [ 7] 8310 	add	a, #0x02
+    00003678 DD 77 E4         [19] 8311 	ld	-28 (ix), a
+    0000367B DD 7E E3         [19] 8312 	ld	a, -29 (ix)
+    0000367E CE 00            [ 7] 8313 	adc	a, #0x00
+    00003680 DD 77 E5         [19] 8314 	ld	-27 (ix), a
+    00003683 DD 6E E4         [19] 8315 	ld	l, -28 (ix)
+    00003686 DD 66 E5         [19] 8316 	ld	h, -27 (ix)
+    00003689 7E               [ 7] 8317 	ld	a, (hl)
+    0000368A DD 77 F7         [19] 8318 	ld	-9 (ix), a
+    0000368D 23               [ 6] 8319 	inc	hl
+    0000368E 7E               [ 7] 8320 	ld	a, (hl)
+    0000368F DD 77 F8         [19] 8321 	ld	-8 (ix), a
+                                   8322 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1406: if (isWinner) {
+    00003692 DD 7E F6         [19] 8323 	ld	a, -10 (ix)
+    00003695 B7               [ 4] 8324 	or	a, a
+    00003696 CAr55r3B         [10] 8325 	jp	Z, 00164$
+                                   8326 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1410: i16 dx = (i16)targetX - (i16)g_Players[i].X;
+    00003699 DD 7E DC         [19] 8327 	ld	a, -36 (ix)
+    0000369C DD 77 F3         [19] 8328 	ld	-13 (ix), a
+    0000369F DD 7E DD         [19] 8329 	ld	a, -35 (ix)
+    000036A2 DD 77 F4         [19] 8330 	ld	-12 (ix), a
+    000036A5 DD 7E F7         [19] 8331 	ld	a, -9 (ix)
+    000036A8 DD 77 F5         [19] 8332 	ld	-11 (ix), a
+    000036AB DD 7E F8         [19] 8333 	ld	a, -8 (ix)
+    000036AE DD 77 F6         [19] 8334 	ld	-10 (ix), a
+    000036B1 DD 7E F3         [19] 8335 	ld	a, -13 (ix)
+    000036B4 DD 96 F5         [19] 8336 	sub	a, -11 (ix)
+    000036B7 DD 77 F7         [19] 8337 	ld	-9 (ix), a
+    000036BA DD 7E F4         [19] 8338 	ld	a, -12 (ix)
+    000036BD DD 9E F6         [19] 8339 	sbc	a, -10 (ix)
+    000036C0 DD 77 F8         [19] 8340 	ld	-8 (ix), a
+    000036C3 DD 7E F7         [19] 8341 	ld	a, -9 (ix)
+    000036C6 DD 77 E6         [19] 8342 	ld	-26 (ix), a
+    000036C9 DD 7E F8         [19] 8343 	ld	a, -8 (ix)
+    000036CC DD 77 E7         [19] 8344 	ld	-25 (ix), a
+                                   8345 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1411: i16 dy = (i16)targetY - (i16)g_Players[i].Y;
+    000036CF DD 7E DE         [19] 8346 	ld	a, -34 (ix)
+    000036D2 DD 77 F3         [19] 8347 	ld	-13 (ix), a
+    000036D5 DD 7E DF         [19] 8348 	ld	a, -33 (ix)
+    000036D8 DD 77 F4         [19] 8349 	ld	-12 (ix), a
+    000036DB DD 6E E2         [19] 8350 	ld	l, -30 (ix)
+    000036DE DD 66 E3         [19] 8351 	ld	h, -29 (ix)
+    000036E1 7E               [ 7] 8352 	ld	a, (hl)
+    000036E2 DD 77 F7         [19] 8353 	ld	-9 (ix), a
+    000036E5 23               [ 6] 8354 	inc	hl
+    000036E6 7E               [ 7] 8355 	ld	a, (hl)
+    000036E7 DD 77 F8         [19] 8356 	ld	-8 (ix), a
+    000036EA DD 7E F7         [19] 8357 	ld	a, -9 (ix)
+    000036ED DD 77 F5         [19] 8358 	ld	-11 (ix), a
+    000036F0 DD 7E F8         [19] 8359 	ld	a, -8 (ix)
+    000036F3 DD 77 F6         [19] 8360 	ld	-10 (ix), a
+    000036F6 DD 7E F3         [19] 8361 	ld	a, -13 (ix)
+    000036F9 DD 96 F5         [19] 8362 	sub	a, -11 (ix)
+    000036FC DD 77 F7         [19] 8363 	ld	-9 (ix), a
+    000036FF DD 7E F4         [19] 8364 	ld	a, -12 (ix)
+    00003702 DD 9E F6         [19] 8365 	sbc	a, -10 (ix)
+    00003705 DD 77 F8         [19] 8366 	ld	-8 (ix), a
+                                   8367 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1414: u16 dist = (u16)(Math_Abs32(dx) + Math_Abs32(dy));
+    00003708 DD 7E E6         [19] 8368 	ld	a, -26 (ix)
+    0000370B DD 77 E8         [19] 8369 	ld	-24 (ix), a
+    0000370E DD 7E E7         [19] 8370 	ld	a, -25 (ix)
+    00003711 DD 77 E9         [19] 8371 	ld	-23 (ix), a
+    00003714 07               [ 4] 8372 	rlca
+    00003715 9F               [ 4] 8373 	sbc	a, a
+    00003716 DD 77 EA         [19] 8374 	ld	-22 (ix), a
+    00003719 DD 77 EB         [19] 8375 	ld	-21 (ix), a
+    0000371C DD 5E E8         [19] 8376 	ld	e, -24 (ix)
+    0000371F DD 56 E9         [19] 8377 	ld	d, -23 (ix)
+    00003722 DD 6E EA         [19] 8378 	ld	l, -22 (ix)
+                                   8379 ;	spillPairReg hl
+                                   8380 ;	spillPairReg hl
+    00003725 DD 66 EB         [19] 8381 	ld	h, -21 (ix)
+                                   8382 ;	spillPairReg hl
+                                   8383 ;	spillPairReg hl
+    00003728 CDr00r00         [17] 8384 	call	_Math_Abs32
+    0000372B DD 73 F3         [19] 8385 	ld	-13 (ix), e
+    0000372E DD 72 F4         [19] 8386 	ld	-12 (ix), d
+    00003731 DD 75 F5         [19] 8387 	ld	-11 (ix), l
+    00003734 DD 74 F6         [19] 8388 	ld	-10 (ix), h
+    00003737 DD 7E F7         [19] 8389 	ld	a, -9 (ix)
+    0000373A DD 77 EC         [19] 8390 	ld	-20 (ix), a
+    0000373D DD 7E F8         [19] 8391 	ld	a, -8 (ix)
+    00003740 DD 77 ED         [19] 8392 	ld	-19 (ix), a
+    00003743 07               [ 4] 8393 	rlca
+    00003744 9F               [ 4] 8394 	sbc	a, a
+    00003745 DD 77 EE         [19] 8395 	ld	-18 (ix), a
+    00003748 DD 77 EF         [19] 8396 	ld	-17 (ix), a
+    0000374B DD 5E EC         [19] 8397 	ld	e, -20 (ix)
+    0000374E DD 56 ED         [19] 8398 	ld	d, -19 (ix)
+    00003751 DD 6E EE         [19] 8399 	ld	l, -18 (ix)
+                                   8400 ;	spillPairReg hl
+                                   8401 ;	spillPairReg hl
+    00003754 DD 66 EF         [19] 8402 	ld	h, -17 (ix)
+                                   8403 ;	spillPairReg hl
+                                   8404 ;	spillPairReg hl
+    00003757 CDr00r00         [17] 8405 	call	_Math_Abs32
+    0000375A 33               [ 6] 8406 	inc	sp
+    0000375B 33               [ 6] 8407 	inc	sp
+    0000375C D5               [11] 8408 	push	de
+    0000375D DD 75 DA         [19] 8409 	ld	-38 (ix), l
+    00003760 DD 74 DB         [19] 8410 	ld	-37 (ix), h
+    00003763 DD 7E F3         [19] 8411 	ld	a, -13 (ix)
+    00003766 DD 77 F1         [19] 8412 	ld	-15 (ix), a
+    00003769 DD 7E F4         [19] 8413 	ld	a, -12 (ix)
+    0000376C DD 77 F2         [19] 8414 	ld	-14 (ix), a
+    0000376F DD 7E D8         [19] 8415 	ld	a, -40 (ix)
+    00003772 DD 77 F3         [19] 8416 	ld	-13 (ix), a
+    00003775 DD 7E D9         [19] 8417 	ld	a, -39 (ix)
+    00003778 DD 77 F4         [19] 8418 	ld	-12 (ix), a
+    0000377B DD 7E F3         [19] 8419 	ld	a, -13 (ix)
+    0000377E DD 86 F1         [19] 8420 	add	a, -15 (ix)
+    00003781 DD 77 F5         [19] 8421 	ld	-11 (ix), a
+    00003784 DD 7E F4         [19] 8422 	ld	a, -12 (ix)
+    00003787 DD 8E F2         [19] 8423 	adc	a, -14 (ix)
+    0000378A DD 77 F6         [19] 8424 	ld	-10 (ix), a
+    0000378D DD 7E F5         [19] 8425 	ld	a, -11 (ix)
+    00003790 DD 77 DA         [19] 8426 	ld	-38 (ix), a
+    00003793 DD 7E F6         [19] 8427 	ld	a, -10 (ix)
+    00003796 DD 77 DB         [19] 8428 	ld	-37 (ix), a
+                                   8429 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1417: u8 stopDist = 35 + (i % 7) * 10; 
+    00003799 DD 7E FF         [19] 8430 	ld	a, -1 (ix)
+    0000379C DD 77 F0         [19] 8431 	ld	-16 (ix), a
+    0000379F DD 36 F1 00      [19] 8432 	ld	-15 (ix), #0x00
+    000037A3 11 07 00         [10] 8433 	ld	de, #0x0007
+    000037A6 DD 6E F0         [19] 8434 	ld	l, -16 (ix)
+                                   8435 ;	spillPairReg hl
+                                   8436 ;	spillPairReg hl
+    000037A9 DD 66 F1         [19] 8437 	ld	h, -15 (ix)
+                                   8438 ;	spillPairReg hl
+                                   8439 ;	spillPairReg hl
+    000037AC CDr00r00         [17] 8440 	call	__modsint
+    000037AF DD 73 F5         [19] 8441 	ld	-11 (ix), e
+    000037B2 DD 72 F6         [19] 8442 	ld	-10 (ix), d
+    000037B5 DD 7E F5         [19] 8443 	ld	a, -11 (ix)
+    000037B8 DD 77 F6         [19] 8444 	ld	-10 (ix), a
+    000037BB 4F               [ 4] 8445 	ld	c, a
+    000037BC 87               [ 4] 8446 	add	a, a
+    000037BD 87               [ 4] 8447 	add	a, a
+    000037BE 81               [ 4] 8448 	add	a, c
+    000037BF 87               [ 4] 8449 	add	a, a
+    000037C0 DD 77 F6         [19] 8450 	ld	-10 (ix), a
+    000037C3 C6 23            [ 7] 8451 	add	a, #0x23
+                                   8452 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1419: if (dist > stopDist) {
+    000037C5 DD 77 F2         [19] 8453 	ld	-14 (ix), a
+    000037C8 DD 77 F3         [19] 8454 	ld	-13 (ix), a
+    000037CB DD 36 F4 00      [19] 8455 	ld	-12 (ix), #0x00
+                                   8456 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1431: g_Players[i].Status = PLAYER_STATUS_NONE; // Running animation
+    000037CF DD 7E E2         [19] 8457 	ld	a, -30 (ix)
+    000037D2 C6 12            [ 7] 8458 	add	a, #0x12
+    000037D4 DD 77 F5         [19] 8459 	ld	-11 (ix), a
+    000037D7 DD 7E E3         [19] 8460 	ld	a, -29 (ix)
+    000037DA CE 00            [ 7] 8461 	adc	a, #0x00
+    000037DC DD 77 F6         [19] 8462 	ld	-10 (ix), a
+                                   8463 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1419: if (dist > stopDist) {
+    000037DF DD 7E F3         [19] 8464 	ld	a, -13 (ix)
+    000037E2 DD 96 DA         [19] 8465 	sub	a, -38 (ix)
+    000037E5 DD 7E F4         [19] 8466 	ld	a, -12 (ix)
+    000037E8 DD 9E DB         [19] 8467 	sbc	a, -37 (ix)
+    000037EB D2r60r39         [10] 8468 	jp	NC, 00144$
+                                   8469 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1421: if (dx > 0) g_Players[i].X++; else if (dx < 0) g_Players[i].X--;
+    000037EE DD 7E E6         [19] 8470 	ld	a, -26 (ix)
+    000037F1 DD 77 F3         [19] 8471 	ld	-13 (ix), a
+    000037F4 DD 7E E7         [19] 8472 	ld	a, -25 (ix)
+    000037F7 DD 77 F4         [19] 8473 	ld	-12 (ix), a
+    000037FA AF               [ 4] 8474 	xor	a, a
+    000037FB DD BE F3         [19] 8475 	cp	a, -13 (ix)
+    000037FE DD 9E F4         [19] 8476 	sbc	a, -12 (ix)
+    00003801 E2r06r38         [10] 8477 	jp	PO, 00396$
+    00003804 EE 80            [ 7] 8478 	xor	a, #0x80
+    00003806                       8479 00396$:
+    00003806 07               [ 4] 8480 	rlca
+    00003807 E6 01            [ 7] 8481 	and	a,#0x01
+    00003809 DD 77 F0         [19] 8482 	ld	-16 (ix), a
+    0000380C B7               [ 4] 8483 	or	a, a
+    0000380D 28 31            [12] 8484 	jr	Z, 00110$
+    0000380F DD 6E E4         [19] 8485 	ld	l, -28 (ix)
+    00003812 DD 66 E5         [19] 8486 	ld	h, -27 (ix)
+    00003815 7E               [ 7] 8487 	ld	a, (hl)
+    00003816 DD 77 F1         [19] 8488 	ld	-15 (ix), a
+    00003819 23               [ 6] 8489 	inc	hl
+    0000381A 7E               [ 7] 8490 	ld	a, (hl)
+    0000381B DD 77 F2         [19] 8491 	ld	-14 (ix), a
+    0000381E DD 7E F1         [19] 8492 	ld	a, -15 (ix)
+    00003821 C6 01            [ 7] 8493 	add	a, #0x01
+    00003823 DD 77 F3         [19] 8494 	ld	-13 (ix), a
+    00003826 DD 7E F2         [19] 8495 	ld	a, -14 (ix)
+    00003829 CE 00            [ 7] 8496 	adc	a, #0x00
+    0000382B DD 77 F4         [19] 8497 	ld	-12 (ix), a
+    0000382E DD 6E E4         [19] 8498 	ld	l, -28 (ix)
+    00003831 DD 66 E5         [19] 8499 	ld	h, -27 (ix)
+    00003834 DD 7E F3         [19] 8500 	ld	a, -13 (ix)
+    00003837 77               [ 7] 8501 	ld	(hl), a
+    00003838 23               [ 6] 8502 	inc	hl
+    00003839 DD 7E F4         [19] 8503 	ld	a, -12 (ix)
+    0000383C 77               [ 7] 8504 	ld	(hl), a
+    0000383D C3r59r38         [10] 8505 	jp	00111$
+    00003840                       8506 00110$:
+    00003840 DD CB F4 7E      [20] 8507 	bit	7, -12 (ix)
+    00003844 28 13            [12] 8508 	jr	Z, 00111$
+    00003846 DD 6E E4         [19] 8509 	ld	l, -28 (ix)
+    00003849 DD 66 E5         [19] 8510 	ld	h, -27 (ix)
+    0000384C 4E               [ 7] 8511 	ld	c, (hl)
+    0000384D 23               [ 6] 8512 	inc	hl
+    0000384E 46               [ 7] 8513 	ld	b, (hl)
+    0000384F 0B               [ 6] 8514 	dec	bc
+    00003850 DD 6E E4         [19] 8515 	ld	l, -28 (ix)
+    00003853 DD 66 E5         [19] 8516 	ld	h, -27 (ix)
+    00003856 71               [ 7] 8517 	ld	(hl), c
+    00003857 23               [ 6] 8518 	inc	hl
+    00003858 70               [ 7] 8519 	ld	(hl), b
+    00003859                       8520 00111$:
+                                   8521 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1422: if (dy > 0) g_Players[i].Y++; else if (dy < 0) g_Players[i].Y--;
+    00003859 AF               [ 4] 8522 	xor	a, a
+    0000385A DD BE F7         [19] 8523 	cp	a, -9 (ix)
+    0000385D DD 9E F8         [19] 8524 	sbc	a, -8 (ix)
+    00003860 E2r65r38         [10] 8525 	jp	PO, 00397$
+    00003863 EE 80            [ 7] 8526 	xor	a, #0x80
+    00003865                       8527 00397$:
+    00003865 07               [ 4] 8528 	rlca
+    00003866 E6 01            [ 7] 8529 	and	a,#0x01
+    00003868 DD 77 F2         [19] 8530 	ld	-14 (ix), a
+    0000386B B7               [ 4] 8531 	or	a, a
+    0000386C 28 31            [12] 8532 	jr	Z, 00115$
+    0000386E DD 6E E2         [19] 8533 	ld	l, -30 (ix)
+    00003871 DD 66 E3         [19] 8534 	ld	h, -29 (ix)
+    00003874 7E               [ 7] 8535 	ld	a, (hl)
+    00003875 DD 77 F3         [19] 8536 	ld	-13 (ix), a
+    00003878 23               [ 6] 8537 	inc	hl
+    00003879 7E               [ 7] 8538 	ld	a, (hl)
+    0000387A DD 77 F4         [19] 8539 	ld	-12 (ix), a
+    0000387D DD 7E F3         [19] 8540 	ld	a, -13 (ix)
+    00003880 C6 01            [ 7] 8541 	add	a, #0x01
+    00003882 DD 77 F7         [19] 8542 	ld	-9 (ix), a
+    00003885 DD 7E F4         [19] 8543 	ld	a, -12 (ix)
+    00003888 CE 00            [ 7] 8544 	adc	a, #0x00
+    0000388A DD 77 F8         [19] 8545 	ld	-8 (ix), a
+    0000388D DD 6E E2         [19] 8546 	ld	l, -30 (ix)
+    00003890 DD 66 E3         [19] 8547 	ld	h, -29 (ix)
+    00003893 DD 7E F7         [19] 8548 	ld	a, -9 (ix)
+    00003896 77               [ 7] 8549 	ld	(hl), a
+    00003897 23               [ 6] 8550 	inc	hl
+    00003898 DD 7E F8         [19] 8551 	ld	a, -8 (ix)
+    0000389B 77               [ 7] 8552 	ld	(hl), a
+    0000389C C3rB8r38         [10] 8553 	jp	00116$
+    0000389F                       8554 00115$:
+    0000389F DD CB F8 7E      [20] 8555 	bit	7, -8 (ix)
+    000038A3 28 13            [12] 8556 	jr	Z, 00116$
+    000038A5 DD 6E E2         [19] 8557 	ld	l, -30 (ix)
+    000038A8 DD 66 E3         [19] 8558 	ld	h, -29 (ix)
+    000038AB 4E               [ 7] 8559 	ld	c, (hl)
+    000038AC 23               [ 6] 8560 	inc	hl
+    000038AD 46               [ 7] 8561 	ld	b, (hl)
+    000038AE 0B               [ 6] 8562 	dec	bc
+    000038AF DD 6E E2         [19] 8563 	ld	l, -30 (ix)
+    000038B2 DD 66 E3         [19] 8564 	ld	h, -29 (ix)
+    000038B5 71               [ 7] 8565 	ld	(hl), c
+    000038B6 23               [ 6] 8566 	inc	hl
+    000038B7 70               [ 7] 8567 	ld	(hl), b
+    000038B8                       8568 00116$:
+                                   8569 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1425: if (Math_Abs32(dx) > Math_Abs32(dy)) {
+    000038B8 DD 5E E8         [19] 8570 	ld	e, -24 (ix)
+    000038BB DD 56 E9         [19] 8571 	ld	d, -23 (ix)
+    000038BE DD 6E EA         [19] 8572 	ld	l, -22 (ix)
+                                   8573 ;	spillPairReg hl
+                                   8574 ;	spillPairReg hl
+    000038C1 DD 66 EB         [19] 8575 	ld	h, -21 (ix)
+                                   8576 ;	spillPairReg hl
+                                   8577 ;	spillPairReg hl
+    000038C4 CDr00r00         [17] 8578 	call	_Math_Abs32
+    000038C7 DD 73 E8         [19] 8579 	ld	-24 (ix), e
+    000038CA DD 72 E9         [19] 8580 	ld	-23 (ix), d
+    000038CD DD 75 EA         [19] 8581 	ld	-22 (ix), l
+    000038D0 DD 74 EB         [19] 8582 	ld	-21 (ix), h
+    000038D3 DD 5E EC         [19] 8583 	ld	e, -20 (ix)
+    000038D6 DD 56 ED         [19] 8584 	ld	d, -19 (ix)
+    000038D9 DD 6E EE         [19] 8585 	ld	l, -18 (ix)
                                    8586 ;	spillPairReg hl
-    000038D4 CDr00r00         [17] 8587 	call	_Math_Abs32
-    000038D7 DD 73 E8         [19] 8588 	ld	-24 (ix), e
-    000038DA DD 72 E9         [19] 8589 	ld	-23 (ix), d
-    000038DD DD 75 EA         [19] 8590 	ld	-22 (ix), l
-    000038E0 DD 74 EB         [19] 8591 	ld	-21 (ix), h
-    000038E3 DD 5E EC         [19] 8592 	ld	e, -20 (ix)
-    000038E6 DD 56 ED         [19] 8593 	ld	d, -19 (ix)
-    000038E9 DD 6E EE         [19] 8594 	ld	l, -18 (ix)
-                                   8595 ;	spillPairReg hl
-                                   8596 ;	spillPairReg hl
-    000038EC DD 66 EF         [19] 8597 	ld	h, -17 (ix)
-                                   8598 ;	spillPairReg hl
-                                   8599 ;	spillPairReg hl
-    000038EF CDr00r00         [17] 8600 	call	_Math_Abs32
-                                   8601 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1426: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
-    000038F2 DD 7E E2         [19] 8602 	ld	a, -30 (ix)
-    000038F5 C6 0A            [ 7] 8603 	add	a, #0x0a
-    000038F7 DD 77 F7         [19] 8604 	ld	-9 (ix), a
-    000038FA DD 7E E3         [19] 8605 	ld	a, -29 (ix)
-    000038FD CE 00            [ 7] 8606 	adc	a, #0x00
-    000038FF DD 77 F8         [19] 8607 	ld	-8 (ix), a
-                                   8608 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1425: if (Math_Abs32(dx) > Math_Abs32(dy)) {
-    00003902 7B               [ 4] 8609 	ld	a, e
-    00003903 DD 96 E8         [19] 8610 	sub	a, -24 (ix)
-    00003906 7A               [ 4] 8611 	ld	a, d
-    00003907 DD 9E E9         [19] 8612 	sbc	a, -23 (ix)
-    0000390A 7D               [ 4] 8613 	ld	a, l
-    0000390B DD 9E EA         [19] 8614 	sbc	a, -22 (ix)
-    0000390E 7C               [ 4] 8615 	ld	a, h
-    0000390F DD 9E EB         [19] 8616 	sbc	a, -21 (ix)
-    00003912 E2r17r39         [10] 8617 	jp	PO, 00398$
-    00003915 EE 80            [ 7] 8618 	xor	a, #0x80
-    00003917                       8619 00398$:
-    00003917 F2r40r39         [10] 8620 	jp	P, 00118$
-                                   8621 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1426: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
-    0000391A DD 7E F0         [19] 8622 	ld	a, -16 (ix)
-    0000391D B7               [ 4] 8623 	or	a, a
-    0000391E 28 0B            [12] 8624 	jr	Z, 00184$
-    00003920 DD 36 F3 03      [19] 8625 	ld	-13 (ix), #0x03
-    00003924 DD 36 F4 00      [19] 8626 	ld	-12 (ix), #0
-    00003928 C3r33r39         [10] 8627 	jp	00185$
-    0000392B                       8628 00184$:
-    0000392B DD 36 F3 07      [19] 8629 	ld	-13 (ix), #0x07
-    0000392F DD 36 F4 00      [19] 8630 	ld	-12 (ix), #0
-    00003933                       8631 00185$:
-    00003933 DD 7E F3         [19] 8632 	ld	a, -13 (ix)
-    00003936 DD 6E F7         [19] 8633 	ld	l, -9 (ix)
-    00003939 DD 66 F8         [19] 8634 	ld	h, -8 (ix)
-    0000393C 77               [ 7] 8635 	ld	(hl), a
-    0000393D C3r63r39         [10] 8636 	jp	00119$
-    00003940                       8637 00118$:
-                                   8638 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1428: g_Players[i].Direction = (dy > 0) ? DIRECTION_DOWN : DIRECTION_UP;
-    00003940 DD 7E F2         [19] 8639 	ld	a, -14 (ix)
-    00003943 B7               [ 4] 8640 	or	a, a
-    00003944 28 0B            [12] 8641 	jr	Z, 00186$
-    00003946 DD 36 F3 05      [19] 8642 	ld	-13 (ix), #0x05
-    0000394A DD 36 F4 00      [19] 8643 	ld	-12 (ix), #0
-    0000394E C3r59r39         [10] 8644 	jp	00187$
-    00003951                       8645 00186$:
-    00003951 DD 36 F3 01      [19] 8646 	ld	-13 (ix), #0x01
-    00003955 DD 36 F4 00      [19] 8647 	ld	-12 (ix), #0
-    00003959                       8648 00187$:
-    00003959 DD 7E F3         [19] 8649 	ld	a, -13 (ix)
-    0000395C DD 6E F7         [19] 8650 	ld	l, -9 (ix)
-    0000395F DD 66 F8         [19] 8651 	ld	h, -8 (ix)
-    00003962 77               [ 7] 8652 	ld	(hl), a
-    00003963                       8653 00119$:
-                                   8654 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1431: g_Players[i].Status = PLAYER_STATUS_NONE; // Running animation
-    00003963 DD 6E F5         [19] 8655 	ld	l, -11 (ix)
-    00003966 DD 66 F6         [19] 8656 	ld	h, -10 (ix)
-    00003969 AF               [ 4] 8657 	xor	a, a
-    0000396A 77               [ 7] 8658 	ld	(hl), a
-    0000396B 23               [ 6] 8659 	inc	hl
-    0000396C 77               [ 7] 8660 	ld	(hl), a
-    0000396D C3rEAr3C         [10] 8661 	jp	00166$
-    00003970                       8662 00144$:
-                                   8663 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1435: g_Players[i].Status = PLAYER_STATUS_POSITIONED; // Lock pose
-    00003970 DD 6E F5         [19] 8664 	ld	l, -11 (ix)
-    00003973 DD 66 F6         [19] 8665 	ld	h, -10 (ix)
-    00003976 36 04            [10] 8666 	ld	(hl), #0x04
-    00003978 23               [ 6] 8667 	inc	hl
-    00003979 36 00            [10] 8668 	ld	(hl), #0x00
-                                   8669 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1438: bool animFrame = (timer / 8) % 2 == 0;
-    0000397B DD 4E FC         [19] 8670 	ld	c, -4 (ix)
-    0000397E DD 46 FD         [19] 8671 	ld	b, -3 (ix)
-    00003981 59               [ 4] 8672 	ld	e, c
-    00003982 50               [ 4] 8673 	ld	d, b
-    00003983 CB 3A            [ 8] 8674 	srl	d
-    00003985 CB 1B            [ 8] 8675 	rr	e
-    00003987 CB 3A            [ 8] 8676 	srl	d
-    00003989 CB 1B            [ 8] 8677 	rr	e
-    0000398B CB 3A            [ 8] 8678 	srl	d
-    0000398D CB 1B            [ 8] 8679 	rr	e
-    0000398F 7B               [ 4] 8680 	ld	a, e
-    00003990 E6 01            [ 7] 8681 	and	a, #0x01
-    00003992 5F               [ 4] 8682 	ld	e, a
-    00003993 16 00            [ 7] 8683 	ld	d, #0x00
-    00003995 7B               [ 4] 8684 	ld	a, e
-    00003996 B7               [ 4] 8685 	or	a, a
-    00003997 B2               [ 4] 8686 	or	a, d
-    00003998 3E 01            [ 7] 8687 	ld	a, #0x01
-    0000399A 28 01            [12] 8688 	jr	Z, 00400$
-    0000399C AF               [ 4] 8689 	xor	a, a
-    0000399D                       8690 00400$:
-    0000399D DD 77 F3         [19] 8691 	ld	-13 (ix), a
-                                   8692 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1441: if ((timer % 3) == 0) { // Slow speed
-    000039A0 C5               [11] 8693 	push	bc
-    000039A1 11 03 00         [10] 8694 	ld	de, #0x0003
-    000039A4 69               [ 4] 8695 	ld	l, c
-                                   8696 ;	spillPairReg hl
-                                   8697 ;	spillPairReg hl
-    000039A5 60               [ 4] 8698 	ld	h, b
-                                   8699 ;	spillPairReg hl
-                                   8700 ;	spillPairReg hl
-    000039A6 CDr00r00         [17] 8701 	call	__moduint
-    000039A9 C1               [10] 8702 	pop	bc
-    000039AA 7A               [ 4] 8703 	ld	a, d
-                                   8704 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1442: i8 moveX = 0;
-    000039AB B3               [ 4] 8705 	or	a,e
-    000039AC C2r0Br3B         [10] 8706 	jp	NZ,00139$
-    000039AF 5F               [ 4] 8707 	ld	e,a
-                                   8708 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1443: i8 moveY = 0;
-    000039B0 DD 36 F4 00      [19] 8709 	ld	-12 (ix), #0x00
-                                   8710 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1445: if (dy > 10) moveX = 1; else if (dy < -10) moveX = -1;
-    000039B4 DD 7E F7         [19] 8711 	ld	a, -9 (ix)
-    000039B7 DD 77 F5         [19] 8712 	ld	-11 (ix), a
-    000039BA DD 7E F8         [19] 8713 	ld	a, -8 (ix)
-    000039BD DD 77 F6         [19] 8714 	ld	-10 (ix), a
-    000039C0 3E 0A            [ 7] 8715 	ld	a, #0x0a
-    000039C2 DD BE F5         [19] 8716 	cp	a, -11 (ix)
-    000039C5 3E 00            [ 7] 8717 	ld	a, #0x00
-    000039C7 DD 9E F6         [19] 8718 	sbc	a, -10 (ix)
-    000039CA E2rCFr39         [10] 8719 	jp	PO, 00401$
-    000039CD EE 80            [ 7] 8720 	xor	a, #0x80
-    000039CF                       8721 00401$:
-    000039CF F2rD7r39         [10] 8722 	jp	P, 00123$
-    000039D2 1E 01            [ 7] 8723 	ld	e, #0x01
-    000039D4 C3rE8r39         [10] 8724 	jp	00124$
-    000039D7                       8725 00123$:
-    000039D7 DD 7E F7         [19] 8726 	ld	a, -9 (ix)
-    000039DA D6 F6            [ 7] 8727 	sub	a, #0xf6
-    000039DC DD 7E F8         [19] 8728 	ld	a, -8 (ix)
-    000039DF 17               [ 4] 8729 	rla
-    000039E0 3F               [ 4] 8730 	ccf
-    000039E1 1F               [ 4] 8731 	rra
-    000039E2 DE 7F            [ 7] 8732 	sbc	a, #0x7f
-    000039E4 30 02            [12] 8733 	jr	NC, 00124$
-    000039E6 1E FF            [ 7] 8734 	ld	e, #0xff
-    000039E8                       8735 00124$:
-                                   8736 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1446: if (dx > 10) moveY = -1; else if (dx < -10) moveY = 1;
-    000039E8 DD 7E E6         [19] 8737 	ld	a, -26 (ix)
-    000039EB DD 77 F7         [19] 8738 	ld	-9 (ix), a
-    000039EE DD 7E E7         [19] 8739 	ld	a, -25 (ix)
-    000039F1 DD 77 F8         [19] 8740 	ld	-8 (ix), a
-    000039F4 3E 0A            [ 7] 8741 	ld	a, #0x0a
-    000039F6 DD BE F7         [19] 8742 	cp	a, -9 (ix)
-    000039F9 3E 00            [ 7] 8743 	ld	a, #0x00
-    000039FB DD 9E F8         [19] 8744 	sbc	a, -8 (ix)
-    000039FE E2r03r3A         [10] 8745 	jp	PO, 00402$
-    00003A01 EE 80            [ 7] 8746 	xor	a, #0x80
-    00003A03                       8747 00402$:
-    00003A03 F2r0Dr3A         [10] 8748 	jp	P, 00128$
-    00003A06 DD 36 F4 FF      [19] 8749 	ld	-12 (ix), #0xff
-    00003A0A C3r20r3A         [10] 8750 	jp	00129$
-    00003A0D                       8751 00128$:
-    00003A0D DD 7E E6         [19] 8752 	ld	a, -26 (ix)
-    00003A10 D6 F6            [ 7] 8753 	sub	a, #0xf6
-    00003A12 DD 7E E7         [19] 8754 	ld	a, -25 (ix)
-    00003A15 17               [ 4] 8755 	rla
-    00003A16 3F               [ 4] 8756 	ccf
-    00003A17 1F               [ 4] 8757 	rra
-    00003A18 DE 7F            [ 7] 8758 	sbc	a, #0x7f
-    00003A1A 30 04            [12] 8759 	jr	NC, 00129$
-    00003A1C DD 36 F4 01      [19] 8760 	ld	-12 (ix), #0x01
-    00003A20                       8761 00129$:
-                                   8762 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1448: g_Players[i].X += moveX;
-    00003A20 DD 6E E4         [19] 8763 	ld	l, -28 (ix)
-    00003A23 DD 66 E5         [19] 8764 	ld	h, -27 (ix)
-    00003A26 7E               [ 7] 8765 	ld	a, (hl)
-    00003A27 23               [ 6] 8766 	inc	hl
-    00003A28 66               [ 7] 8767 	ld	h, (hl)
-                                   8768 ;	spillPairReg hl
-    00003A29 6F               [ 4] 8769 	ld	l, a
-                                   8770 ;	spillPairReg hl
-                                   8771 ;	spillPairReg hl
-    00003A2A 7B               [ 4] 8772 	ld	a, e
-    00003A2B 07               [ 4] 8773 	rlca
-    00003A2C 9F               [ 4] 8774 	sbc	a, a
-    00003A2D 57               [ 4] 8775 	ld	d, a
-    00003A2E 19               [11] 8776 	add	hl, de
-    00003A2F EB               [ 4] 8777 	ex	de, hl
-    00003A30 DD 6E E4         [19] 8778 	ld	l, -28 (ix)
-    00003A33 DD 66 E5         [19] 8779 	ld	h, -27 (ix)
-    00003A36 73               [ 7] 8780 	ld	(hl), e
-    00003A37 23               [ 6] 8781 	inc	hl
-    00003A38 72               [ 7] 8782 	ld	(hl), d
-                                   8783 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1449: g_Players[i].Y += moveY;
-    00003A39 DD 6E E2         [19] 8784 	ld	l, -30 (ix)
-    00003A3C DD 66 E3         [19] 8785 	ld	h, -29 (ix)
-    00003A3F 5E               [ 7] 8786 	ld	e, (hl)
-    00003A40 23               [ 6] 8787 	inc	hl
-    00003A41 56               [ 7] 8788 	ld	d, (hl)
-    00003A42 DD 7E F4         [19] 8789 	ld	a, -12 (ix)
-    00003A45 6F               [ 4] 8790 	ld	l, a
-                                   8791 ;	spillPairReg hl
-                                   8792 ;	spillPairReg hl
-    00003A46 07               [ 4] 8793 	rlca
-    00003A47 9F               [ 4] 8794 	sbc	a, a
-    00003A48 67               [ 4] 8795 	ld	h, a
-                                   8796 ;	spillPairReg hl
-                                   8797 ;	spillPairReg hl
-    00003A49 19               [11] 8798 	add	hl, de
-    00003A4A EB               [ 4] 8799 	ex	de, hl
-    00003A4B DD 6E E2         [19] 8800 	ld	l, -30 (ix)
-    00003A4E DD 66 E3         [19] 8801 	ld	h, -29 (ix)
-    00003A51 73               [ 7] 8802 	ld	(hl), e
-    00003A52 23               [ 6] 8803 	inc	hl
-    00003A53 72               [ 7] 8804 	ld	(hl), d
-                                   8805 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1452: u16 currentDist = (u16)(Math_Abs32(dx) + Math_Abs32(dy));
-    00003A54 C5               [11] 8806 	push	bc
-    00003A55 DD 5E E8         [19] 8807 	ld	e, -24 (ix)
-    00003A58 DD 56 E9         [19] 8808 	ld	d, -23 (ix)
-    00003A5B DD 6E EA         [19] 8809 	ld	l, -22 (ix)
-                                   8810 ;	spillPairReg hl
-                                   8811 ;	spillPairReg hl
-    00003A5E DD 66 EB         [19] 8812 	ld	h, -21 (ix)
-                                   8813 ;	spillPairReg hl
+                                   8587 ;	spillPairReg hl
+    000038DC DD 66 EF         [19] 8588 	ld	h, -17 (ix)
+                                   8589 ;	spillPairReg hl
+                                   8590 ;	spillPairReg hl
+    000038DF CDr00r00         [17] 8591 	call	_Math_Abs32
+                                   8592 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1426: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
+    000038E2 DD 7E E2         [19] 8593 	ld	a, -30 (ix)
+    000038E5 C6 0A            [ 7] 8594 	add	a, #0x0a
+    000038E7 DD 77 F7         [19] 8595 	ld	-9 (ix), a
+    000038EA DD 7E E3         [19] 8596 	ld	a, -29 (ix)
+    000038ED CE 00            [ 7] 8597 	adc	a, #0x00
+    000038EF DD 77 F8         [19] 8598 	ld	-8 (ix), a
+                                   8599 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1425: if (Math_Abs32(dx) > Math_Abs32(dy)) {
+    000038F2 7B               [ 4] 8600 	ld	a, e
+    000038F3 DD 96 E8         [19] 8601 	sub	a, -24 (ix)
+    000038F6 7A               [ 4] 8602 	ld	a, d
+    000038F7 DD 9E E9         [19] 8603 	sbc	a, -23 (ix)
+    000038FA 7D               [ 4] 8604 	ld	a, l
+    000038FB DD 9E EA         [19] 8605 	sbc	a, -22 (ix)
+    000038FE 7C               [ 4] 8606 	ld	a, h
+    000038FF DD 9E EB         [19] 8607 	sbc	a, -21 (ix)
+    00003902 E2r07r39         [10] 8608 	jp	PO, 00398$
+    00003905 EE 80            [ 7] 8609 	xor	a, #0x80
+    00003907                       8610 00398$:
+    00003907 F2r30r39         [10] 8611 	jp	P, 00118$
+                                   8612 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1426: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
+    0000390A DD 7E F0         [19] 8613 	ld	a, -16 (ix)
+    0000390D B7               [ 4] 8614 	or	a, a
+    0000390E 28 0B            [12] 8615 	jr	Z, 00184$
+    00003910 DD 36 F3 03      [19] 8616 	ld	-13 (ix), #0x03
+    00003914 DD 36 F4 00      [19] 8617 	ld	-12 (ix), #0
+    00003918 C3r23r39         [10] 8618 	jp	00185$
+    0000391B                       8619 00184$:
+    0000391B DD 36 F3 07      [19] 8620 	ld	-13 (ix), #0x07
+    0000391F DD 36 F4 00      [19] 8621 	ld	-12 (ix), #0
+    00003923                       8622 00185$:
+    00003923 DD 7E F3         [19] 8623 	ld	a, -13 (ix)
+    00003926 DD 6E F7         [19] 8624 	ld	l, -9 (ix)
+    00003929 DD 66 F8         [19] 8625 	ld	h, -8 (ix)
+    0000392C 77               [ 7] 8626 	ld	(hl), a
+    0000392D C3r53r39         [10] 8627 	jp	00119$
+    00003930                       8628 00118$:
+                                   8629 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1428: g_Players[i].Direction = (dy > 0) ? DIRECTION_DOWN : DIRECTION_UP;
+    00003930 DD 7E F2         [19] 8630 	ld	a, -14 (ix)
+    00003933 B7               [ 4] 8631 	or	a, a
+    00003934 28 0B            [12] 8632 	jr	Z, 00186$
+    00003936 DD 36 F3 05      [19] 8633 	ld	-13 (ix), #0x05
+    0000393A DD 36 F4 00      [19] 8634 	ld	-12 (ix), #0
+    0000393E C3r49r39         [10] 8635 	jp	00187$
+    00003941                       8636 00186$:
+    00003941 DD 36 F3 01      [19] 8637 	ld	-13 (ix), #0x01
+    00003945 DD 36 F4 00      [19] 8638 	ld	-12 (ix), #0
+    00003949                       8639 00187$:
+    00003949 DD 7E F3         [19] 8640 	ld	a, -13 (ix)
+    0000394C DD 6E F7         [19] 8641 	ld	l, -9 (ix)
+    0000394F DD 66 F8         [19] 8642 	ld	h, -8 (ix)
+    00003952 77               [ 7] 8643 	ld	(hl), a
+    00003953                       8644 00119$:
+                                   8645 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1431: g_Players[i].Status = PLAYER_STATUS_NONE; // Running animation
+    00003953 DD 6E F5         [19] 8646 	ld	l, -11 (ix)
+    00003956 DD 66 F6         [19] 8647 	ld	h, -10 (ix)
+    00003959 AF               [ 4] 8648 	xor	a, a
+    0000395A 77               [ 7] 8649 	ld	(hl), a
+    0000395B 23               [ 6] 8650 	inc	hl
+    0000395C 77               [ 7] 8651 	ld	(hl), a
+    0000395D C3rDAr3C         [10] 8652 	jp	00166$
+    00003960                       8653 00144$:
+                                   8654 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1435: g_Players[i].Status = PLAYER_STATUS_POSITIONED; // Lock pose
+    00003960 DD 6E F5         [19] 8655 	ld	l, -11 (ix)
+    00003963 DD 66 F6         [19] 8656 	ld	h, -10 (ix)
+    00003966 36 04            [10] 8657 	ld	(hl), #0x04
+    00003968 23               [ 6] 8658 	inc	hl
+    00003969 36 00            [10] 8659 	ld	(hl), #0x00
+                                   8660 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1438: bool animFrame = (timer / 8) % 2 == 0;
+    0000396B DD 4E FC         [19] 8661 	ld	c, -4 (ix)
+    0000396E DD 46 FD         [19] 8662 	ld	b, -3 (ix)
+    00003971 59               [ 4] 8663 	ld	e, c
+    00003972 50               [ 4] 8664 	ld	d, b
+    00003973 CB 3A            [ 8] 8665 	srl	d
+    00003975 CB 1B            [ 8] 8666 	rr	e
+    00003977 CB 3A            [ 8] 8667 	srl	d
+    00003979 CB 1B            [ 8] 8668 	rr	e
+    0000397B CB 3A            [ 8] 8669 	srl	d
+    0000397D CB 1B            [ 8] 8670 	rr	e
+    0000397F 7B               [ 4] 8671 	ld	a, e
+    00003980 E6 01            [ 7] 8672 	and	a, #0x01
+    00003982 5F               [ 4] 8673 	ld	e, a
+    00003983 16 00            [ 7] 8674 	ld	d, #0x00
+    00003985 7B               [ 4] 8675 	ld	a, e
+    00003986 B7               [ 4] 8676 	or	a, a
+    00003987 B2               [ 4] 8677 	or	a, d
+    00003988 3E 01            [ 7] 8678 	ld	a, #0x01
+    0000398A 28 01            [12] 8679 	jr	Z, 00400$
+    0000398C AF               [ 4] 8680 	xor	a, a
+    0000398D                       8681 00400$:
+    0000398D DD 77 F3         [19] 8682 	ld	-13 (ix), a
+                                   8683 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1441: if ((timer % 3) == 0) { // Slow speed
+    00003990 C5               [11] 8684 	push	bc
+    00003991 11 03 00         [10] 8685 	ld	de, #0x0003
+    00003994 69               [ 4] 8686 	ld	l, c
+                                   8687 ;	spillPairReg hl
+                                   8688 ;	spillPairReg hl
+    00003995 60               [ 4] 8689 	ld	h, b
+                                   8690 ;	spillPairReg hl
+                                   8691 ;	spillPairReg hl
+    00003996 CDr00r00         [17] 8692 	call	__moduint
+    00003999 C1               [10] 8693 	pop	bc
+    0000399A 7A               [ 4] 8694 	ld	a, d
+                                   8695 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1442: i8 moveX = 0;
+    0000399B B3               [ 4] 8696 	or	a,e
+    0000399C C2rFBr3A         [10] 8697 	jp	NZ,00139$
+    0000399F 5F               [ 4] 8698 	ld	e,a
+                                   8699 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1443: i8 moveY = 0;
+    000039A0 DD 36 F4 00      [19] 8700 	ld	-12 (ix), #0x00
+                                   8701 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1445: if (dy > 10) moveX = 1; else if (dy < -10) moveX = -1;
+    000039A4 DD 7E F7         [19] 8702 	ld	a, -9 (ix)
+    000039A7 DD 77 F5         [19] 8703 	ld	-11 (ix), a
+    000039AA DD 7E F8         [19] 8704 	ld	a, -8 (ix)
+    000039AD DD 77 F6         [19] 8705 	ld	-10 (ix), a
+    000039B0 3E 0A            [ 7] 8706 	ld	a, #0x0a
+    000039B2 DD BE F5         [19] 8707 	cp	a, -11 (ix)
+    000039B5 3E 00            [ 7] 8708 	ld	a, #0x00
+    000039B7 DD 9E F6         [19] 8709 	sbc	a, -10 (ix)
+    000039BA E2rBFr39         [10] 8710 	jp	PO, 00401$
+    000039BD EE 80            [ 7] 8711 	xor	a, #0x80
+    000039BF                       8712 00401$:
+    000039BF F2rC7r39         [10] 8713 	jp	P, 00123$
+    000039C2 1E 01            [ 7] 8714 	ld	e, #0x01
+    000039C4 C3rD8r39         [10] 8715 	jp	00124$
+    000039C7                       8716 00123$:
+    000039C7 DD 7E F7         [19] 8717 	ld	a, -9 (ix)
+    000039CA D6 F6            [ 7] 8718 	sub	a, #0xf6
+    000039CC DD 7E F8         [19] 8719 	ld	a, -8 (ix)
+    000039CF 17               [ 4] 8720 	rla
+    000039D0 3F               [ 4] 8721 	ccf
+    000039D1 1F               [ 4] 8722 	rra
+    000039D2 DE 7F            [ 7] 8723 	sbc	a, #0x7f
+    000039D4 30 02            [12] 8724 	jr	NC, 00124$
+    000039D6 1E FF            [ 7] 8725 	ld	e, #0xff
+    000039D8                       8726 00124$:
+                                   8727 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1446: if (dx > 10) moveY = -1; else if (dx < -10) moveY = 1;
+    000039D8 DD 7E E6         [19] 8728 	ld	a, -26 (ix)
+    000039DB DD 77 F7         [19] 8729 	ld	-9 (ix), a
+    000039DE DD 7E E7         [19] 8730 	ld	a, -25 (ix)
+    000039E1 DD 77 F8         [19] 8731 	ld	-8 (ix), a
+    000039E4 3E 0A            [ 7] 8732 	ld	a, #0x0a
+    000039E6 DD BE F7         [19] 8733 	cp	a, -9 (ix)
+    000039E9 3E 00            [ 7] 8734 	ld	a, #0x00
+    000039EB DD 9E F8         [19] 8735 	sbc	a, -8 (ix)
+    000039EE E2rF3r39         [10] 8736 	jp	PO, 00402$
+    000039F1 EE 80            [ 7] 8737 	xor	a, #0x80
+    000039F3                       8738 00402$:
+    000039F3 F2rFDr39         [10] 8739 	jp	P, 00128$
+    000039F6 DD 36 F4 FF      [19] 8740 	ld	-12 (ix), #0xff
+    000039FA C3r10r3A         [10] 8741 	jp	00129$
+    000039FD                       8742 00128$:
+    000039FD DD 7E E6         [19] 8743 	ld	a, -26 (ix)
+    00003A00 D6 F6            [ 7] 8744 	sub	a, #0xf6
+    00003A02 DD 7E E7         [19] 8745 	ld	a, -25 (ix)
+    00003A05 17               [ 4] 8746 	rla
+    00003A06 3F               [ 4] 8747 	ccf
+    00003A07 1F               [ 4] 8748 	rra
+    00003A08 DE 7F            [ 7] 8749 	sbc	a, #0x7f
+    00003A0A 30 04            [12] 8750 	jr	NC, 00129$
+    00003A0C DD 36 F4 01      [19] 8751 	ld	-12 (ix), #0x01
+    00003A10                       8752 00129$:
+                                   8753 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1448: g_Players[i].X += moveX;
+    00003A10 DD 6E E4         [19] 8754 	ld	l, -28 (ix)
+    00003A13 DD 66 E5         [19] 8755 	ld	h, -27 (ix)
+    00003A16 7E               [ 7] 8756 	ld	a, (hl)
+    00003A17 23               [ 6] 8757 	inc	hl
+    00003A18 66               [ 7] 8758 	ld	h, (hl)
+                                   8759 ;	spillPairReg hl
+    00003A19 6F               [ 4] 8760 	ld	l, a
+                                   8761 ;	spillPairReg hl
+                                   8762 ;	spillPairReg hl
+    00003A1A 7B               [ 4] 8763 	ld	a, e
+    00003A1B 07               [ 4] 8764 	rlca
+    00003A1C 9F               [ 4] 8765 	sbc	a, a
+    00003A1D 57               [ 4] 8766 	ld	d, a
+    00003A1E 19               [11] 8767 	add	hl, de
+    00003A1F EB               [ 4] 8768 	ex	de, hl
+    00003A20 DD 6E E4         [19] 8769 	ld	l, -28 (ix)
+    00003A23 DD 66 E5         [19] 8770 	ld	h, -27 (ix)
+    00003A26 73               [ 7] 8771 	ld	(hl), e
+    00003A27 23               [ 6] 8772 	inc	hl
+    00003A28 72               [ 7] 8773 	ld	(hl), d
+                                   8774 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1449: g_Players[i].Y += moveY;
+    00003A29 DD 6E E2         [19] 8775 	ld	l, -30 (ix)
+    00003A2C DD 66 E3         [19] 8776 	ld	h, -29 (ix)
+    00003A2F 5E               [ 7] 8777 	ld	e, (hl)
+    00003A30 23               [ 6] 8778 	inc	hl
+    00003A31 56               [ 7] 8779 	ld	d, (hl)
+    00003A32 DD 7E F4         [19] 8780 	ld	a, -12 (ix)
+    00003A35 6F               [ 4] 8781 	ld	l, a
+                                   8782 ;	spillPairReg hl
+                                   8783 ;	spillPairReg hl
+    00003A36 07               [ 4] 8784 	rlca
+    00003A37 9F               [ 4] 8785 	sbc	a, a
+    00003A38 67               [ 4] 8786 	ld	h, a
+                                   8787 ;	spillPairReg hl
+                                   8788 ;	spillPairReg hl
+    00003A39 19               [11] 8789 	add	hl, de
+    00003A3A EB               [ 4] 8790 	ex	de, hl
+    00003A3B DD 6E E2         [19] 8791 	ld	l, -30 (ix)
+    00003A3E DD 66 E3         [19] 8792 	ld	h, -29 (ix)
+    00003A41 73               [ 7] 8793 	ld	(hl), e
+    00003A42 23               [ 6] 8794 	inc	hl
+    00003A43 72               [ 7] 8795 	ld	(hl), d
+                                   8796 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1452: u16 currentDist = (u16)(Math_Abs32(dx) + Math_Abs32(dy));
+    00003A44 C5               [11] 8797 	push	bc
+    00003A45 DD 5E E8         [19] 8798 	ld	e, -24 (ix)
+    00003A48 DD 56 E9         [19] 8799 	ld	d, -23 (ix)
+    00003A4B DD 6E EA         [19] 8800 	ld	l, -22 (ix)
+                                   8801 ;	spillPairReg hl
+                                   8802 ;	spillPairReg hl
+    00003A4E DD 66 EB         [19] 8803 	ld	h, -21 (ix)
+                                   8804 ;	spillPairReg hl
+                                   8805 ;	spillPairReg hl
+    00003A51 CDr00r00         [17] 8806 	call	_Math_Abs32
+    00003A54 DD 73 E8         [19] 8807 	ld	-24 (ix), e
+    00003A57 DD 72 E9         [19] 8808 	ld	-23 (ix), d
+    00003A5A DD 75 EA         [19] 8809 	ld	-22 (ix), l
+    00003A5D DD 74 EB         [19] 8810 	ld	-21 (ix), h
+    00003A60 DD 5E EC         [19] 8811 	ld	e, -20 (ix)
+    00003A63 DD 56 ED         [19] 8812 	ld	d, -19 (ix)
+    00003A66 DD 6E EE         [19] 8813 	ld	l, -18 (ix)
                                    8814 ;	spillPairReg hl
-    00003A61 CDr00r00         [17] 8815 	call	_Math_Abs32
-    00003A64 DD 73 E8         [19] 8816 	ld	-24 (ix), e
-    00003A67 DD 72 E9         [19] 8817 	ld	-23 (ix), d
-    00003A6A DD 75 EA         [19] 8818 	ld	-22 (ix), l
-    00003A6D DD 74 EB         [19] 8819 	ld	-21 (ix), h
-    00003A70 DD 5E EC         [19] 8820 	ld	e, -20 (ix)
-    00003A73 DD 56 ED         [19] 8821 	ld	d, -19 (ix)
-    00003A76 DD 6E EE         [19] 8822 	ld	l, -18 (ix)
-                                   8823 ;	spillPairReg hl
+                                   8815 ;	spillPairReg hl
+    00003A69 DD 66 EF         [19] 8816 	ld	h, -17 (ix)
+                                   8817 ;	spillPairReg hl
+                                   8818 ;	spillPairReg hl
+    00003A6C CDr00r00         [17] 8819 	call	_Math_Abs32
+    00003A6F E5               [11] 8820 	push	hl
+    00003A70 FD E1            [14] 8821 	pop	iy
+    00003A72 C1               [10] 8822 	pop	bc
+    00003A73 DD 6E E8         [19] 8823 	ld	l, -24 (ix)
                                    8824 ;	spillPairReg hl
-    00003A79 DD 66 EF         [19] 8825 	ld	h, -17 (ix)
-                                   8826 ;	spillPairReg hl
+                                   8825 ;	spillPairReg hl
+    00003A76 DD 66 E9         [19] 8826 	ld	h, -23 (ix)
                                    8827 ;	spillPairReg hl
-    00003A7C CDr00r00         [17] 8828 	call	_Math_Abs32
-    00003A7F E5               [11] 8829 	push	hl
-    00003A80 FD E1            [14] 8830 	pop	iy
-    00003A82 C1               [10] 8831 	pop	bc
-    00003A83 DD 6E E8         [19] 8832 	ld	l, -24 (ix)
-                                   8833 ;	spillPairReg hl
+                                   8828 ;	spillPairReg hl
+    00003A79 19               [11] 8829 	add	hl, de
+    00003A7A EB               [ 4] 8830 	ex	de, hl
+                                   8831 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1453: if (currentDist > stopDist + 15) {
+    00003A7B DD 7E F2         [19] 8832 	ld	a, -14 (ix)
+    00003A7E 26 00            [ 7] 8833 	ld	h, #0x00
                                    8834 ;	spillPairReg hl
-    00003A86 DD 66 E9         [19] 8835 	ld	h, -23 (ix)
-                                   8836 ;	spillPairReg hl
-                                   8837 ;	spillPairReg hl
-    00003A89 19               [11] 8838 	add	hl, de
-    00003A8A EB               [ 4] 8839 	ex	de, hl
-                                   8840 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1453: if (currentDist > stopDist + 15) {
-    00003A8B DD 7E F2         [19] 8841 	ld	a, -14 (ix)
-    00003A8E 26 00            [ 7] 8842 	ld	h, #0x00
-                                   8843 ;	spillPairReg hl
-                                   8844 ;	spillPairReg hl
-    00003A90 C6 0F            [ 7] 8845 	add	a, #0x0f
-    00003A92 6F               [ 4] 8846 	ld	l, a
-                                   8847 ;	spillPairReg hl
-                                   8848 ;	spillPairReg hl
-    00003A93 30 01            [12] 8849 	jr	NC, 00403$
-    00003A95 24               [ 4] 8850 	inc	h
-    00003A96                       8851 00403$:
-    00003A96 AF               [ 4] 8852 	xor	a, a
-    00003A97 ED 52            [15] 8853 	sbc	hl, de
-    00003A99 30 70            [12] 8854 	jr	NC, 00139$
-                                   8855 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1410: i16 dx = (i16)targetX - (i16)g_Players[i].X;
-    00003A9B DD 6E E4         [19] 8856 	ld	l, -28 (ix)
-    00003A9E DD 66 E5         [19] 8857 	ld	h, -27 (ix)
-    00003AA1 7E               [ 7] 8858 	ld	a, (hl)
-    00003AA2 DD 77 EE         [19] 8859 	ld	-18 (ix), a
-    00003AA5 23               [ 6] 8860 	inc	hl
-    00003AA6 7E               [ 7] 8861 	ld	a, (hl)
-    00003AA7 DD 77 EF         [19] 8862 	ld	-17 (ix), a
-                                   8863 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1454: if (dx > 0) g_Players[i].X++; else g_Players[i].X--;
-    00003AAA AF               [ 4] 8864 	xor	a, a
-    00003AAB DD BE F7         [19] 8865 	cp	a, -9 (ix)
-    00003AAE DD 9E F8         [19] 8866 	sbc	a, -8 (ix)
-    00003AB1 E2rB6r3A         [10] 8867 	jp	PO, 00404$
-    00003AB4 EE 80            [ 7] 8868 	xor	a, #0x80
-    00003AB6                       8869 00404$:
-    00003AB6 F2rCCr3A         [10] 8870 	jp	P, 00131$
-    00003AB9 DD 5E EE         [19] 8871 	ld	e, -18 (ix)
-    00003ABC DD 56 EF         [19] 8872 	ld	d, -17 (ix)
-    00003ABF 13               [ 6] 8873 	inc	de
-    00003AC0 DD 6E E4         [19] 8874 	ld	l, -28 (ix)
-    00003AC3 DD 66 E5         [19] 8875 	ld	h, -27 (ix)
-    00003AC6 73               [ 7] 8876 	ld	(hl), e
-    00003AC7 23               [ 6] 8877 	inc	hl
-    00003AC8 72               [ 7] 8878 	ld	(hl), d
-    00003AC9 C3rDCr3A         [10] 8879 	jp	00132$
-    00003ACC                       8880 00131$:
-    00003ACC DD 5E EE         [19] 8881 	ld	e, -18 (ix)
-    00003ACF DD 56 EF         [19] 8882 	ld	d, -17 (ix)
-    00003AD2 1B               [ 6] 8883 	dec	de
-    00003AD3 DD 6E E4         [19] 8884 	ld	l, -28 (ix)
-    00003AD6 DD 66 E5         [19] 8885 	ld	h, -27 (ix)
-    00003AD9 73               [ 7] 8886 	ld	(hl), e
-    00003ADA 23               [ 6] 8887 	inc	hl
-    00003ADB 72               [ 7] 8888 	ld	(hl), d
-    00003ADC                       8889 00132$:
-                                   8890 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1411: i16 dy = (i16)targetY - (i16)g_Players[i].Y;
-    00003ADC DD 6E E2         [19] 8891 	ld	l, -30 (ix)
-    00003ADF DD 66 E3         [19] 8892 	ld	h, -29 (ix)
-    00003AE2 5E               [ 7] 8893 	ld	e, (hl)
-    00003AE3 23               [ 6] 8894 	inc	hl
-    00003AE4 56               [ 7] 8895 	ld	d, (hl)
-                                   8896 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1455: if (dy > 0) g_Players[i].Y++; else g_Players[i].Y--;
-    00003AE5 AF               [ 4] 8897 	xor	a, a
-    00003AE6 DD BE F5         [19] 8898 	cp	a, -11 (ix)
-    00003AE9 DD 9E F6         [19] 8899 	sbc	a, -10 (ix)
-    00003AEC E2rF1r3A         [10] 8900 	jp	PO, 00405$
-    00003AEF EE 80            [ 7] 8901 	xor	a, #0x80
-    00003AF1                       8902 00405$:
-    00003AF1 F2r01r3B         [10] 8903 	jp	P, 00134$
-    00003AF4 13               [ 6] 8904 	inc	de
-    00003AF5 DD 6E E2         [19] 8905 	ld	l, -30 (ix)
-    00003AF8 DD 66 E3         [19] 8906 	ld	h, -29 (ix)
-    00003AFB 73               [ 7] 8907 	ld	(hl), e
-    00003AFC 23               [ 6] 8908 	inc	hl
-    00003AFD 72               [ 7] 8909 	ld	(hl), d
-    00003AFE C3r0Br3B         [10] 8910 	jp	00139$
-    00003B01                       8911 00134$:
-    00003B01 1B               [ 6] 8912 	dec	de
-    00003B02 DD 6E E2         [19] 8913 	ld	l, -30 (ix)
-    00003B05 DD 66 E3         [19] 8914 	ld	h, -29 (ix)
-    00003B08 73               [ 7] 8915 	ld	(hl), e
-    00003B09 23               [ 6] 8916 	inc	hl
-    00003B0A 72               [ 7] 8917 	ld	(hl), d
-    00003B0B                       8918 00139$:
-                                   8919 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1460: bool showBack = ((timer + i * 17) / 60) & 1;
-    00003B0B DD 5E F0         [19] 8920 	ld	e, -16 (ix)
-    00003B0E DD 56 F1         [19] 8921 	ld	d, -15 (ix)
-    00003B11 6B               [ 4] 8922 	ld	l, e
-    00003B12 62               [ 4] 8923 	ld	h, d
-    00003B13 29               [11] 8924 	add	hl, hl
-    00003B14 29               [11] 8925 	add	hl, hl
-    00003B15 29               [11] 8926 	add	hl, hl
-    00003B16 29               [11] 8927 	add	hl, hl
-    00003B17 19               [11] 8928 	add	hl, de
-    00003B18 09               [11] 8929 	add	hl, bc
-    00003B19 11 3C 00         [10] 8930 	ld	de, #0x003c
-    00003B1C CDr00r00         [17] 8931 	call	__divuint
-                                   8932 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1463: g_Players[i].PatternId = animFrame ? PLAYER_POSE_CELEBRATION_BACK_1 : PLAYER_POSE_CELEBRATION_BACK_2;
-    00003B1F DD 7E E2         [19] 8933 	ld	a, -30 (ix)
-    00003B22 C6 08            [ 7] 8934 	add	a, #0x08
-    00003B24 DD 77 F7         [19] 8935 	ld	-9 (ix), a
-    00003B27 DD 7E E3         [19] 8936 	ld	a, -29 (ix)
-    00003B2A CE 00            [ 7] 8937 	adc	a, #0x00
-    00003B2C DD 77 F8         [19] 8938 	ld	-8 (ix), a
-                                   8939 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1460: bool showBack = ((timer + i * 17) / 60) & 1;
-    00003B2F CB 43            [ 8] 8940 	bit	0, e
-    00003B31 28 19            [12] 8941 	jr	Z, 00141$
-                                   8942 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1462: if (showBack) {
-                                   8943 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1463: g_Players[i].PatternId = animFrame ? PLAYER_POSE_CELEBRATION_BACK_1 : PLAYER_POSE_CELEBRATION_BACK_2;
-    00003B33 DD 7E F3         [19] 8944 	ld	a, -13 (ix)
-    00003B36 B7               [ 4] 8945 	or	a, a
-    00003B37 28 06            [12] 8946 	jr	Z, 00188$
-    00003B39 01 32 00         [10] 8947 	ld	bc, #0x0032
-    00003B3C C3r42r3B         [10] 8948 	jp	00189$
-    00003B3F                       8949 00188$:
-    00003B3F 01 33 00         [10] 8950 	ld	bc, #0x0033
-    00003B42                       8951 00189$:
-    00003B42 DD 6E F7         [19] 8952 	ld	l, -9 (ix)
-    00003B45 DD 66 F8         [19] 8953 	ld	h, -8 (ix)
-    00003B48 71               [ 7] 8954 	ld	(hl), c
-    00003B49 C3rEAr3C         [10] 8955 	jp	00166$
-    00003B4C                       8956 00141$:
-                                   8957 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1465: g_Players[i].PatternId = animFrame ? PLAYER_POSE_CELEBRATION_FRONT_1 : PLAYER_POSE_CELEBRATION_FRONT_2;
-    00003B4C DD 7E F3         [19] 8958 	ld	a, -13 (ix)
-    00003B4F B7               [ 4] 8959 	or	a, a
-    00003B50 28 06            [12] 8960 	jr	Z, 00190$
-    00003B52 11 30 00         [10] 8961 	ld	de, #0x0030
-    00003B55 C3r5Br3B         [10] 8962 	jp	00191$
-    00003B58                       8963 00190$:
-    00003B58 11 31 00         [10] 8964 	ld	de, #0x0031
-    00003B5B                       8965 00191$:
-    00003B5B DD 6E F7         [19] 8966 	ld	l, -9 (ix)
-    00003B5E DD 66 F8         [19] 8967 	ld	h, -8 (ix)
-    00003B61 73               [ 7] 8968 	ld	(hl), e
-    00003B62 C3rEAr3C         [10] 8969 	jp	00166$
-    00003B65                       8970 00164$:
-                                   8971 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1472: if (g_Players[i].X < 8) {
-    00003B65 DD 7E F7         [19] 8972 	ld	a, -9 (ix)
-    00003B68 DD 46 F8         [19] 8973 	ld	b, -8 (ix)
-    00003B6B D6 08            [ 7] 8974 	sub	a, #0x08
-    00003B6D 78               [ 4] 8975 	ld	a, b
-    00003B6E DE 00            [ 7] 8976 	sbc	a, #0x00
-    00003B70 30 36            [12] 8977 	jr	NC, 00147$
-                                   8978 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1474: g_Players[i].Y = (g_FieldCurrentYPosition > 32) ? g_FieldCurrentYPosition - 32 : 0;
-    00003B72 DD 4E E2         [19] 8979 	ld	c, -30 (ix)
-    00003B75 DD 46 E3         [19] 8980 	ld	b, -29 (ix)
-    00003B78 3E 20            [ 7] 8981 	ld	a, #0x20
-    00003B7A FD 21r00r00      [14] 8982 	ld	iy, #_g_FieldCurrentYPosition
-    00003B7E FD BE 00         [19] 8983 	cp	a, 0 (iy)
-    00003B81 3E 00            [ 7] 8984 	ld	a, #0x00
-    00003B83 FD 9E 01         [19] 8985 	sbc	a, 1 (iy)
-    00003B86 E2r8Br3B         [10] 8986 	jp	PO, 00407$
-    00003B89 EE 80            [ 7] 8987 	xor	a, #0x80
-    00003B8B                       8988 00407$:
-    00003B8B F2r9Dr3B         [10] 8989 	jp	P, 00192$
-    00003B8E 3Ar00r00         [13] 8990 	ld	a, (_g_FieldCurrentYPosition+0)
-    00003B91 C6 E0            [ 7] 8991 	add	a, #0xe0
-    00003B93 5F               [ 4] 8992 	ld	e, a
-    00003B94 3Ar01r00         [13] 8993 	ld	a, (_g_FieldCurrentYPosition+1)
-    00003B97 CE FF            [ 7] 8994 	adc	a, #0xff
-    00003B99 57               [ 4] 8995 	ld	d, a
-    00003B9A C3rA0r3B         [10] 8996 	jp	00193$
-    00003B9D                       8997 00192$:
-    00003B9D 11 00 00         [10] 8998 	ld	de, #0x0000
-    00003BA0                       8999 00193$:
-    00003BA0 7B               [ 4] 9000 	ld	a, e
-    00003BA1 02               [ 7] 9001 	ld	(bc), a
-    00003BA2 03               [ 6] 9002 	inc	bc
-    00003BA3 7A               [ 4] 9003 	ld	a, d
-    00003BA4 02               [ 7] 9004 	ld	(bc), a
-                                   9005 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1475: continue; // Skip movement, count as exited
-    00003BA5 C3rEAr3C         [10] 9006 	jp	00166$
-    00003BA8                       9007 00147$:
-                                   9008 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1478: losersOnField++;
-    00003BA8 DD 34 FE         [23] 9009 	inc	-2 (ix)
-                                   9010 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1481: i16 dx = (i16)0 - (i16)g_Players[i].X;
-    00003BAB DD 7E F7         [19] 9011 	ld	a, -9 (ix)
-    00003BAE DD 4E F8         [19] 9012 	ld	c, -8 (ix)
-    00003BB1 ED 44            [ 8] 9013 	neg
-    00003BB3 5F               [ 4] 9014 	ld	e, a
-    00003BB4 9F               [ 4] 9015 	sbc	a, a
-    00003BB5 91               [ 4] 9016 	sub	a, c
-    00003BB6 57               [ 4] 9017 	ld	d, a
-                                   9018 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1482: i16 dy = (i16)FIELD_POS_Y_CENTER - (i16)g_Players[i].Y;
-    00003BB7 DD 6E E2         [19] 9019 	ld	l, -30 (ix)
-    00003BBA DD 66 E3         [19] 9020 	ld	h, -29 (ix)
-    00003BBD 4E               [ 7] 9021 	ld	c, (hl)
-    00003BBE 23               [ 6] 9022 	inc	hl
-    00003BBF 46               [ 7] 9023 	ld	b, (hl)
-    00003BC0 3E F3            [ 7] 9024 	ld	a, #0xf3
-    00003BC2 91               [ 4] 9025 	sub	a, c
-    00003BC3 DD 77 F5         [19] 9026 	ld	-11 (ix), a
-    00003BC6 9F               [ 4] 9027 	sbc	a, a
-    00003BC7 90               [ 4] 9028 	sub	a, b
-    00003BC8 DD 77 F6         [19] 9029 	ld	-10 (ix), a
-                                   9030 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1485: if ((timer & 1) == 0) {
-    00003BCB DD 7E E1         [19] 9031 	ld	a, -31 (ix)
-    00003BCE DD B6 E0         [19] 9032 	or	a, -32 (ix)
-    00003BD1 20 72            [12] 9033 	jr	NZ, 00159$
-                                   9034 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1486: if (dx > 0) g_Players[i].X++; else if (dx < 0) g_Players[i].X--;
-    00003BD3 4B               [ 4] 9035 	ld	c, e
-    00003BD4 42               [ 4] 9036 	ld	b, d
-    00003BD5 AF               [ 4] 9037 	xor	a, a
-    00003BD6 B9               [ 4] 9038 	cp	a, c
-    00003BD7 98               [ 4] 9039 	sbc	a, b
-    00003BD8 E2rDDr3B         [10] 9040 	jp	PO, 00408$
-    00003BDB EE 80            [ 7] 9041 	xor	a, #0x80
-    00003BDD                       9042 00408$:
-    00003BDD F2rF3r3B         [10] 9043 	jp	P, 00151$
-    00003BE0 DD 4E F7         [19] 9044 	ld	c, -9 (ix)
-    00003BE3 DD 46 F8         [19] 9045 	ld	b, -8 (ix)
-    00003BE6 03               [ 6] 9046 	inc	bc
-    00003BE7 DD 6E E4         [19] 9047 	ld	l, -28 (ix)
-    00003BEA DD 66 E5         [19] 9048 	ld	h, -27 (ix)
-    00003BED 71               [ 7] 9049 	ld	(hl), c
-    00003BEE 23               [ 6] 9050 	inc	hl
-    00003BEF 70               [ 7] 9051 	ld	(hl), b
-    00003BF0 C3r07r3C         [10] 9052 	jp	00152$
-    00003BF3                       9053 00151$:
-    00003BF3 CB 78            [ 8] 9054 	bit	7, b
-    00003BF5 28 10            [12] 9055 	jr	Z, 00152$
-    00003BF7 DD 4E F7         [19] 9056 	ld	c, -9 (ix)
-    00003BFA DD 46 F8         [19] 9057 	ld	b, -8 (ix)
-    00003BFD 0B               [ 6] 9058 	dec	bc
-    00003BFE DD 6E E4         [19] 9059 	ld	l, -28 (ix)
-    00003C01 DD 66 E5         [19] 9060 	ld	h, -27 (ix)
-    00003C04 71               [ 7] 9061 	ld	(hl), c
-    00003C05 23               [ 6] 9062 	inc	hl
-    00003C06 70               [ 7] 9063 	ld	(hl), b
-    00003C07                       9064 00152$:
-                                   9065 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1487: if (dy > 0) g_Players[i].Y++; else if (dy < 0) g_Players[i].Y--;
-    00003C07 DD 4E F5         [19] 9066 	ld	c, -11 (ix)
-    00003C0A DD 46 F6         [19] 9067 	ld	b, -10 (ix)
-    00003C0D AF               [ 4] 9068 	xor	a, a
-    00003C0E B9               [ 4] 9069 	cp	a, c
-    00003C0F 98               [ 4] 9070 	sbc	a, b
-    00003C10 E2r15r3C         [10] 9071 	jp	PO, 00409$
-    00003C13 EE 80            [ 7] 9072 	xor	a, #0x80
-    00003C15                       9073 00409$:
-    00003C15 F2r2Er3C         [10] 9074 	jp	P, 00156$
-    00003C18 DD 6E E2         [19] 9075 	ld	l, -30 (ix)
-    00003C1B DD 66 E3         [19] 9076 	ld	h, -29 (ix)
-    00003C1E 4E               [ 7] 9077 	ld	c, (hl)
-    00003C1F 23               [ 6] 9078 	inc	hl
-    00003C20 46               [ 7] 9079 	ld	b, (hl)
-    00003C21 03               [ 6] 9080 	inc	bc
+                                   8835 ;	spillPairReg hl
+    00003A80 C6 0F            [ 7] 8836 	add	a, #0x0f
+    00003A82 6F               [ 4] 8837 	ld	l, a
+                                   8838 ;	spillPairReg hl
+                                   8839 ;	spillPairReg hl
+    00003A83 30 01            [12] 8840 	jr	NC, 00403$
+    00003A85 24               [ 4] 8841 	inc	h
+    00003A86                       8842 00403$:
+    00003A86 AF               [ 4] 8843 	xor	a, a
+    00003A87 ED 52            [15] 8844 	sbc	hl, de
+    00003A89 30 70            [12] 8845 	jr	NC, 00139$
+                                   8846 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1410: i16 dx = (i16)targetX - (i16)g_Players[i].X;
+    00003A8B DD 6E E4         [19] 8847 	ld	l, -28 (ix)
+    00003A8E DD 66 E5         [19] 8848 	ld	h, -27 (ix)
+    00003A91 7E               [ 7] 8849 	ld	a, (hl)
+    00003A92 DD 77 EE         [19] 8850 	ld	-18 (ix), a
+    00003A95 23               [ 6] 8851 	inc	hl
+    00003A96 7E               [ 7] 8852 	ld	a, (hl)
+    00003A97 DD 77 EF         [19] 8853 	ld	-17 (ix), a
+                                   8854 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1454: if (dx > 0) g_Players[i].X++; else g_Players[i].X--;
+    00003A9A AF               [ 4] 8855 	xor	a, a
+    00003A9B DD BE F7         [19] 8856 	cp	a, -9 (ix)
+    00003A9E DD 9E F8         [19] 8857 	sbc	a, -8 (ix)
+    00003AA1 E2rA6r3A         [10] 8858 	jp	PO, 00404$
+    00003AA4 EE 80            [ 7] 8859 	xor	a, #0x80
+    00003AA6                       8860 00404$:
+    00003AA6 F2rBCr3A         [10] 8861 	jp	P, 00131$
+    00003AA9 DD 5E EE         [19] 8862 	ld	e, -18 (ix)
+    00003AAC DD 56 EF         [19] 8863 	ld	d, -17 (ix)
+    00003AAF 13               [ 6] 8864 	inc	de
+    00003AB0 DD 6E E4         [19] 8865 	ld	l, -28 (ix)
+    00003AB3 DD 66 E5         [19] 8866 	ld	h, -27 (ix)
+    00003AB6 73               [ 7] 8867 	ld	(hl), e
+    00003AB7 23               [ 6] 8868 	inc	hl
+    00003AB8 72               [ 7] 8869 	ld	(hl), d
+    00003AB9 C3rCCr3A         [10] 8870 	jp	00132$
+    00003ABC                       8871 00131$:
+    00003ABC DD 5E EE         [19] 8872 	ld	e, -18 (ix)
+    00003ABF DD 56 EF         [19] 8873 	ld	d, -17 (ix)
+    00003AC2 1B               [ 6] 8874 	dec	de
+    00003AC3 DD 6E E4         [19] 8875 	ld	l, -28 (ix)
+    00003AC6 DD 66 E5         [19] 8876 	ld	h, -27 (ix)
+    00003AC9 73               [ 7] 8877 	ld	(hl), e
+    00003ACA 23               [ 6] 8878 	inc	hl
+    00003ACB 72               [ 7] 8879 	ld	(hl), d
+    00003ACC                       8880 00132$:
+                                   8881 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1411: i16 dy = (i16)targetY - (i16)g_Players[i].Y;
+    00003ACC DD 6E E2         [19] 8882 	ld	l, -30 (ix)
+    00003ACF DD 66 E3         [19] 8883 	ld	h, -29 (ix)
+    00003AD2 5E               [ 7] 8884 	ld	e, (hl)
+    00003AD3 23               [ 6] 8885 	inc	hl
+    00003AD4 56               [ 7] 8886 	ld	d, (hl)
+                                   8887 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1455: if (dy > 0) g_Players[i].Y++; else g_Players[i].Y--;
+    00003AD5 AF               [ 4] 8888 	xor	a, a
+    00003AD6 DD BE F5         [19] 8889 	cp	a, -11 (ix)
+    00003AD9 DD 9E F6         [19] 8890 	sbc	a, -10 (ix)
+    00003ADC E2rE1r3A         [10] 8891 	jp	PO, 00405$
+    00003ADF EE 80            [ 7] 8892 	xor	a, #0x80
+    00003AE1                       8893 00405$:
+    00003AE1 F2rF1r3A         [10] 8894 	jp	P, 00134$
+    00003AE4 13               [ 6] 8895 	inc	de
+    00003AE5 DD 6E E2         [19] 8896 	ld	l, -30 (ix)
+    00003AE8 DD 66 E3         [19] 8897 	ld	h, -29 (ix)
+    00003AEB 73               [ 7] 8898 	ld	(hl), e
+    00003AEC 23               [ 6] 8899 	inc	hl
+    00003AED 72               [ 7] 8900 	ld	(hl), d
+    00003AEE C3rFBr3A         [10] 8901 	jp	00139$
+    00003AF1                       8902 00134$:
+    00003AF1 1B               [ 6] 8903 	dec	de
+    00003AF2 DD 6E E2         [19] 8904 	ld	l, -30 (ix)
+    00003AF5 DD 66 E3         [19] 8905 	ld	h, -29 (ix)
+    00003AF8 73               [ 7] 8906 	ld	(hl), e
+    00003AF9 23               [ 6] 8907 	inc	hl
+    00003AFA 72               [ 7] 8908 	ld	(hl), d
+    00003AFB                       8909 00139$:
+                                   8910 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1460: bool showBack = ((timer + i * 17) / 60) & 1;
+    00003AFB DD 5E F0         [19] 8911 	ld	e, -16 (ix)
+    00003AFE DD 56 F1         [19] 8912 	ld	d, -15 (ix)
+    00003B01 6B               [ 4] 8913 	ld	l, e
+    00003B02 62               [ 4] 8914 	ld	h, d
+    00003B03 29               [11] 8915 	add	hl, hl
+    00003B04 29               [11] 8916 	add	hl, hl
+    00003B05 29               [11] 8917 	add	hl, hl
+    00003B06 29               [11] 8918 	add	hl, hl
+    00003B07 19               [11] 8919 	add	hl, de
+    00003B08 09               [11] 8920 	add	hl, bc
+    00003B09 11 3C 00         [10] 8921 	ld	de, #0x003c
+    00003B0C CDr00r00         [17] 8922 	call	__divuint
+                                   8923 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1463: g_Players[i].PatternId = animFrame ? PLAYER_POSE_CELEBRATION_BACK_1 : PLAYER_POSE_CELEBRATION_BACK_2;
+    00003B0F DD 7E E2         [19] 8924 	ld	a, -30 (ix)
+    00003B12 C6 08            [ 7] 8925 	add	a, #0x08
+    00003B14 DD 77 F7         [19] 8926 	ld	-9 (ix), a
+    00003B17 DD 7E E3         [19] 8927 	ld	a, -29 (ix)
+    00003B1A CE 00            [ 7] 8928 	adc	a, #0x00
+    00003B1C DD 77 F8         [19] 8929 	ld	-8 (ix), a
+                                   8930 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1460: bool showBack = ((timer + i * 17) / 60) & 1;
+    00003B1F CB 43            [ 8] 8931 	bit	0, e
+    00003B21 28 19            [12] 8932 	jr	Z, 00141$
+                                   8933 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1462: if (showBack) {
+                                   8934 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1463: g_Players[i].PatternId = animFrame ? PLAYER_POSE_CELEBRATION_BACK_1 : PLAYER_POSE_CELEBRATION_BACK_2;
+    00003B23 DD 7E F3         [19] 8935 	ld	a, -13 (ix)
+    00003B26 B7               [ 4] 8936 	or	a, a
+    00003B27 28 06            [12] 8937 	jr	Z, 00188$
+    00003B29 01 32 00         [10] 8938 	ld	bc, #0x0032
+    00003B2C C3r32r3B         [10] 8939 	jp	00189$
+    00003B2F                       8940 00188$:
+    00003B2F 01 33 00         [10] 8941 	ld	bc, #0x0033
+    00003B32                       8942 00189$:
+    00003B32 DD 6E F7         [19] 8943 	ld	l, -9 (ix)
+    00003B35 DD 66 F8         [19] 8944 	ld	h, -8 (ix)
+    00003B38 71               [ 7] 8945 	ld	(hl), c
+    00003B39 C3rDAr3C         [10] 8946 	jp	00166$
+    00003B3C                       8947 00141$:
+                                   8948 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1465: g_Players[i].PatternId = animFrame ? PLAYER_POSE_CELEBRATION_FRONT_1 : PLAYER_POSE_CELEBRATION_FRONT_2;
+    00003B3C DD 7E F3         [19] 8949 	ld	a, -13 (ix)
+    00003B3F B7               [ 4] 8950 	or	a, a
+    00003B40 28 06            [12] 8951 	jr	Z, 00190$
+    00003B42 11 30 00         [10] 8952 	ld	de, #0x0030
+    00003B45 C3r4Br3B         [10] 8953 	jp	00191$
+    00003B48                       8954 00190$:
+    00003B48 11 31 00         [10] 8955 	ld	de, #0x0031
+    00003B4B                       8956 00191$:
+    00003B4B DD 6E F7         [19] 8957 	ld	l, -9 (ix)
+    00003B4E DD 66 F8         [19] 8958 	ld	h, -8 (ix)
+    00003B51 73               [ 7] 8959 	ld	(hl), e
+    00003B52 C3rDAr3C         [10] 8960 	jp	00166$
+    00003B55                       8961 00164$:
+                                   8962 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1472: if (g_Players[i].X < 8) {
+    00003B55 DD 7E F7         [19] 8963 	ld	a, -9 (ix)
+    00003B58 DD 46 F8         [19] 8964 	ld	b, -8 (ix)
+    00003B5B D6 08            [ 7] 8965 	sub	a, #0x08
+    00003B5D 78               [ 4] 8966 	ld	a, b
+    00003B5E DE 00            [ 7] 8967 	sbc	a, #0x00
+    00003B60 30 36            [12] 8968 	jr	NC, 00147$
+                                   8969 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1474: g_Players[i].Y = (g_FieldCurrentYPosition > 32) ? g_FieldCurrentYPosition - 32 : 0;
+    00003B62 DD 4E E2         [19] 8970 	ld	c, -30 (ix)
+    00003B65 DD 46 E3         [19] 8971 	ld	b, -29 (ix)
+    00003B68 3E 20            [ 7] 8972 	ld	a, #0x20
+    00003B6A FD 21r00r00      [14] 8973 	ld	iy, #_g_FieldCurrentYPosition
+    00003B6E FD BE 00         [19] 8974 	cp	a, 0 (iy)
+    00003B71 3E 00            [ 7] 8975 	ld	a, #0x00
+    00003B73 FD 9E 01         [19] 8976 	sbc	a, 1 (iy)
+    00003B76 E2r7Br3B         [10] 8977 	jp	PO, 00407$
+    00003B79 EE 80            [ 7] 8978 	xor	a, #0x80
+    00003B7B                       8979 00407$:
+    00003B7B F2r8Dr3B         [10] 8980 	jp	P, 00192$
+    00003B7E 3Ar00r00         [13] 8981 	ld	a, (_g_FieldCurrentYPosition+0)
+    00003B81 C6 E0            [ 7] 8982 	add	a, #0xe0
+    00003B83 5F               [ 4] 8983 	ld	e, a
+    00003B84 3Ar01r00         [13] 8984 	ld	a, (_g_FieldCurrentYPosition+1)
+    00003B87 CE FF            [ 7] 8985 	adc	a, #0xff
+    00003B89 57               [ 4] 8986 	ld	d, a
+    00003B8A C3r90r3B         [10] 8987 	jp	00193$
+    00003B8D                       8988 00192$:
+    00003B8D 11 00 00         [10] 8989 	ld	de, #0x0000
+    00003B90                       8990 00193$:
+    00003B90 7B               [ 4] 8991 	ld	a, e
+    00003B91 02               [ 7] 8992 	ld	(bc), a
+    00003B92 03               [ 6] 8993 	inc	bc
+    00003B93 7A               [ 4] 8994 	ld	a, d
+    00003B94 02               [ 7] 8995 	ld	(bc), a
+                                   8996 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1475: continue; // Skip movement, count as exited
+    00003B95 C3rDAr3C         [10] 8997 	jp	00166$
+    00003B98                       8998 00147$:
+                                   8999 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1478: losersOnField++;
+    00003B98 DD 34 FE         [23] 9000 	inc	-2 (ix)
+                                   9001 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1481: i16 dx = (i16)0 - (i16)g_Players[i].X;
+    00003B9B DD 7E F7         [19] 9002 	ld	a, -9 (ix)
+    00003B9E DD 4E F8         [19] 9003 	ld	c, -8 (ix)
+    00003BA1 ED 44            [ 8] 9004 	neg
+    00003BA3 5F               [ 4] 9005 	ld	e, a
+    00003BA4 9F               [ 4] 9006 	sbc	a, a
+    00003BA5 91               [ 4] 9007 	sub	a, c
+    00003BA6 57               [ 4] 9008 	ld	d, a
+                                   9009 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1482: i16 dy = (i16)FIELD_POS_Y_CENTER - (i16)g_Players[i].Y;
+    00003BA7 DD 6E E2         [19] 9010 	ld	l, -30 (ix)
+    00003BAA DD 66 E3         [19] 9011 	ld	h, -29 (ix)
+    00003BAD 4E               [ 7] 9012 	ld	c, (hl)
+    00003BAE 23               [ 6] 9013 	inc	hl
+    00003BAF 46               [ 7] 9014 	ld	b, (hl)
+    00003BB0 3E F3            [ 7] 9015 	ld	a, #0xf3
+    00003BB2 91               [ 4] 9016 	sub	a, c
+    00003BB3 DD 77 F5         [19] 9017 	ld	-11 (ix), a
+    00003BB6 9F               [ 4] 9018 	sbc	a, a
+    00003BB7 90               [ 4] 9019 	sub	a, b
+    00003BB8 DD 77 F6         [19] 9020 	ld	-10 (ix), a
+                                   9021 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1485: if ((timer & 1) == 0) {
+    00003BBB DD 7E E1         [19] 9022 	ld	a, -31 (ix)
+    00003BBE DD B6 E0         [19] 9023 	or	a, -32 (ix)
+    00003BC1 20 72            [12] 9024 	jr	NZ, 00159$
+                                   9025 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1486: if (dx > 0) g_Players[i].X++; else if (dx < 0) g_Players[i].X--;
+    00003BC3 4B               [ 4] 9026 	ld	c, e
+    00003BC4 42               [ 4] 9027 	ld	b, d
+    00003BC5 AF               [ 4] 9028 	xor	a, a
+    00003BC6 B9               [ 4] 9029 	cp	a, c
+    00003BC7 98               [ 4] 9030 	sbc	a, b
+    00003BC8 E2rCDr3B         [10] 9031 	jp	PO, 00408$
+    00003BCB EE 80            [ 7] 9032 	xor	a, #0x80
+    00003BCD                       9033 00408$:
+    00003BCD F2rE3r3B         [10] 9034 	jp	P, 00151$
+    00003BD0 DD 4E F7         [19] 9035 	ld	c, -9 (ix)
+    00003BD3 DD 46 F8         [19] 9036 	ld	b, -8 (ix)
+    00003BD6 03               [ 6] 9037 	inc	bc
+    00003BD7 DD 6E E4         [19] 9038 	ld	l, -28 (ix)
+    00003BDA DD 66 E5         [19] 9039 	ld	h, -27 (ix)
+    00003BDD 71               [ 7] 9040 	ld	(hl), c
+    00003BDE 23               [ 6] 9041 	inc	hl
+    00003BDF 70               [ 7] 9042 	ld	(hl), b
+    00003BE0 C3rF7r3B         [10] 9043 	jp	00152$
+    00003BE3                       9044 00151$:
+    00003BE3 CB 78            [ 8] 9045 	bit	7, b
+    00003BE5 28 10            [12] 9046 	jr	Z, 00152$
+    00003BE7 DD 4E F7         [19] 9047 	ld	c, -9 (ix)
+    00003BEA DD 46 F8         [19] 9048 	ld	b, -8 (ix)
+    00003BED 0B               [ 6] 9049 	dec	bc
+    00003BEE DD 6E E4         [19] 9050 	ld	l, -28 (ix)
+    00003BF1 DD 66 E5         [19] 9051 	ld	h, -27 (ix)
+    00003BF4 71               [ 7] 9052 	ld	(hl), c
+    00003BF5 23               [ 6] 9053 	inc	hl
+    00003BF6 70               [ 7] 9054 	ld	(hl), b
+    00003BF7                       9055 00152$:
+                                   9056 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1487: if (dy > 0) g_Players[i].Y++; else if (dy < 0) g_Players[i].Y--;
+    00003BF7 DD 4E F5         [19] 9057 	ld	c, -11 (ix)
+    00003BFA DD 46 F6         [19] 9058 	ld	b, -10 (ix)
+    00003BFD AF               [ 4] 9059 	xor	a, a
+    00003BFE B9               [ 4] 9060 	cp	a, c
+    00003BFF 98               [ 4] 9061 	sbc	a, b
+    00003C00 E2r05r3C         [10] 9062 	jp	PO, 00409$
+    00003C03 EE 80            [ 7] 9063 	xor	a, #0x80
+    00003C05                       9064 00409$:
+    00003C05 F2r1Er3C         [10] 9065 	jp	P, 00156$
+    00003C08 DD 6E E2         [19] 9066 	ld	l, -30 (ix)
+    00003C0B DD 66 E3         [19] 9067 	ld	h, -29 (ix)
+    00003C0E 4E               [ 7] 9068 	ld	c, (hl)
+    00003C0F 23               [ 6] 9069 	inc	hl
+    00003C10 46               [ 7] 9070 	ld	b, (hl)
+    00003C11 03               [ 6] 9071 	inc	bc
+    00003C12 DD 6E E2         [19] 9072 	ld	l, -30 (ix)
+    00003C15 DD 66 E3         [19] 9073 	ld	h, -29 (ix)
+    00003C18 71               [ 7] 9074 	ld	(hl), c
+    00003C19 23               [ 6] 9075 	inc	hl
+    00003C1A 70               [ 7] 9076 	ld	(hl), b
+    00003C1B C3r35r3C         [10] 9077 	jp	00159$
+    00003C1E                       9078 00156$:
+    00003C1E CB 78            [ 8] 9079 	bit	7, b
+    00003C20 28 13            [12] 9080 	jr	Z, 00159$
     00003C22 DD 6E E2         [19] 9081 	ld	l, -30 (ix)
     00003C25 DD 66 E3         [19] 9082 	ld	h, -29 (ix)
-    00003C28 71               [ 7] 9083 	ld	(hl), c
+    00003C28 4E               [ 7] 9083 	ld	c, (hl)
     00003C29 23               [ 6] 9084 	inc	hl
-    00003C2A 70               [ 7] 9085 	ld	(hl), b
-    00003C2B C3r45r3C         [10] 9086 	jp	00159$
-    00003C2E                       9087 00156$:
-    00003C2E CB 78            [ 8] 9088 	bit	7, b
-    00003C30 28 13            [12] 9089 	jr	Z, 00159$
-    00003C32 DD 6E E2         [19] 9090 	ld	l, -30 (ix)
-    00003C35 DD 66 E3         [19] 9091 	ld	h, -29 (ix)
-    00003C38 4E               [ 7] 9092 	ld	c, (hl)
-    00003C39 23               [ 6] 9093 	inc	hl
-    00003C3A 46               [ 7] 9094 	ld	b, (hl)
-    00003C3B 0B               [ 6] 9095 	dec	bc
-    00003C3C DD 6E E2         [19] 9096 	ld	l, -30 (ix)
-    00003C3F DD 66 E3         [19] 9097 	ld	h, -29 (ix)
-    00003C42 71               [ 7] 9098 	ld	(hl), c
-    00003C43 23               [ 6] 9099 	inc	hl
-    00003C44 70               [ 7] 9100 	ld	(hl), b
-    00003C45                       9101 00159$:
-                                   9102 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1491: if (Math_Abs32(dx) > Math_Abs32(dy)) {
-    00003C45 4B               [ 4] 9103 	ld	c, e
-    00003C46 7A               [ 4] 9104 	ld	a, d
-    00003C47 47               [ 4] 9105 	ld	b, a
-    00003C48 07               [ 4] 9106 	rlca
-    00003C49 ED 62            [15] 9107 	sbc	hl, hl
-    00003C4B D5               [11] 9108 	push	de
-    00003C4C 59               [ 4] 9109 	ld	e, c
-    00003C4D 50               [ 4] 9110 	ld	d, b
-    00003C4E CDr00r00         [17] 9111 	call	_Math_Abs32
-    00003C51 DD 73 ED         [19] 9112 	ld	-19 (ix), e
-    00003C54 DD 72 EE         [19] 9113 	ld	-18 (ix), d
-    00003C57 DD 75 EF         [19] 9114 	ld	-17 (ix), l
-    00003C5A DD 74 F0         [19] 9115 	ld	-16 (ix), h
-    00003C5D D1               [10] 9116 	pop	de
-    00003C5E DD 4E F5         [19] 9117 	ld	c, -11 (ix)
-    00003C61 DD 7E F6         [19] 9118 	ld	a, -10 (ix)
-    00003C64 47               [ 4] 9119 	ld	b, a
-    00003C65 07               [ 4] 9120 	rlca
-    00003C66 ED 62            [15] 9121 	sbc	hl, hl
-    00003C68 D5               [11] 9122 	push	de
-    00003C69 59               [ 4] 9123 	ld	e, c
-    00003C6A 50               [ 4] 9124 	ld	d, b
-    00003C6B CDr00r00         [17] 9125 	call	_Math_Abs32
-    00003C6E DD 73 F1         [19] 9126 	ld	-15 (ix), e
-    00003C71 DD 72 F2         [19] 9127 	ld	-14 (ix), d
-    00003C74 DD 75 F3         [19] 9128 	ld	-13 (ix), l
-    00003C77 DD 74 F4         [19] 9129 	ld	-12 (ix), h
-    00003C7A D1               [10] 9130 	pop	de
-                                   9131 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1492: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
-    00003C7B DD 7E E2         [19] 9132 	ld	a, -30 (ix)
-    00003C7E C6 0A            [ 7] 9133 	add	a, #0x0a
-    00003C80 4F               [ 4] 9134 	ld	c, a
-    00003C81 DD 7E E3         [19] 9135 	ld	a, -29 (ix)
-    00003C84 CE 00            [ 7] 9136 	adc	a, #0x00
-    00003C86 47               [ 4] 9137 	ld	b, a
-                                   9138 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1491: if (Math_Abs32(dx) > Math_Abs32(dy)) {
-    00003C87 DD 7E F1         [19] 9139 	ld	a, -15 (ix)
-    00003C8A DD 96 ED         [19] 9140 	sub	a, -19 (ix)
-    00003C8D DD 7E F2         [19] 9141 	ld	a, -14 (ix)
-    00003C90 DD 9E EE         [19] 9142 	sbc	a, -18 (ix)
-    00003C93 DD 7E F3         [19] 9143 	ld	a, -13 (ix)
-    00003C96 DD 9E EF         [19] 9144 	sbc	a, -17 (ix)
-    00003C99 DD 7E F4         [19] 9145 	ld	a, -12 (ix)
-    00003C9C DD 9E F0         [19] 9146 	sbc	a, -16 (ix)
-    00003C9F E2rA4r3C         [10] 9147 	jp	PO, 00410$
-    00003CA2 EE 80            [ 7] 9148 	xor	a, #0x80
-    00003CA4                       9149 00410$:
-    00003CA4 F2rC0r3C         [10] 9150 	jp	P, 00161$
-                                   9151 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1492: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
-    00003CA7 AF               [ 4] 9152 	xor	a, a
-    00003CA8 BB               [ 4] 9153 	cp	a, e
-    00003CA9 9A               [ 4] 9154 	sbc	a, d
-    00003CAA E2rAFr3C         [10] 9155 	jp	PO, 00411$
-    00003CAD EE 80            [ 7] 9156 	xor	a, #0x80
-    00003CAF                       9157 00411$:
-    00003CAF F2rB8r3C         [10] 9158 	jp	P, 00194$
-    00003CB2 11 03 00         [10] 9159 	ld	de, #0x0003
-    00003CB5 C3rBBr3C         [10] 9160 	jp	00195$
-    00003CB8                       9161 00194$:
-    00003CB8 11 07 00         [10] 9162 	ld	de, #0x0007
-    00003CBB                       9163 00195$:
-    00003CBB 7B               [ 4] 9164 	ld	a, e
-    00003CBC 02               [ 7] 9165 	ld	(bc), a
-    00003CBD C3rDCr3C         [10] 9166 	jp	00162$
-    00003CC0                       9167 00161$:
-                                   9168 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1494: g_Players[i].Direction = (dy > 0) ? DIRECTION_DOWN : DIRECTION_UP;
-    00003CC0 DD 5E F5         [19] 9169 	ld	e, -11 (ix)
-    00003CC3 DD 56 F6         [19] 9170 	ld	d, -10 (ix)
-    00003CC6 AF               [ 4] 9171 	xor	a, a
-    00003CC7 BB               [ 4] 9172 	cp	a, e
-    00003CC8 9A               [ 4] 9173 	sbc	a, d
-    00003CC9 E2rCEr3C         [10] 9174 	jp	PO, 00412$
-    00003CCC EE 80            [ 7] 9175 	xor	a, #0x80
-    00003CCE                       9176 00412$:
-    00003CCE F2rD7r3C         [10] 9177 	jp	P, 00196$
-    00003CD1 11 05 00         [10] 9178 	ld	de, #0x0005
-    00003CD4 C3rDAr3C         [10] 9179 	jp	00197$
-    00003CD7                       9180 00196$:
-    00003CD7 11 01 00         [10] 9181 	ld	de, #0x0001
-    00003CDA                       9182 00197$:
-    00003CDA 7B               [ 4] 9183 	ld	a, e
-    00003CDB 02               [ 7] 9184 	ld	(bc), a
-    00003CDC                       9185 00162$:
-                                   9186 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1497: g_Players[i].Status = PLAYER_STATUS_NONE; // Walking animation
-    00003CDC DD 6E E2         [19] 9187 	ld	l, -30 (ix)
-    00003CDF DD 66 E3         [19] 9188 	ld	h, -29 (ix)
-    00003CE2 11 12 00         [10] 9189 	ld	de, #0x0012
-    00003CE5 19               [11] 9190 	add	hl, de
-    00003CE6 AF               [ 4] 9191 	xor	a, a
-    00003CE7 77               [ 7] 9192 	ld	(hl), a
-    00003CE8 23               [ 6] 9193 	inc	hl
-    00003CE9 77               [ 7] 9194 	ld	(hl), a
-    00003CEA                       9195 00166$:
-                                   9196 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1401: for(u8 i=0; i<15; i++) { // Loop 0 to 14 (Includes Referee)
-    00003CEA DD 34 FF         [23] 9197 	inc	-1 (ix)
-    00003CED C3r22r36         [10] 9198 	jp	00181$
-    00003CF0                       9199 00167$:
-                                   9200 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1501: Trampoline_VOID(3,UpdateSpritesPositions);
-    00003CF0 11r00r00         [10] 9201 	ld	de, #_UpdateSpritesPositions
-    00003CF3 3E 03            [ 7] 9202 	ld	a, #0x03
-    00003CF5 CDr00r00         [17] 9203 	call	_Trampoline_VOID
-                                   9204 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1503: if (losersOnField == 0) {
-    00003CF8 DD 7E FE         [19] 9205 	ld	a, -2 (ix)
-    00003CFB B7               [ 4] 9206 	or	a, a
-    00003CFC 20 20            [12] 9207 	jr	NZ, 00171$
-                                   9208 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1504: extraTime++;
-    00003CFE DD 34 FA         [23] 9209 	inc	-6 (ix)
-    00003D01 20 03            [12] 9210 	jr	NZ, 00413$
-    00003D03 DD 34 FB         [23] 9211 	inc	-5 (ix)
-    00003D06                       9212 00413$:
-                                   9213 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1505: if (extraTime > 120) break; // 2 seconds after last exit
-    00003D06 DD 7E FA         [19] 9214 	ld	a, -6 (ix)
-    00003D09 DD 77 FE         [19] 9215 	ld	-2 (ix), a
-    00003D0C DD 7E FB         [19] 9216 	ld	a, -5 (ix)
-    00003D0F DD 77 FF         [19] 9217 	ld	-1 (ix), a
-    00003D12 3E 78            [ 7] 9218 	ld	a, #0x78
-    00003D14 DD BE FE         [19] 9219 	cp	a, -2 (ix)
-    00003D17 3E 00            [ 7] 9220 	ld	a, #0x00
-    00003D19 DD 9E FF         [19] 9221 	sbc	a, -1 (ix)
-    00003D1C 38 19            [12] 9222 	jr	C, 00176$
-    00003D1E                       9223 00171$:
-                                   9224 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1509: if (timer > 1200) break;
-    00003D1E DD 7E FC         [19] 9225 	ld	a, -4 (ix)
-    00003D21 DD 77 FE         [19] 9226 	ld	-2 (ix), a
-    00003D24 DD 7E FD         [19] 9227 	ld	a, -3 (ix)
-    00003D27 DD 77 FF         [19] 9228 	ld	-1 (ix), a
-    00003D2A 3E B0            [ 7] 9229 	ld	a, #0xb0
-    00003D2C DD BE FE         [19] 9230 	cp	a, -2 (ix)
-    00003D2F 3E 04            [ 7] 9231 	ld	a, #0x04
-    00003D31 DD 9E FF         [19] 9232 	sbc	a, -1 (ix)
-    00003D34 D2r03r36         [10] 9233 	jp	NC, 00175$
-    00003D37                       9234 00176$:
-                                   9235 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1512: Trampoline_VOID(4,ShowMenu);
-    00003D37 11r00r00         [10] 9236 	ld	de, #_ShowMenu
-    00003D3A 3E 04            [ 7] 9237 	ld	a, #0x04
-    00003D3C CDr00r00         [17] 9238 	call	_Trampoline_VOID
-                                   9239 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1513: }
-    00003D3F DD F9            [10] 9240 	ld	sp, ix
-    00003D41 DD E1            [14] 9241 	pop	ix
-    00003D43 C9               [10] 9242 	ret
-                                   9243 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1516: u16 GetOffsideLineY(u8 attackingTeamId) {
-                                   9244 ;	---------------------------------
-                                   9245 ; Function GetOffsideLineY
-                                   9246 ; ---------------------------------
-    00003D44                       9247 _GetOffsideLineY::
-    00003D44 DD E5            [15] 9248 	push	ix
-    00003D46 DD 21 00 00      [14] 9249 	ld	ix,#0
-    00003D4A DD 39            [15] 9250 	add	ix,sp
-    00003D4C 21 FB FF         [10] 9251 	ld	hl, #-5
-    00003D4F 39               [11] 9252 	add	hl, sp
-    00003D50 F9               [ 6] 9253 	ld	sp, hl
-    00003D51 4F               [ 4] 9254 	ld	c, a
-                                   9255 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1517: u8 defendingTeamId = (attackingTeamId == TEAM_1) ? TEAM_2 : TEAM_1;
-    00003D52 0D               [ 4] 9256 	dec	c
-    00003D53 3E 01            [ 7] 9257 	ld	a, #0x01
-    00003D55 28 01            [12] 9258 	jr	Z, 00199$
-    00003D57 AF               [ 4] 9259 	xor	a, a
-    00003D58                       9260 00199$:
-    00003D58 B7               [ 4] 9261 	or	a, a
-    00003D59 28 06            [12] 9262 	jr	Z, 00124$
-    00003D5B 01 02 00         [10] 9263 	ld	bc, #0x0002
-    00003D5E C3r64r3D         [10] 9264 	jp	00125$
-    00003D61                       9265 00124$:
-    00003D61 01 01 00         [10] 9266 	ld	bc, #0x0001
-    00003D64                       9267 00125$:
-    00003D64 DD 71 FB         [19] 9268 	ld	-5 (ix), c
-                                   9269 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1518: bool findMin = (attackingTeamId == TEAM_1);
-                                   9270 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1521: u16 val1 = findMin ? 0xFFFF : 0;
-    00003D67 5F               [ 4] 9271 	ld	e, a
-    00003D68 B7               [ 4] 9272 	or	a, a
-    00003D69 28 06            [12] 9273 	jr	Z, 00126$
-    00003D6B 01 FF FF         [10] 9274 	ld	bc, #0xffff
-    00003D6E C3r74r3D         [10] 9275 	jp	00127$
-    00003D71                       9276 00126$:
-    00003D71 01 00 00         [10] 9277 	ld	bc, #0x0000
-    00003D74                       9278 00127$:
-                                   9279 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1522: u16 val2 = val1;
-    00003D74 DD 71 FC         [19] 9280 	ld	-4 (ix), c
-    00003D77 DD 70 FD         [19] 9281 	ld	-3 (ix), b
-                                   9282 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1524: for(u8 i=0; i<14; i++){
-    00003D7A 16 00            [ 7] 9283 	ld	d, #0x00
-    00003D7C                       9284 00121$:
-    00003D7C 7A               [ 4] 9285 	ld	a, d
-    00003D7D D6 0E            [ 7] 9286 	sub	a, #0x0e
-    00003D7F D2r04r3E         [10] 9287 	jp	NC, 00117$
-                                   9288 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1525: if(g_Players[i].TeamId != defendingTeamId) continue;
-    00003D82 D5               [11] 9289 	push	de
-    00003D83 5A               [ 4] 9290 	ld	e, d
-    00003D84 16 00            [ 7] 9291 	ld	d, #0x00
-    00003D86 6B               [ 4] 9292 	ld	l, e
-    00003D87 62               [ 4] 9293 	ld	h, d
-    00003D88 29               [11] 9294 	add	hl, hl
-    00003D89 29               [11] 9295 	add	hl, hl
-    00003D8A 19               [11] 9296 	add	hl, de
-    00003D8B 29               [11] 9297 	add	hl, hl
-    00003D8C 29               [11] 9298 	add	hl, hl
-    00003D8D 19               [11] 9299 	add	hl, de
-    00003D8E D1               [10] 9300 	pop	de
-    00003D8F 7D               [ 4] 9301 	ld	a, l
-    00003D90 C6r00            [ 7] 9302 	add	a, #<(_g_Players)
-    00003D92 DD 77 FE         [19] 9303 	ld	-2 (ix), a
-    00003D95 7C               [ 4] 9304 	ld	a, h
-    00003D96 CEs00            [ 7] 9305 	adc	a, #>(_g_Players)
-    00003D98 DD 77 FF         [19] 9306 	ld	-1 (ix), a
-    00003D9B DD 6E FE         [19] 9307 	ld	l, -2 (ix)
+    00003C2A 46               [ 7] 9085 	ld	b, (hl)
+    00003C2B 0B               [ 6] 9086 	dec	bc
+    00003C2C DD 6E E2         [19] 9087 	ld	l, -30 (ix)
+    00003C2F DD 66 E3         [19] 9088 	ld	h, -29 (ix)
+    00003C32 71               [ 7] 9089 	ld	(hl), c
+    00003C33 23               [ 6] 9090 	inc	hl
+    00003C34 70               [ 7] 9091 	ld	(hl), b
+    00003C35                       9092 00159$:
+                                   9093 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1491: if (Math_Abs32(dx) > Math_Abs32(dy)) {
+    00003C35 4B               [ 4] 9094 	ld	c, e
+    00003C36 7A               [ 4] 9095 	ld	a, d
+    00003C37 47               [ 4] 9096 	ld	b, a
+    00003C38 07               [ 4] 9097 	rlca
+    00003C39 ED 62            [15] 9098 	sbc	hl, hl
+    00003C3B D5               [11] 9099 	push	de
+    00003C3C 59               [ 4] 9100 	ld	e, c
+    00003C3D 50               [ 4] 9101 	ld	d, b
+    00003C3E CDr00r00         [17] 9102 	call	_Math_Abs32
+    00003C41 DD 73 ED         [19] 9103 	ld	-19 (ix), e
+    00003C44 DD 72 EE         [19] 9104 	ld	-18 (ix), d
+    00003C47 DD 75 EF         [19] 9105 	ld	-17 (ix), l
+    00003C4A DD 74 F0         [19] 9106 	ld	-16 (ix), h
+    00003C4D D1               [10] 9107 	pop	de
+    00003C4E DD 4E F5         [19] 9108 	ld	c, -11 (ix)
+    00003C51 DD 7E F6         [19] 9109 	ld	a, -10 (ix)
+    00003C54 47               [ 4] 9110 	ld	b, a
+    00003C55 07               [ 4] 9111 	rlca
+    00003C56 ED 62            [15] 9112 	sbc	hl, hl
+    00003C58 D5               [11] 9113 	push	de
+    00003C59 59               [ 4] 9114 	ld	e, c
+    00003C5A 50               [ 4] 9115 	ld	d, b
+    00003C5B CDr00r00         [17] 9116 	call	_Math_Abs32
+    00003C5E DD 73 F1         [19] 9117 	ld	-15 (ix), e
+    00003C61 DD 72 F2         [19] 9118 	ld	-14 (ix), d
+    00003C64 DD 75 F3         [19] 9119 	ld	-13 (ix), l
+    00003C67 DD 74 F4         [19] 9120 	ld	-12 (ix), h
+    00003C6A D1               [10] 9121 	pop	de
+                                   9122 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1492: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
+    00003C6B DD 7E E2         [19] 9123 	ld	a, -30 (ix)
+    00003C6E C6 0A            [ 7] 9124 	add	a, #0x0a
+    00003C70 4F               [ 4] 9125 	ld	c, a
+    00003C71 DD 7E E3         [19] 9126 	ld	a, -29 (ix)
+    00003C74 CE 00            [ 7] 9127 	adc	a, #0x00
+    00003C76 47               [ 4] 9128 	ld	b, a
+                                   9129 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1491: if (Math_Abs32(dx) > Math_Abs32(dy)) {
+    00003C77 DD 7E F1         [19] 9130 	ld	a, -15 (ix)
+    00003C7A DD 96 ED         [19] 9131 	sub	a, -19 (ix)
+    00003C7D DD 7E F2         [19] 9132 	ld	a, -14 (ix)
+    00003C80 DD 9E EE         [19] 9133 	sbc	a, -18 (ix)
+    00003C83 DD 7E F3         [19] 9134 	ld	a, -13 (ix)
+    00003C86 DD 9E EF         [19] 9135 	sbc	a, -17 (ix)
+    00003C89 DD 7E F4         [19] 9136 	ld	a, -12 (ix)
+    00003C8C DD 9E F0         [19] 9137 	sbc	a, -16 (ix)
+    00003C8F E2r94r3C         [10] 9138 	jp	PO, 00410$
+    00003C92 EE 80            [ 7] 9139 	xor	a, #0x80
+    00003C94                       9140 00410$:
+    00003C94 F2rB0r3C         [10] 9141 	jp	P, 00161$
+                                   9142 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1492: g_Players[i].Direction = (dx > 0) ? DIRECTION_RIGHT : DIRECTION_LEFT;
+    00003C97 AF               [ 4] 9143 	xor	a, a
+    00003C98 BB               [ 4] 9144 	cp	a, e
+    00003C99 9A               [ 4] 9145 	sbc	a, d
+    00003C9A E2r9Fr3C         [10] 9146 	jp	PO, 00411$
+    00003C9D EE 80            [ 7] 9147 	xor	a, #0x80
+    00003C9F                       9148 00411$:
+    00003C9F F2rA8r3C         [10] 9149 	jp	P, 00194$
+    00003CA2 11 03 00         [10] 9150 	ld	de, #0x0003
+    00003CA5 C3rABr3C         [10] 9151 	jp	00195$
+    00003CA8                       9152 00194$:
+    00003CA8 11 07 00         [10] 9153 	ld	de, #0x0007
+    00003CAB                       9154 00195$:
+    00003CAB 7B               [ 4] 9155 	ld	a, e
+    00003CAC 02               [ 7] 9156 	ld	(bc), a
+    00003CAD C3rCCr3C         [10] 9157 	jp	00162$
+    00003CB0                       9158 00161$:
+                                   9159 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1494: g_Players[i].Direction = (dy > 0) ? DIRECTION_DOWN : DIRECTION_UP;
+    00003CB0 DD 5E F5         [19] 9160 	ld	e, -11 (ix)
+    00003CB3 DD 56 F6         [19] 9161 	ld	d, -10 (ix)
+    00003CB6 AF               [ 4] 9162 	xor	a, a
+    00003CB7 BB               [ 4] 9163 	cp	a, e
+    00003CB8 9A               [ 4] 9164 	sbc	a, d
+    00003CB9 E2rBEr3C         [10] 9165 	jp	PO, 00412$
+    00003CBC EE 80            [ 7] 9166 	xor	a, #0x80
+    00003CBE                       9167 00412$:
+    00003CBE F2rC7r3C         [10] 9168 	jp	P, 00196$
+    00003CC1 11 05 00         [10] 9169 	ld	de, #0x0005
+    00003CC4 C3rCAr3C         [10] 9170 	jp	00197$
+    00003CC7                       9171 00196$:
+    00003CC7 11 01 00         [10] 9172 	ld	de, #0x0001
+    00003CCA                       9173 00197$:
+    00003CCA 7B               [ 4] 9174 	ld	a, e
+    00003CCB 02               [ 7] 9175 	ld	(bc), a
+    00003CCC                       9176 00162$:
+                                   9177 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1497: g_Players[i].Status = PLAYER_STATUS_NONE; // Walking animation
+    00003CCC DD 6E E2         [19] 9178 	ld	l, -30 (ix)
+    00003CCF DD 66 E3         [19] 9179 	ld	h, -29 (ix)
+    00003CD2 11 12 00         [10] 9180 	ld	de, #0x0012
+    00003CD5 19               [11] 9181 	add	hl, de
+    00003CD6 AF               [ 4] 9182 	xor	a, a
+    00003CD7 77               [ 7] 9183 	ld	(hl), a
+    00003CD8 23               [ 6] 9184 	inc	hl
+    00003CD9 77               [ 7] 9185 	ld	(hl), a
+    00003CDA                       9186 00166$:
+                                   9187 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1401: for(u8 i=0; i<15; i++) { // Loop 0 to 14 (Includes Referee)
+    00003CDA DD 34 FF         [23] 9188 	inc	-1 (ix)
+    00003CDD C3r12r36         [10] 9189 	jp	00181$
+    00003CE0                       9190 00167$:
+                                   9191 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1501: Trampoline_VOID(3,UpdateSpritesPositions);
+    00003CE0 11r00r00         [10] 9192 	ld	de, #_UpdateSpritesPositions
+    00003CE3 3E 03            [ 7] 9193 	ld	a, #0x03
+    00003CE5 CDr00r00         [17] 9194 	call	_Trampoline_VOID
+                                   9195 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1503: if (losersOnField == 0) {
+    00003CE8 DD 7E FE         [19] 9196 	ld	a, -2 (ix)
+    00003CEB B7               [ 4] 9197 	or	a, a
+    00003CEC 20 20            [12] 9198 	jr	NZ, 00171$
+                                   9199 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1504: extraTime++;
+    00003CEE DD 34 FA         [23] 9200 	inc	-6 (ix)
+    00003CF1 20 03            [12] 9201 	jr	NZ, 00413$
+    00003CF3 DD 34 FB         [23] 9202 	inc	-5 (ix)
+    00003CF6                       9203 00413$:
+                                   9204 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1505: if (extraTime > 120) break; // 2 seconds after last exit
+    00003CF6 DD 7E FA         [19] 9205 	ld	a, -6 (ix)
+    00003CF9 DD 77 FE         [19] 9206 	ld	-2 (ix), a
+    00003CFC DD 7E FB         [19] 9207 	ld	a, -5 (ix)
+    00003CFF DD 77 FF         [19] 9208 	ld	-1 (ix), a
+    00003D02 3E 78            [ 7] 9209 	ld	a, #0x78
+    00003D04 DD BE FE         [19] 9210 	cp	a, -2 (ix)
+    00003D07 3E 00            [ 7] 9211 	ld	a, #0x00
+    00003D09 DD 9E FF         [19] 9212 	sbc	a, -1 (ix)
+    00003D0C 38 19            [12] 9213 	jr	C, 00176$
+    00003D0E                       9214 00171$:
+                                   9215 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1509: if (timer > 1200) break;
+    00003D0E DD 7E FC         [19] 9216 	ld	a, -4 (ix)
+    00003D11 DD 77 FE         [19] 9217 	ld	-2 (ix), a
+    00003D14 DD 7E FD         [19] 9218 	ld	a, -3 (ix)
+    00003D17 DD 77 FF         [19] 9219 	ld	-1 (ix), a
+    00003D1A 3E B0            [ 7] 9220 	ld	a, #0xb0
+    00003D1C DD BE FE         [19] 9221 	cp	a, -2 (ix)
+    00003D1F 3E 04            [ 7] 9222 	ld	a, #0x04
+    00003D21 DD 9E FF         [19] 9223 	sbc	a, -1 (ix)
+    00003D24 D2rF3r35         [10] 9224 	jp	NC, 00175$
+    00003D27                       9225 00176$:
+                                   9226 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1512: Trampoline_VOID(4,ShowMenu);
+    00003D27 11r00r00         [10] 9227 	ld	de, #_ShowMenu
+    00003D2A 3E 04            [ 7] 9228 	ld	a, #0x04
+    00003D2C CDr00r00         [17] 9229 	call	_Trampoline_VOID
+                                   9230 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1513: }
+    00003D2F DD F9            [10] 9231 	ld	sp, ix
+    00003D31 DD E1            [14] 9232 	pop	ix
+    00003D33 C9               [10] 9233 	ret
+                                   9234 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1516: u16 GetOffsideLineY(u8 attackingTeamId) {
+                                   9235 ;	---------------------------------
+                                   9236 ; Function GetOffsideLineY
+                                   9237 ; ---------------------------------
+    00003D34                       9238 _GetOffsideLineY::
+    00003D34 DD E5            [15] 9239 	push	ix
+    00003D36 DD 21 00 00      [14] 9240 	ld	ix,#0
+    00003D3A DD 39            [15] 9241 	add	ix,sp
+    00003D3C 21 FB FF         [10] 9242 	ld	hl, #-5
+    00003D3F 39               [11] 9243 	add	hl, sp
+    00003D40 F9               [ 6] 9244 	ld	sp, hl
+    00003D41 4F               [ 4] 9245 	ld	c, a
+                                   9246 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1517: u8 defendingTeamId = (attackingTeamId == TEAM_1) ? TEAM_2 : TEAM_1;
+    00003D42 0D               [ 4] 9247 	dec	c
+    00003D43 3E 01            [ 7] 9248 	ld	a, #0x01
+    00003D45 28 01            [12] 9249 	jr	Z, 00199$
+    00003D47 AF               [ 4] 9250 	xor	a, a
+    00003D48                       9251 00199$:
+    00003D48 B7               [ 4] 9252 	or	a, a
+    00003D49 28 06            [12] 9253 	jr	Z, 00124$
+    00003D4B 01 02 00         [10] 9254 	ld	bc, #0x0002
+    00003D4E C3r54r3D         [10] 9255 	jp	00125$
+    00003D51                       9256 00124$:
+    00003D51 01 01 00         [10] 9257 	ld	bc, #0x0001
+    00003D54                       9258 00125$:
+    00003D54 DD 71 FB         [19] 9259 	ld	-5 (ix), c
+                                   9260 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1518: bool findMin = (attackingTeamId == TEAM_1);
+                                   9261 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1521: u16 val1 = findMin ? 0xFFFF : 0;
+    00003D57 5F               [ 4] 9262 	ld	e, a
+    00003D58 B7               [ 4] 9263 	or	a, a
+    00003D59 28 06            [12] 9264 	jr	Z, 00126$
+    00003D5B 01 FF FF         [10] 9265 	ld	bc, #0xffff
+    00003D5E C3r64r3D         [10] 9266 	jp	00127$
+    00003D61                       9267 00126$:
+    00003D61 01 00 00         [10] 9268 	ld	bc, #0x0000
+    00003D64                       9269 00127$:
+                                   9270 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1522: u16 val2 = val1;
+    00003D64 DD 71 FC         [19] 9271 	ld	-4 (ix), c
+    00003D67 DD 70 FD         [19] 9272 	ld	-3 (ix), b
+                                   9273 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1524: for(u8 i=0; i<14; i++){
+    00003D6A 16 00            [ 7] 9274 	ld	d, #0x00
+    00003D6C                       9275 00121$:
+    00003D6C 7A               [ 4] 9276 	ld	a, d
+    00003D6D D6 0E            [ 7] 9277 	sub	a, #0x0e
+    00003D6F D2rF4r3D         [10] 9278 	jp	NC, 00117$
+                                   9279 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1525: if(g_Players[i].TeamId != defendingTeamId) continue;
+    00003D72 D5               [11] 9280 	push	de
+    00003D73 5A               [ 4] 9281 	ld	e, d
+    00003D74 16 00            [ 7] 9282 	ld	d, #0x00
+    00003D76 6B               [ 4] 9283 	ld	l, e
+    00003D77 62               [ 4] 9284 	ld	h, d
+    00003D78 29               [11] 9285 	add	hl, hl
+    00003D79 29               [11] 9286 	add	hl, hl
+    00003D7A 19               [11] 9287 	add	hl, de
+    00003D7B 29               [11] 9288 	add	hl, hl
+    00003D7C 29               [11] 9289 	add	hl, hl
+    00003D7D 19               [11] 9290 	add	hl, de
+    00003D7E D1               [10] 9291 	pop	de
+    00003D7F 7D               [ 4] 9292 	ld	a, l
+    00003D80 C6r00            [ 7] 9293 	add	a, #<(_g_Players)
+    00003D82 DD 77 FE         [19] 9294 	ld	-2 (ix), a
+    00003D85 7C               [ 4] 9295 	ld	a, h
+    00003D86 CEs00            [ 7] 9296 	adc	a, #>(_g_Players)
+    00003D88 DD 77 FF         [19] 9297 	ld	-1 (ix), a
+    00003D8B DD 6E FE         [19] 9298 	ld	l, -2 (ix)
+                                   9299 ;	spillPairReg hl
+                                   9300 ;	spillPairReg hl
+    00003D8E DD 66 FF         [19] 9301 	ld	h, -1 (ix)
+                                   9302 ;	spillPairReg hl
+                                   9303 ;	spillPairReg hl
+    00003D91 C5               [11] 9304 	push	bc
+    00003D92 01 09 00         [10] 9305 	ld	bc, #0x0009
+    00003D95 09               [11] 9306 	add	hl, bc
+    00003D96 C1               [10] 9307 	pop	bc
                                    9308 ;	spillPairReg hl
-                                   9309 ;	spillPairReg hl
-    00003D9E DD 66 FF         [19] 9310 	ld	h, -1 (ix)
-                                   9311 ;	spillPairReg hl
-                                   9312 ;	spillPairReg hl
-    00003DA1 C5               [11] 9313 	push	bc
-    00003DA2 01 09 00         [10] 9314 	ld	bc, #0x0009
-    00003DA5 09               [11] 9315 	add	hl, bc
-    00003DA6 C1               [10] 9316 	pop	bc
-                                   9317 ;	spillPairReg hl
-    00003DA7 DD 7E FB         [19] 9318 	ld	a,-5 (ix)
-    00003DAA 96               [ 7] 9319 	sub	a,(hl)
-    00003DAB 20 53            [12] 9320 	jr	NZ, 00116$
-                                   9321 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1526: u16 y = g_Players[i].Y;
-    00003DAD DD 6E FE         [19] 9322 	ld	l, -2 (ix)
-    00003DB0 DD 66 FF         [19] 9323 	ld	h, -1 (ix)
-    00003DB3 7E               [ 7] 9324 	ld	a, (hl)
-    00003DB4 23               [ 6] 9325 	inc	hl
-    00003DB5 66               [ 7] 9326 	ld	h, (hl)
-                                   9327 ;	spillPairReg hl
-    00003DB6 6F               [ 4] 9328 	ld	l, a
-                                   9329 ;	spillPairReg hl
-                                   9330 ;	spillPairReg hl
-                                   9331 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1528: if (findMin) {
-    00003DB7 7B               [ 4] 9332 	ld	a, e
-    00003DB8 B7               [ 4] 9333 	or	a, a
-    00003DB9 28 24            [12] 9334 	jr	Z, 00114$
-                                   9335 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1529: if (y < val1) { val2 = val1; val1 = y; }
-    00003DBB 7D               [ 4] 9336 	ld	a, l
-    00003DBC DD 96 FC         [19] 9337 	sub	a, -4 (ix)
-    00003DBF 7C               [ 4] 9338 	ld	a, h
-    00003DC0 DD 9E FD         [19] 9339 	sbc	a, -3 (ix)
-    00003DC3 30 0F            [12] 9340 	jr	NC, 00106$
-    00003DC5 DD 4E FC         [19] 9341 	ld	c, -4 (ix)
-    00003DC8 DD 46 FD         [19] 9342 	ld	b, -3 (ix)
-    00003DCB DD 75 FC         [19] 9343 	ld	-4 (ix), l
-    00003DCE DD 74 FD         [19] 9344 	ld	-3 (ix), h
-    00003DD1 C3r00r3E         [10] 9345 	jp	00116$
-    00003DD4                       9346 00106$:
-                                   9347 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1530: else if (y < val2) { val2 = y; }
-    00003DD4 7D               [ 4] 9348 	ld	a, l
-    00003DD5 91               [ 4] 9349 	sub	a, c
-    00003DD6 7C               [ 4] 9350 	ld	a, h
-    00003DD7 98               [ 4] 9351 	sbc	a, b
-    00003DD8 30 26            [12] 9352 	jr	NC, 00116$
-    00003DDA 4D               [ 4] 9353 	ld	c, l
-    00003DDB 44               [ 4] 9354 	ld	b, h
-    00003DDC C3r00r3E         [10] 9355 	jp	00116$
-    00003DDF                       9356 00114$:
-                                   9357 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1532: if (y > val1) { val2 = val1; val1 = y; }
-    00003DDF DD 7E FC         [19] 9358 	ld	a, -4 (ix)
-    00003DE2 95               [ 4] 9359 	sub	a, l
-    00003DE3 DD 7E FD         [19] 9360 	ld	a, -3 (ix)
-    00003DE6 9C               [ 4] 9361 	sbc	a, h
-    00003DE7 30 0F            [12] 9362 	jr	NC, 00111$
-    00003DE9 DD 4E FC         [19] 9363 	ld	c, -4 (ix)
-    00003DEC DD 46 FD         [19] 9364 	ld	b, -3 (ix)
-    00003DEF DD 75 FC         [19] 9365 	ld	-4 (ix), l
-    00003DF2 DD 74 FD         [19] 9366 	ld	-3 (ix), h
-    00003DF5 C3r00r3E         [10] 9367 	jp	00116$
-    00003DF8                       9368 00111$:
-                                   9369 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1533: else if (y > val2) { val2 = y; }
-    00003DF8 79               [ 4] 9370 	ld	a, c
-    00003DF9 95               [ 4] 9371 	sub	a, l
-    00003DFA 78               [ 4] 9372 	ld	a, b
-    00003DFB 9C               [ 4] 9373 	sbc	a, h
-    00003DFC 30 02            [12] 9374 	jr	NC, 00116$
-    00003DFE 4D               [ 4] 9375 	ld	c, l
-    00003DFF 44               [ 4] 9376 	ld	b, h
-    00003E00                       9377 00116$:
-                                   9378 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1524: for(u8 i=0; i<14; i++){
-    00003E00 14               [ 4] 9379 	inc	d
-    00003E01 C3r7Cr3D         [10] 9380 	jp	00121$
-    00003E04                       9381 00117$:
-                                   9382 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1537: if (findMin) return (val2 == 0xFFFF) ? FIELD_BOUND_Y_TOP : val2;
-    00003E04 7B               [ 4] 9383 	ld	a, e
-    00003E05 B7               [ 4] 9384 	or	a, a
-    00003E06 28 0F            [12] 9385 	jr	Z, 00119$
-    00003E08 59               [ 4] 9386 	ld	e, c
-    00003E09 50               [ 4] 9387 	ld	d, b
-    00003E0A 7B               [ 4] 9388 	ld	a, e
-    00003E0B A2               [ 4] 9389 	and	a, d
-    00003E0C 3C               [ 4] 9390 	inc	a
-    00003E0D 20 03            [12] 9391 	jr	NZ, 00128$
-    00003E0F 01 32 00         [10] 9392 	ld	bc, #0x0032
-    00003E12                       9393 00128$:
-    00003E12 59               [ 4] 9394 	ld	e, c
-    00003E13 50               [ 4] 9395 	ld	d, b
-    00003E14 C3r20r3E         [10] 9396 	jp	00122$
-    00003E17                       9397 00119$:
-                                   9398 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1538: return (val2 == 0) ? FIELD_BOUND_Y_BOTTOM : val2;
-    00003E17 78               [ 4] 9399 	ld	a, b
-    00003E18 B1               [ 4] 9400 	or	a, c
-    00003E19 20 03            [12] 9401 	jr	NZ, 00130$
-    00003E1B 01 AE 01         [10] 9402 	ld	bc, #0x01ae
-    00003E1E                       9403 00130$:
-    00003E1E 59               [ 4] 9404 	ld	e, c
-    00003E1F 50               [ 4] 9405 	ld	d, b
-    00003E20                       9406 00122$:
-                                   9407 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1539: }
-    00003E20 DD F9            [10] 9408 	ld	sp, ix
-    00003E22 DD E1            [14] 9409 	pop	ix
-    00003E24 C9               [10] 9410 	ret
-                                   9411 	.area _SEG5
-                                   9412 	.area _INITIALIZER
-                                   9413 	.area _CABS (ABS)
+    00003D97 DD 7E FB         [19] 9309 	ld	a,-5 (ix)
+    00003D9A 96               [ 7] 9310 	sub	a,(hl)
+    00003D9B 20 53            [12] 9311 	jr	NZ, 00116$
+                                   9312 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1526: u16 y = g_Players[i].Y;
+    00003D9D DD 6E FE         [19] 9313 	ld	l, -2 (ix)
+    00003DA0 DD 66 FF         [19] 9314 	ld	h, -1 (ix)
+    00003DA3 7E               [ 7] 9315 	ld	a, (hl)
+    00003DA4 23               [ 6] 9316 	inc	hl
+    00003DA5 66               [ 7] 9317 	ld	h, (hl)
+                                   9318 ;	spillPairReg hl
+    00003DA6 6F               [ 4] 9319 	ld	l, a
+                                   9320 ;	spillPairReg hl
+                                   9321 ;	spillPairReg hl
+                                   9322 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1528: if (findMin) {
+    00003DA7 7B               [ 4] 9323 	ld	a, e
+    00003DA8 B7               [ 4] 9324 	or	a, a
+    00003DA9 28 24            [12] 9325 	jr	Z, 00114$
+                                   9326 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1529: if (y < val1) { val2 = val1; val1 = y; }
+    00003DAB 7D               [ 4] 9327 	ld	a, l
+    00003DAC DD 96 FC         [19] 9328 	sub	a, -4 (ix)
+    00003DAF 7C               [ 4] 9329 	ld	a, h
+    00003DB0 DD 9E FD         [19] 9330 	sbc	a, -3 (ix)
+    00003DB3 30 0F            [12] 9331 	jr	NC, 00106$
+    00003DB5 DD 4E FC         [19] 9332 	ld	c, -4 (ix)
+    00003DB8 DD 46 FD         [19] 9333 	ld	b, -3 (ix)
+    00003DBB DD 75 FC         [19] 9334 	ld	-4 (ix), l
+    00003DBE DD 74 FD         [19] 9335 	ld	-3 (ix), h
+    00003DC1 C3rF0r3D         [10] 9336 	jp	00116$
+    00003DC4                       9337 00106$:
+                                   9338 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1530: else if (y < val2) { val2 = y; }
+    00003DC4 7D               [ 4] 9339 	ld	a, l
+    00003DC5 91               [ 4] 9340 	sub	a, c
+    00003DC6 7C               [ 4] 9341 	ld	a, h
+    00003DC7 98               [ 4] 9342 	sbc	a, b
+    00003DC8 30 26            [12] 9343 	jr	NC, 00116$
+    00003DCA 4D               [ 4] 9344 	ld	c, l
+    00003DCB 44               [ 4] 9345 	ld	b, h
+    00003DCC C3rF0r3D         [10] 9346 	jp	00116$
+    00003DCF                       9347 00114$:
+                                   9348 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1532: if (y > val1) { val2 = val1; val1 = y; }
+    00003DCF DD 7E FC         [19] 9349 	ld	a, -4 (ix)
+    00003DD2 95               [ 4] 9350 	sub	a, l
+    00003DD3 DD 7E FD         [19] 9351 	ld	a, -3 (ix)
+    00003DD6 9C               [ 4] 9352 	sbc	a, h
+    00003DD7 30 0F            [12] 9353 	jr	NC, 00111$
+    00003DD9 DD 4E FC         [19] 9354 	ld	c, -4 (ix)
+    00003DDC DD 46 FD         [19] 9355 	ld	b, -3 (ix)
+    00003DDF DD 75 FC         [19] 9356 	ld	-4 (ix), l
+    00003DE2 DD 74 FD         [19] 9357 	ld	-3 (ix), h
+    00003DE5 C3rF0r3D         [10] 9358 	jp	00116$
+    00003DE8                       9359 00111$:
+                                   9360 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1533: else if (y > val2) { val2 = y; }
+    00003DE8 79               [ 4] 9361 	ld	a, c
+    00003DE9 95               [ 4] 9362 	sub	a, l
+    00003DEA 78               [ 4] 9363 	ld	a, b
+    00003DEB 9C               [ 4] 9364 	sbc	a, h
+    00003DEC 30 02            [12] 9365 	jr	NC, 00116$
+    00003DEE 4D               [ 4] 9366 	ld	c, l
+    00003DEF 44               [ 4] 9367 	ld	b, h
+    00003DF0                       9368 00116$:
+                                   9369 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1524: for(u8 i=0; i<14; i++){
+    00003DF0 14               [ 4] 9370 	inc	d
+    00003DF1 C3r6Cr3D         [10] 9371 	jp	00121$
+    00003DF4                       9372 00117$:
+                                   9373 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1537: if (findMin) return (val2 == 0xFFFF) ? FIELD_BOUND_Y_TOP : val2;
+    00003DF4 7B               [ 4] 9374 	ld	a, e
+    00003DF5 B7               [ 4] 9375 	or	a, a
+    00003DF6 28 0F            [12] 9376 	jr	Z, 00119$
+    00003DF8 59               [ 4] 9377 	ld	e, c
+    00003DF9 50               [ 4] 9378 	ld	d, b
+    00003DFA 7B               [ 4] 9379 	ld	a, e
+    00003DFB A2               [ 4] 9380 	and	a, d
+    00003DFC 3C               [ 4] 9381 	inc	a
+    00003DFD 20 03            [12] 9382 	jr	NZ, 00128$
+    00003DFF 01 32 00         [10] 9383 	ld	bc, #0x0032
+    00003E02                       9384 00128$:
+    00003E02 59               [ 4] 9385 	ld	e, c
+    00003E03 50               [ 4] 9386 	ld	d, b
+    00003E04 C3r10r3E         [10] 9387 	jp	00122$
+    00003E07                       9388 00119$:
+                                   9389 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1538: return (val2 == 0) ? FIELD_BOUND_Y_BOTTOM : val2;
+    00003E07 78               [ 4] 9390 	ld	a, b
+    00003E08 B1               [ 4] 9391 	or	a, c
+    00003E09 20 03            [12] 9392 	jr	NZ, 00130$
+    00003E0B 01 AE 01         [10] 9393 	ld	bc, #0x01ae
+    00003E0E                       9394 00130$:
+    00003E0E 59               [ 4] 9395 	ld	e, c
+    00003E0F 50               [ 4] 9396 	ld	d, b
+    00003E10                       9397 00122$:
+                                   9398 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:1539: }
+    00003E10 DD F9            [10] 9399 	ld	sp, ix
+    00003E12 DD E1            [14] 9400 	pop	ix
+    00003E14 C9               [10] 9401 	ret
+                                   9402 	.area _SEG5
+                                   9403 	.area _INITIALIZER
+                                   9404 	.area _CABS (ABS)

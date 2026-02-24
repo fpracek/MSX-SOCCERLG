@@ -13,7 +13,7 @@
 	.globl _DEBUG_ASSERT
 	.globl _DEBUG_LOG
 	.globl _DEBUG_LOGNUM
-	.globl _DEBUG_PRINT
+	.globl _//DEBUG_PRINT
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
@@ -80,11 +80,11 @@ _DEBUG_ASSERT::
 ; Function DEBUG_LOG
 ; ---------------------------------
 _DEBUG_LOG::
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:90: DEBUG_PRINT("%s", msg);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:90: //DEBUG_PRINT("%s", msg);
 	ld	bc, #___str_0+0
 	push	hl
 	push	bc
-	call	_DEBUG_PRINT
+	call	_//DEBUG_PRINT
 	pop	af
 	pop	af
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:96: }
@@ -100,14 +100,14 @@ _DEBUG_LOGNUM::
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:103: DEBUG_PRINT("%s:%d", msg, num);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:103: //DEBUG_PRINT("%s:%d", msg, num);
 	ld	e, 4 (ix)
 	ld	d, #0x00
 	ld	bc, #___str_1+0
 	push	de
 	push	hl
 	push	bc
-	call	_DEBUG_PRINT
+	call	_//DEBUG_PRINT
 	ld	hl, #6
 	add	hl, sp
 	ld	sp, hl
@@ -119,11 +119,11 @@ _DEBUG_LOGNUM::
 ___str_1:
 	.ascii "%s:%d"
 	.db 0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:114: void DEBUG_PRINT(const c8* format, ...)
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:114: void //DEBUG_PRINT(const c8* format, ...)
 ;	---------------------------------
-; Function DEBUG_PRINT
+; Function //DEBUG_PRINT
 ; ---------------------------------
-_DEBUG_PRINT::
+_//DEBUG_PRINT::
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:118: va_start(args, format);
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:119: u16 val = ((u16)args - sizeof(format));
 	ld	hl,#0x2

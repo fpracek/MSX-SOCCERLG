@@ -306,7 +306,7 @@ void TickTeamJoystick(u8 direction){
         g_MatchStatus == MATCH_BEFORE_OFFSIDE) {
 		return;
 	}
-
+	//DEBUG_PRINT("BEFORE --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 	u8 playerId=NO_VALUE;
 	if(teamId==TEAM_1){
 		if(g_Team1ActivePlayer==NO_VALUE){
@@ -395,7 +395,7 @@ void TickTeamJoystick(u8 direction){
 	
 	// Prevent accidental double-trigger (Steal -> Pass)
 	if (g_ActionCooldown > 0) frameTriggerPressed = false;
-
+	//DEBUG_PRINT("BEFORE 2 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
     // AUTO-POSSESSION ON TRIGGER (For Loose Balls)
     if (frameTriggerPressed && g_Ball.PossessionPlayerId == NO_VALUE) {
         i16 dx = (i16)g_Players[playerId].X - (i16)g_Ball.X;
@@ -404,7 +404,7 @@ void TickTeamJoystick(u8 direction){
              Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
         }
     }
-
+	//DEBUG_PRINT("BEFORE 3 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 	if(g_Ball.PossessionPlayerId==playerId){
 		
 		// If recovering from tackle/action, do not update movement/animation
@@ -472,7 +472,7 @@ void TickTeamJoystick(u8 direction){
 				}
                 } // Close cooldown check else
 			}
-	
+			//DEBUG_PRINT("BEFORE 4 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 			// 2. PASS LOGIC
 			// If not shooting, always try to pass if Trigger is pressed.
 			
@@ -506,12 +506,16 @@ void TickTeamJoystick(u8 direction){
 		if(g_Ball.KickMoveState != 0){
 			moveDir = g_Players[playerId].Direction;
 		}
-
+		//DEBUG_PRINT("BEFORE 5 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		if(moveDir==DIRECTION_NONE){
 			g_Players[playerId].Status=PLAYER_STATUS_POSITIONED;
+			//DEBUG_PRINT("BEFORE 5a --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 			Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
+			//DEBUG_PRINT("BEFORE 5b --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 			if(g_Players[playerId].PreviousDirection!=DIRECTION_NONE){
-				g_Players[playerId].PatternId=GetNoMovingPlayerPatternId(g_Players[playerId].PreviousDirection);
+				//DEBUG_PRINT("BEFORE 5c --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
+				g_Players[playerId].PatternId=Trampoline_U8_P1(2,GetNoMovingPlayerPatternId,g_Players[playerId].PreviousDirection);
+				//DEBUG_PRINT("BEFORE 5d --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 			}
 			g_Ball.KickMoveState=0;
 		}
@@ -554,52 +558,72 @@ void TickTeamJoystick(u8 direction){
 			u8 distX = BallBaseDistX[moveDir] + ((moveDir==DIRECTION_UP || moveDir==DIRECTION_DOWN) ? 0 : (moveDir == DIRECTION_LEFT || moveDir == DIRECTION_RIGHT ? currentOffset : currentOffsetDiag));
 			u8 distY = BallBaseDistY[moveDir] + ((moveDir==DIRECTION_LEFT || moveDir==DIRECTION_RIGHT) ? 0 : (moveDir == DIRECTION_UP || moveDir == DIRECTION_DOWN ? currentOffset : currentOffsetDiag));
 
+            // 1. Move Player
 			switch(moveDir){
 				case DIRECTION_UP:
 					g_Players[playerId].Y -= 2;
-					g_Ball.Y = g_Players[playerId].Y - distY + BallAlignCorrectY[moveDir];
-					g_Ball.X = g_Players[playerId].X + BallAlignCorrectX[moveDir];
 					break;
 				case DIRECTION_DOWN:
 					g_Players[playerId].Y += 2;
-					g_Ball.Y = g_Players[playerId].Y + distY + BallAlignCorrectY[moveDir]+5;
-					g_Ball.X = g_Players[playerId].X + BallAlignCorrectX[moveDir];
 					break;
 				case DIRECTION_LEFT:
 					g_Players[playerId].X -= 2;
-					g_Ball.X = g_Players[playerId].X - distX + BallAlignCorrectX[moveDir];
-					g_Ball.Y = g_Players[playerId].Y + BallAlignCorrectY[moveDir]-4;
 					break;
 				case DIRECTION_RIGHT:
 					g_Players[playerId].X += 2;
-					g_Ball.X = g_Players[playerId].X + distX + BallAlignCorrectX[moveDir];
-					g_Ball.Y = g_Players[playerId].Y + BallAlignCorrectY[moveDir]-4;
 					break;
 				case DIRECTION_UP_RIGHT:
 					g_Players[playerId].Y -= diagStep;
 					g_Players[playerId].X += diagStep;
-					g_Ball.Y = g_Players[playerId].Y - distY + BallAlignCorrectY[moveDir];
-					g_Ball.X = g_Players[playerId].X + distX + BallAlignCorrectX[moveDir];
 					break;
 				case DIRECTION_UP_LEFT:
 					g_Players[playerId].Y -= diagStep;
 					g_Players[playerId].X -= diagStep;
-					g_Ball.Y = g_Players[playerId].Y - distY + BallAlignCorrectY[moveDir];
-					g_Ball.X = g_Players[playerId].X - distX + BallAlignCorrectX[moveDir];
 					break;
 				case DIRECTION_DOWN_RIGHT:
 					g_Players[playerId].Y += diagStep;
 					g_Players[playerId].X += diagStep;
-					g_Ball.Y = g_Players[playerId].Y + distY + BallAlignCorrectY[moveDir];
-					g_Ball.X = g_Players[playerId].X + distX + BallAlignCorrectX[moveDir];
 					break;
 				case DIRECTION_DOWN_LEFT:
 					g_Players[playerId].Y += diagStep;
 					g_Players[playerId].X -= diagStep;
-					g_Ball.Y = g_Players[playerId].Y + distY + BallAlignCorrectY[moveDir];
-					g_Ball.X = g_Players[playerId].X - distX + BallAlignCorrectX[moveDir];
 					break;
 			}
+            //DEBUG_PRINT("BEFORE 6 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
+            // 2. Clamp Player Position (Fixes OOB Y=480 bug)
+            if(g_Players[playerId].Y < FIELD_BOUND_Y_TOP) g_Players[playerId].Y = FIELD_BOUND_Y_TOP;
+            if(g_Players[playerId].Y > FIELD_BOUND_Y_BOTTOM) g_Players[playerId].Y = FIELD_BOUND_Y_BOTTOM;
+            if(g_Players[playerId].X < FIELD_BOUND_X_LEFT) g_Players[playerId].X = FIELD_BOUND_X_LEFT;
+            if(g_Players[playerId].X > FIELD_BOUND_X_RIGHT) g_Players[playerId].X = FIELD_BOUND_X_RIGHT;
+
+            // 3. Update Ball Position based on Clamped Player
+            // Re-apply offsets logic
+            if (moveDir == DIRECTION_UP) {
+                g_Ball.Y = g_Players[playerId].Y - distY + BallAlignCorrectY[moveDir];
+                g_Ball.X = g_Players[playerId].X + BallAlignCorrectX[moveDir];
+            } else if (moveDir == DIRECTION_DOWN) {
+                g_Ball.Y = g_Players[playerId].Y + distY + BallAlignCorrectY[moveDir] + 5;
+                g_Ball.X = g_Players[playerId].X + BallAlignCorrectX[moveDir];
+            } else if (moveDir == DIRECTION_LEFT) {
+                g_Ball.X = g_Players[playerId].X - distX + BallAlignCorrectX[moveDir];
+                g_Ball.Y = g_Players[playerId].Y + BallAlignCorrectY[moveDir] - 4;
+            } else if (moveDir == DIRECTION_RIGHT) {
+                g_Ball.X = g_Players[playerId].X + distX + BallAlignCorrectX[moveDir];
+                g_Ball.Y = g_Players[playerId].Y + BallAlignCorrectY[moveDir] - 4;
+            } else if (moveDir == DIRECTION_UP_RIGHT) {
+                g_Ball.Y = g_Players[playerId].Y - distY + BallAlignCorrectY[moveDir];
+                g_Ball.X = g_Players[playerId].X + distX + BallAlignCorrectX[moveDir];
+            } else if (moveDir == DIRECTION_UP_LEFT) {
+                g_Ball.Y = g_Players[playerId].Y - distY + BallAlignCorrectY[moveDir];
+                g_Ball.X = g_Players[playerId].X - distX + BallAlignCorrectX[moveDir];
+            } else if (moveDir == DIRECTION_DOWN_RIGHT) {
+                g_Ball.Y = g_Players[playerId].Y + distY + BallAlignCorrectY[moveDir];
+                g_Ball.X = g_Players[playerId].X + distX + BallAlignCorrectX[moveDir];
+            } else if (moveDir == DIRECTION_DOWN_LEFT) {
+                g_Ball.Y = g_Players[playerId].Y + distY + BallAlignCorrectY[moveDir];
+                g_Ball.X = g_Players[playerId].X - distX + BallAlignCorrectX[moveDir];
+            }
+
 			g_Players[playerId].TargetY=g_Players[playerId].Y;
 			g_Players[playerId].TargetX=g_Players[playerId].X;
 			g_Players[playerId].Status=PLAYER_STATUS_HAS_BALL; 
@@ -618,6 +642,7 @@ void TickTeamJoystick(u8 direction){
 		}
 	}
 	else{
+		//DEBUG_PRINT("BEFORE 7 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		// 2. DEFENSE ACTION: TACKLE / STEAL
 		// If I don't have the ball, but I'm close to it (or the opponent who has it)
 		if (frameTriggerPressed) {
@@ -664,7 +689,7 @@ void TickTeamJoystick(u8 direction){
 		if((g_FrameCounter % 3)!=0){ 
 			return;
 		}
-
+		//DEBUG_PRINT("BEFORE 8 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		static const i8 k_MoveDX[] = { 0, 0, 2, 2, 2, 0, -2, -2, -2 };
 		static const i8 k_MoveDY[] = { 0, -2, -2, 0, 2, 2, 2, 0, -2 };
 
@@ -689,15 +714,16 @@ void TickTeamJoystick(u8 direction){
 		else{
 			g_Players[playerId].Status=PLAYER_STATUS_NONE;
 		}
-		
+		//DEBUG_PRINT("BEFORE 9 --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 		g_Players[playerId].Direction=direction;
 		g_Players[playerId].PreviousDirection=g_Players[playerId].Direction;
 	}
-
+	//DEBUG_PRINT("AFTER --> X:%i - Y:%i\n",g_Ball.X,g_Ball.Y);
 	
 	
 }
 void CornerKick(u8 teamId){
+	//DEBUG_PRINT("CORNER Y:%i\n",g_Ball.Y);
 	// Placeholder for Corner Kick Logic
 	V9990_PrintLayerAStringAtPos(10,12,"CORNER KICK");
     PlayPCM(PCM_CORNERKICK);
