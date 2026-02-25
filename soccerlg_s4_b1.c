@@ -461,6 +461,43 @@ void GameStart(){
     V9_SetInterrupt(V9_INT_VBLANK);
 	PlayVGM(VGM_PUBLIC_PRESENTATION);
 }
+// Get no moving plaer pattern id +++
+u8 GetNoMovingPlayerPatternId(u8 direction){
+	u8 patternId=PLAYER_POSE_FRONT_PLAYING; // Default fallback
+	switch (direction){
+		case DIRECTION_DOWN:
+			patternId=PLAYER_POSE_FRONT_PLAYING;
+			break;
+		case DIRECTION_UP:
+			patternId=PLAYER_POSE_BACK_PLAYING;
+			break;
+		case DIRECTION_LEFT:
+			patternId=PLAYER_POSE_LEFT;
+			break;
+		case DIRECTION_RIGHT:
+			patternId=PLAYER_POSE_RIGHT;
+			break;
+		case DIRECTION_UP_LEFT:
+			patternId=PLAYER_POSE_MOVE_UP_LEFT_2;
+			break;
+		case DIRECTION_UP_RIGHT:
+			patternId=PLAYER_POSE_MOVE_UP_RIGHT_1;
+			break;
+		case DIRECTION_DOWN_LEFT:
+			patternId=PLAYER_POSE_MOVE_DOWN_LEFT_1;
+			break;
+		case DIRECTION_DOWN_RIGHT:
+			patternId=PLAYER_POSE_MOVE_DOWN_RIGHT_2;
+			break;
+        case DIRECTION_NONE:
+            // Fallback for NONE - assume facing front or use existing pose if possible, 
+            // but here we return a safe pattern (Front)
+            patternId=PLAYER_POSE_FRONT_PLAYING;
+            break;
+	}
+	return patternId;
+}
+// +++ Shot +++
 void PerformShot(u16 targetX, u16 targetY) {
     u8 fromId = g_Ball.PossessionPlayerId;
     if (fromId == NO_VALUE) return;
@@ -815,7 +852,7 @@ void GoalKick(u8 teamId){
 void BallThrowIn(u8 teamId){
 	
 	// Placeholder for Throw-in Logic
-	V9990_PrintLayerAStringAtPos(10,18,"THROW IN");
+	V9990_PrintLayerAStringAtPos(13,18,"THROW IN");
 	PlayPCM(PCM_REFEREER);
     PlayPCM(PCM_THROWIN);
 	g_MatchStatus=MATCH_BEFORE_THROW_IN;

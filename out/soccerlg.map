@@ -8,7 +8,7 @@ Area                                    Addr        Size        Decimal Bytes (A
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
      00000000  .__.ABS.                           
-     00000000  _g_SUBRID                          soccerlg_s5_b1
+     00000000  _g_SUBRID                          soccerlg_s6_b1
      00000000  l__BSEG                         
      00000000  l__BSS                          
      00000000  l__CABS                         
@@ -22,7 +22,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      00000000  s__DABS                         
      00000000  s__HEADER                       
      00000000  s__HEADER0                      
-     00000002  _g_STRSRC                          soccerlg_s5_b1
+     00000002  _g_STRSRC                          soccerlg_s6_b1
      00000004  _g_CGTABL                          print
      00000006  _g_VDP_DR                          print
      00000007  _g_VDP_DW                          print
@@ -41,22 +41,22 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001030  l__SEG37                        
      00001060  l__SEG39                        
      000015A5  l__SEG51                        
-     00001B38  l__SEG3                         
+     00001E43  l__SEG6                         
      00002089  l__SEG34                        
-     0000265C  l__CODE                         
+     00002116  l__SEG5                         
+     00002675  l__CODE                         
+     000027CB  l__SEG3                         
      000028A4  l__SEG44                        
      000028F4  l__SEG50                        
-     00002D22  l__SEG4                         
+     00002D7A  l__SEG4                         
+     000032CF  l__SEG2                         
      00003320  l__SEG48                        
      0000359A  l__SEG49                        
      000035D9  l__SEG45                        
      0000376A  l__SEG47                        
      00003C00  l__SEG55                        
      00003DB0  l__SEG46                        
-     00003F52  l__SEG5                         
-     00003F64  l__SEG2                         
      00004000  l__SEG31                        
-     00004000  l__SEG32                        
 ASxxxx Linker V03.00 + NoICE + sdld,  page 2.
 Hexadecimal  [32-Bits]
 
@@ -66,6 +66,7 @@ Area                                    Addr        Size        Decimal Bytes (A
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
+     00004000  l__SEG32                        
      00004000  l__SEG33                        
      00004000  l__SEG35                        
      00004000  l__SEG36                        
@@ -79,25 +80,25 @@ Area                                    Addr        Size        Decimal Bytes (A
      00004000  l__SEG54                        
      00004000  l__SEG56                        
      00004000  s__CODE                         
-     0000665C  s__HOME                         
-     00006851  s__INITIALIZER                  
-     00006851  s__RODATA                       
-     000068A7  s__GSINIT                       
-     000068E8  s__GSFINAL                      
+     00006675  s__HOME                         
+     0000686A  s__INITIALIZER                  
+     0000686A  s__RODATA                       
+     000068C0  s__GSINIT                       
+     00006901  s__GSFINAL                      
      0000C000  s__DATA                         
      0000C23A  s__INITIALIZED                  
      0000C290  s__BSEG                         
      0000C290  s__BSS                          
      0000C290  s__HEAP                         
-     0000F30F  _g_KANJTABLE                       soccerlg_s5_b1
-     0000F323  _g_DISKVE                          soccerlg_s5_b1
-     0000F325  _g_BREAKV                          soccerlg_s5_b1
-     0000F341  _g_RAMAD0                          soccerlg_s5_b1
-     0000F342  _g_RAMAD1                          soccerlg_s5_b1
-     0000F343  _g_RAMAD2                          soccerlg_s5_b1
-     0000F344  _g_RAMAD3                          soccerlg_s5_b1
-     0000F348  _g_MASTER                          soccerlg_s5_b1
-     0000F37D  _g_BDOS                            soccerlg_s5_b1
+     0000F30F  _g_KANJTABLE                       soccerlg_s6_b1
+     0000F323  _g_DISKVE                          soccerlg_s6_b1
+     0000F325  _g_BREAKV                          soccerlg_s6_b1
+     0000F341  _g_RAMAD0                          soccerlg_s6_b1
+     0000F342  _g_RAMAD1                          soccerlg_s6_b1
+     0000F343  _g_RAMAD2                          soccerlg_s6_b1
+     0000F344  _g_RAMAD3                          soccerlg_s6_b1
+     0000F348  _g_MASTER                          soccerlg_s6_b1
+     0000F37D  _g_BDOS                            soccerlg_s6_b1
      0000F380  _g_RDPRIM                          print
      0000F385  _g_WRPRIM                          print
      0000F38C  _g_CLPRIM                          print
@@ -116,7 +117,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000F3BF  _g_T32COL                          print
      0000F3C1  _g_T32CGP                          print
      0000F3C3  _g_T32ATR                          print
-     0000F3C5  _g_T32PAT                          print
 ASxxxx Linker V03.00 + NoICE + sdld,  page 3.
 Hexadecimal  [32-Bits]
 
@@ -126,6 +126,7 @@ Area                                    Addr        Size        Decimal Bytes (A
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
+     0000F3C5  _g_T32PAT                          print
      0000F3C7  _g_GRPNAM                          print
      0000F3C9  _g_GRPCOL                          print
      0000F3CB  _g_GRPCGP                          print
@@ -176,7 +177,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000F971  _g_QUEBAK                          print
      0000F975  _g_VOICAQ                          print
      0000F9F5  _g_VOICBQ                          print
-     0000FA75  _g_VOICCQ                          print
 ASxxxx Linker V03.00 + NoICE + sdld,  page 4.
 Hexadecimal  [32-Bits]
 
@@ -186,6 +186,7 @@ Area                                    Addr        Size        Decimal Bytes (A
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
+     0000FA75  _g_VOICCQ                          print
      0000FAF5  _g_DPPAGE                          print
      0000FAF5  _g_RS2IQ                           print
      0000FAF6  _g_ACPAGE                          print
@@ -236,7 +237,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000FBD9  _g_CLIKFL                          print
      0000FBDA  _g_OLDKEY                          print
      0000FBE5  _g_NEWKEY                          print
-     0000FBF0  _g_KEYBUF                          print
 ASxxxx Linker V03.00 + NoICE + sdld,  page 5.
 Hexadecimal  [32-Bits]
 
@@ -246,6 +246,7 @@ Area                                    Addr        Size        Decimal Bytes (A
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
+     0000FBF0  _g_KEYBUF                          print
      0000FC18  _g_LINWRK                          print
      0000FC40  _g_PATWRK                          print
      0000FC48  _g_BOTTOM                          print
@@ -296,7 +297,6 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000FFEE  _g_RG15SAV                         print
      0000FFEF  _g_RG16SAV                         print
      0000FFF0  _g_RG17SAV                         print
-     0000FFF1  _g_RG18SAV                         print
 ASxxxx Linker V03.00 + NoICE + sdld,  page 6.
 Hexadecimal  [32-Bits]
 
@@ -306,6 +306,7 @@ Area                                    Addr        Size        Decimal Bytes (A
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
+     0000FFF1  _g_RG18SAV                         print
      0000FFF2  _g_RG19SAV                         print
      0000FFF3  _g_RG20SAV                         print
      0000FFF4  _g_RG21SAV                         print
@@ -322,6 +323,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      00038000  s__SEG3                         
      00048000  s__SEG4                         
      00058000  s__SEG5                         
+     00068000  s__SEG6                         
      001E8000  s__SEG30                        
      001F8000  s__SEG31                        
      00208000  s__SEG32                        
@@ -350,13 +352,12 @@ Area                                    Addr        Size        Decimal Bytes (A
      00378000  s__SEG55                        
      00388000  s__SEG56                        
      00398000  s__SEG57                        
-
 ASxxxx Linker V03.00 + NoICE + sdld,  page 7.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    0000265C =        9820. bytes (REL,CON)
+_CODE                               00004000    00002675 =        9845. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -376,218 +377,220 @@ _CODE                               00004000    0000265C =        9820. bytes (R
      000041BA  _Trampoline_U8                     soccerlg
      000041D3  _Trampoline_U8_P1                  soccerlg
      000041FB  _Trampoline_U8_P2                  soccerlg
-     00004228  _Trampoline_BOOL_P1                soccerlg
-     00004250  _PlayPCM                           soccerlg
-     0000433D  _PlayAyFx                          soccerlg
-     00004366  _PlayVGM                           soccerlg
-     000043CD  _VGMNotification                   soccerlg
-     0000440D  _LoadMsxVdpFonts                   soccerlg
-     0000442F  _V9990_WaitSynch                   soccerlg
-     0000443B  _V9990_LoadButtonsImageData        soccerlg
-     000044C1  _V9990_LoadP1LayerA                soccerlg
-     00004558  _V9990_LoadP1LayerB                soccerlg
-     00004615  _V9990_LoadImagePresentationData   soccerlg
-     00004697  _V9990_LoadMenuTeamsData           soccerlg
-     0000476D  _V9990_LoadSprites                 soccerlg
-     000047BA  _V9990_PrintLayerAStringAtPos      soccerlg
-     00004818  _V9990_ClearTextFromLayerA         soccerlg
-     0000486B  _V9_InterruptVBlank                soccerlg
-     000048A0  _InterruptHook                     soccerlg
-     000048AB  _Math_Abs32                        soccerlg
-     000048C1  _GetTeamStats                      soccerlg
-     000048D8  _PlaySounds                        soccerlg
-     0000490B  _main                              soccerlg
-     00004946  _VGM_SetNotifyCB                   vgm_player
-     0000494A  _VGM_Play                          vgm_player
-     00004A2C  _VGM_Resume                        vgm_player
-     00004A70  _VGM_Pause                         vgm_player
-     00004A7B  _VGM_Stop                          vgm_player
-     00004A96  _VGM_Decode                        vgm_player
-     00004CDF  _PCM_Reset                         pcmenc
-     00004D0D  _PCM_Play_8K                       pcmenc
-     00004D8C  _PCM_Play_11K                      pcmenc
-     00004DFA  _PCM_Play_22K                      pcmenc
-     00004E6B  _PCM_Play_44K                      pcmenc
-     00004ECF  _V9_SetPort                        v9990
-     00004ED3  _V9_GetPort                        v9990
+     00004228  _Trampoline_BOOL                   soccerlg
+     00004241  _Trampoline_BOOL_P1                soccerlg
+     00004269  _PlayPCM                           soccerlg
+     00004356  _PlayAyFx                          soccerlg
+     0000437F  _PlayVGM                           soccerlg
+     000043E6  _VGMNotification                   soccerlg
+     00004426  _LoadMsxVdpFonts                   soccerlg
+     00004448  _V9990_WaitSynch                   soccerlg
+     00004454  _V9990_LoadButtonsImageData        soccerlg
+     000044DA  _V9990_LoadP1LayerA                soccerlg
+     00004571  _V9990_LoadP1LayerB                soccerlg
+     0000462E  _V9990_LoadImagePresentationData   soccerlg
+     000046B0  _V9990_LoadMenuTeamsData           soccerlg
+     00004786  _V9990_LoadSprites                 soccerlg
+     000047D3  _V9990_PrintLayerAStringAtPos      soccerlg
+     00004831  _V9990_ClearTextFromLayerA         soccerlg
+     00004884  _V9_InterruptVBlank                soccerlg
+     000048B9  _InterruptHook                     soccerlg
+     000048C4  _Math_Abs32                        soccerlg
+     000048DA  _GetTeamStats                      soccerlg
+     000048F1  _PlaySounds                        soccerlg
+     00004924  _main                              soccerlg
+     0000495F  _VGM_SetNotifyCB                   vgm_player
+     00004963  _VGM_Play                          vgm_player
+     00004A45  _VGM_Resume                        vgm_player
+     00004A89  _VGM_Pause                         vgm_player
+     00004A94  _VGM_Stop                          vgm_player
+     00004AAF  _VGM_Decode                        vgm_player
+     00004CF8  _PCM_Reset                         pcmenc
+     00004D26  _PCM_Play_8K                       pcmenc
+     00004DA5  _PCM_Play_11K                      pcmenc
+     00004E13  _PCM_Play_22K                      pcmenc
+     00004E84  _PCM_Play_44K                      pcmenc
+     00004EE8  _V9_SetPort                        v9990
 ASxxxx Linker V03.00 + NoICE + sdld,  page 8.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    0000265C =        9820. bytes (REL,CON)
+_CODE                               00004000    00002675 =        9845. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     00004ED7  _V9_SetRegister                    v9990
-     00004EDF  _V9_SetRegister16                  v9990
-     00004EEB  _V9_GetRegister                    v9990
-     00004EF2  _V9_Detect                         v9990
-     00004F08  _V9_SetScreenMode                  v9990
-     00004F39  _g_V9_ModeConfig                   v9990
-     00004F57  _g_V9_ColorConfig                  v9990
-     00004F69  _V9_SetColorMode                   v9990
-     00004F93  _V9_SetScrollingY                  v9990
-     00004FAC  _V9_SetScrollingX                  v9990
-     00004FC8  _V9_SetScrollingBY                 v9990
-     00004FE1  _V9_SetScrollingBX                 v9990
-     00004FFD  _V9_ClearVRAM                      v9990
-     00005021  _V9_SetWriteAddress                v9990
-     0000502E  _V9_SetReadAddress                 v9990
-     0000503C  _V9_Peek_CurrentAddr               v9990
-     00005040  _V9_Peek16_CurrentAddr             v9990
-     00005048  _V9_Poke_CurrentAddr               v9990
-     0000504C  _V9_Poke16_CurrentAddr             v9990
-     00005054  _V9_FillVRAM_CurrentAddr           v9990
-     00005061  _V9_FillVRAM16_CurrentAddr         v9990
-     00005072  _V9_WriteVRAM_CurrentAddr          v9990
-     0000507F  _V9_ReadVRAM_CurrentAddr           v9990
-     0000508C  _V9_SetPaletteEntry                v9990
-     000050A6  _V9_SetCursorAttribute             v9990
-     0000512B  _V9_SetCursorDisplay               v9990
-     00005168  __divuchar                         
-     0000516A  __divu8                            
-     0000516D  __divu16                           
-     0000516D  __divuint                          
-     0000519C  _PSG_SetRegister                   psg
-     000051A6  _PSG_GetRegister                   psg
-     000051AF  _PSG_SetTone                       psg
-     000051BE  _PSG_SetNoise                      psg
-     000051C8  _PSG_SetMixer                      psg
-     000051D4  _PSG_SetVolume                     psg
-     000051E3  _PSG_SetEnvelope                   psg
-     000051E9  _PSG_SetShape                      psg
-     000051EF  _PSG_EnableTone                    psg
-     0000520A  _PSG_EnableNoise                   psg
-     00005225  _PSG_EnableEnvelope                psg
-     00005239  _PSG_Mute                          psg
-     00005256  _PSG_Resume                        psg
-     00005271  _PSG_Apply                         psg
-     000052D7  _VDP_SetModeFlag                   vdp
-     00005300  _VDP_SetModeText1                  vdp
-     00005311  _VDP_SetModeMultiColor             vdp
-     0000532E  _VDP_SetModeGraphic1               vdp
-     00005350  _VDP_SetModeGraphic2               vdp
-     00005373  _VDP_ClearVRAM                     vdp
-     0000537F  _VDP_WriteVRAM_16K                 vdp
+     00004EEC  _V9_GetPort                        v9990
+     00004EF0  _V9_SetRegister                    v9990
+     00004EF8  _V9_SetRegister16                  v9990
+     00004F04  _V9_GetRegister                    v9990
+     00004F0B  _V9_Detect                         v9990
+     00004F21  _V9_SetScreenMode                  v9990
+     00004F52  _g_V9_ModeConfig                   v9990
+     00004F70  _g_V9_ColorConfig                  v9990
+     00004F82  _V9_SetColorMode                   v9990
+     00004FAC  _V9_SetScrollingY                  v9990
+     00004FC5  _V9_SetScrollingX                  v9990
+     00004FE1  _V9_SetScrollingBY                 v9990
+     00004FFA  _V9_SetScrollingBX                 v9990
+     00005016  _V9_ClearVRAM                      v9990
+     0000503A  _V9_SetWriteAddress                v9990
+     00005047  _V9_SetReadAddress                 v9990
+     00005055  _V9_Peek_CurrentAddr               v9990
+     00005059  _V9_Peek16_CurrentAddr             v9990
+     00005061  _V9_Poke_CurrentAddr               v9990
+     00005065  _V9_Poke16_CurrentAddr             v9990
+     0000506D  _V9_FillVRAM_CurrentAddr           v9990
+     0000507A  _V9_FillVRAM16_CurrentAddr         v9990
+     0000508B  _V9_WriteVRAM_CurrentAddr          v9990
+     00005098  _V9_ReadVRAM_CurrentAddr           v9990
+     000050A5  _V9_SetPaletteEntry                v9990
+     000050BF  _V9_SetCursorAttribute             v9990
+     00005144  _V9_SetCursorDisplay               v9990
+     00005181  __divuchar                         
+     00005183  __divu8                            
+     00005186  __divu16                           
+     00005186  __divuint                          
+     000051B5  _PSG_SetRegister                   psg
+     000051BF  _PSG_GetRegister                   psg
+     000051C8  _PSG_SetTone                       psg
+     000051D7  _PSG_SetNoise                      psg
+     000051E1  _PSG_SetMixer                      psg
+     000051ED  _PSG_SetVolume                     psg
+     000051FC  _PSG_SetEnvelope                   psg
+     00005202  _PSG_SetShape                      psg
+     00005208  _PSG_EnableTone                    psg
+     00005223  _PSG_EnableNoise                   psg
+     0000523E  _PSG_EnableEnvelope                psg
+     00005252  _PSG_Mute                          psg
+     0000526F  _PSG_Resume                        psg
+     0000528A  _PSG_Apply                         psg
+     000052F0  _VDP_SetModeFlag                   vdp
+     00005319  _VDP_SetModeText1                  vdp
+     0000532A  _VDP_SetModeMultiColor             vdp
+     00005347  _VDP_SetModeGraphic1               vdp
+     00005369  _VDP_SetModeGraphic2               vdp
+     0000538C  _VDP_ClearVRAM                     vdp
 ASxxxx Linker V03.00 + NoICE + sdld,  page 9.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    0000265C =        9820. bytes (REL,CON)
+_CODE                               00004000    00002675 =        9845. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     000053A8  _VDP_FillVRAM_16K                  vdp
-     000053C7  _VDP_ReadVRAM_16K                  vdp
-     000053EF  _VDP_Peek_16K                      vdp
-     000053FD  _VDP_Poke_16K                      vdp
-     0000540F  _VDP_Initialize                    vdp
-     00005420  _VDP_SetMode                       vdp
-     00005470  _VDP_GetVersion                    vdp
-     000054BF  _VDP_RegWrite                      vdp
-     000054CB  _VDP_RegWriteBak                   vdp
-     000054DE  _VDP_RegWriteBakMask               vdp
-     000054FD  _VDP_ReadDefaultStatus             vdp
-     00005500  _VDP_SetLayoutTable                vdp
-     00005510  _VDP_SetColorTable                 vdp
-     0000553D  _VDP_SetPatternTable               vdp
-     0000555A  _VDP_SetSpriteAttributeTable       vdp
-     0000558B  _VDP_SetSpritePatternTable         vdp
-     0000559C  _VDP_LoadSpritePattern             vdp
-     000055C7  _VDP_SetSpriteSM1                  vdp
-     00005605  _VDP_SetSprite                     vdp
-     0000563B  _VDP_SetSpritePosition             vdp
-     0000566A  _VDP_SetSpritePositionX            vdp
-     0000567C  _VDP_SetSpritePositionY            vdp
-     0000568D  _VDP_SetSpritePattern              vdp
-     000056A0  _VDP_SetSpriteColorSM1             vdp
-     000056B4  _VDP_DisableSpritesFrom            vdp
-     000056BB  _VDP_LoadPattern_GM2               vdp
-     00005712  _VDP_LoadColor_GM2                 vdp
-     00005769  _VDP_WriteLayout_GM2               vdp
-     000057BE  _VDP_FillLayout_GM2                vdp
-     00005800  _ayFX_InitBank                     ayfx_player
-     00005804  _ayFX_PlayBank                     ayfx_player
-     00005835  _ayFX_Play                         ayfx_player
-     0000583D  _ayFX_Update                       ayfx_player
-     000058D6  _ayFX_Mute                         ayfx_player
-     000058F0  _ayFX_Stop                         ayfx_player
-     000058F6  _Input_Detect                      input
-     00005913  _Joystick_Read                     input
-     00005928  _Keyboard_Read                     input
-     00005933  _Keyboard_IsKeyPressed             input
-     0000595E  __mulint                           
-     00005960  __mul16                            
-     00005975  _DEBUG_INIT                        debug
-     00005976  _DEBUG_BREAK                       debug
-     0000597B  _DEBUG_ASSERT                      debug
-     00005981  _DEBUG_LOG                         debug
-     0000598F  _DEBUG_LOGNUM                      debug
-     000059B5  _//DEBUG_PRINT                     debug
-     000059C4  ___sdcc_call_hl                    
-     000059C5  _Print_Initialize                  print
-     00005A1A  _g_HexChar                         print
-     00005A2A  _Print_SetMode                     print
+     00005398  _VDP_WriteVRAM_16K                 vdp
+     000053C1  _VDP_FillVRAM_16K                  vdp
+     000053E0  _VDP_ReadVRAM_16K                  vdp
+     00005408  _VDP_Peek_16K                      vdp
+     00005416  _VDP_Poke_16K                      vdp
+     00005428  _VDP_Initialize                    vdp
+     00005439  _VDP_SetMode                       vdp
+     00005489  _VDP_GetVersion                    vdp
+     000054D8  _VDP_RegWrite                      vdp
+     000054E4  _VDP_RegWriteBak                   vdp
+     000054F7  _VDP_RegWriteBakMask               vdp
+     00005516  _VDP_ReadDefaultStatus             vdp
+     00005519  _VDP_SetLayoutTable                vdp
+     00005529  _VDP_SetColorTable                 vdp
+     00005556  _VDP_SetPatternTable               vdp
+     00005573  _VDP_SetSpriteAttributeTable       vdp
+     000055A4  _VDP_SetSpritePatternTable         vdp
+     000055B5  _VDP_LoadSpritePattern             vdp
+     000055E0  _VDP_SetSpriteSM1                  vdp
+     0000561E  _VDP_SetSprite                     vdp
+     00005654  _VDP_SetSpritePosition             vdp
+     00005683  _VDP_SetSpritePositionX            vdp
+     00005695  _VDP_SetSpritePositionY            vdp
+     000056A6  _VDP_SetSpritePattern              vdp
+     000056B9  _VDP_SetSpriteColorSM1             vdp
+     000056CD  _VDP_DisableSpritesFrom            vdp
+     000056D4  _VDP_LoadPattern_GM2               vdp
+     0000572B  _VDP_LoadColor_GM2                 vdp
+     00005782  _VDP_WriteLayout_GM2               vdp
+     000057D7  _VDP_FillLayout_GM2                vdp
+     00005819  _ayFX_InitBank                     ayfx_player
+     0000581D  _ayFX_PlayBank                     ayfx_player
+     0000584E  _ayFX_Play                         ayfx_player
+     00005856  _ayFX_Update                       ayfx_player
+     000058EF  _ayFX_Mute                         ayfx_player
+     00005909  _ayFX_Stop                         ayfx_player
+     0000590F  _Input_Detect                      input
+     0000592C  _Joystick_Read                     input
+     00005941  _Keyboard_Read                     input
+     0000594C  _Keyboard_IsKeyPressed             input
+     00005977  __mulint                           
+     00005979  __mul16                            
+     0000598E  _DEBUG_INIT                        debug
+     0000598F  _DEBUG_BREAK                       debug
+     00005994  _DEBUG_ASSERT                      debug
+     0000599A  _DEBUG_LOG                         debug
+     000059A8  _DEBUG_LOGNUM                      debug
+     000059CE  _DEBUG_PRINT                       debug
+     000059DD  ___sdcc_call_hl                    
+     000059DE  _Print_Initialize                  print
+     00005A33  _g_HexChar                         print
 ASxxxx Linker V03.00 + NoICE + sdld,  page 10.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    0000265C =        9820. bytes (REL,CON)
+_CODE                               00004000    00002675 =        9845. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     00005A40  _Print_SetFont                     print
-     00005B1A  _Print_SetColor                    print
-     00005B9B  _Print_SetColorShade               print
-     00005C14  _Print_ValidateChar                print
-     00005C60  _Print_ValidatePattern             print
-     00005D2F  _CopyNo8HeightFontData             print
-     00005D8A  _Print_SetTextFont                 print
-     000060A3  _DrawChar_Layout                   print
-     000060E7  _Print_Clear                       print
-     000060FB  _Print_Backspace                   print
-     0000613F  _Print_DrawChar                    print
-     00006175  _Print_DrawCharX                   print
-     00006187  _Print_DrawText                    print
-     000061C6  _Print_DrawBin8                    print
-     000061E9  _Print_DrawHex8                    print
-     0000620F  _Print_DrawHex16                   print
-     0000621A  _Print_DrawInt                     print
-     000062A6  _Print_DrawFormat                  print
-     000065C1  ___sdcc_call_iy                    
-     000065C3  __modschar                         
-     000065CB  __modsint                          
-     000065D1  ___mulsint2slong                   u_16_16_mul
-     000065FF  ___muluint2ulong                   u_16_16_mul
-     00006616  __moduchar                         
-     0000661D  __moduint                          
-     00006622  __divschar                         
-     00006624  __div8                             
-     00006628  __div_signexte                     
-     0000662C  __div16                            
-     0000662C  __divsint                          
-     00006652  __get_remainder                    
+     00005A43  _Print_SetMode                     print
+     00005A59  _Print_SetFont                     print
+     00005B33  _Print_SetColor                    print
+     00005BB4  _Print_SetColorShade               print
+     00005C2D  _Print_ValidateChar                print
+     00005C79  _Print_ValidatePattern             print
+     00005D48  _CopyNo8HeightFontData             print
+     00005DA3  _Print_SetTextFont                 print
+     000060BC  _DrawChar_Layout                   print
+     00006100  _Print_Clear                       print
+     00006114  _Print_Backspace                   print
+     00006158  _Print_DrawChar                    print
+     0000618E  _Print_DrawCharX                   print
+     000061A0  _Print_DrawText                    print
+     000061DF  _Print_DrawBin8                    print
+     00006202  _Print_DrawHex8                    print
+     00006228  _Print_DrawHex16                   print
+     00006233  _Print_DrawInt                     print
+     000062BF  _Print_DrawFormat                  print
+     000065DA  ___sdcc_call_iy                    
+     000065DC  __modschar                         
+     000065E4  __modsint                          
+     000065EA  ___mulsint2slong                   u_16_16_mul
+     00006618  ___muluint2ulong                   u_16_16_mul
+     0000662F  __moduchar                         
+     00006636  __moduint                          
+     0000663B  __divschar                         
+     0000663D  __div8                             
+     00006641  __div_signexte                     
+     00006645  __div16                            
+     00006645  __divsint                          
+     0000666B  __get_remainder                    
+
 ASxxxx Linker V03.00 + NoICE + sdld,  page 11.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_HOME                               0000665C    000001F5 =         501. bytes (REL,CON)
+_HOME                               00006675    000001F5 =         501. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     0000665C  __divslong                         _divslong
-     000066EC  __divulong                         _divulong
-     00006766  __mullong                          _mullong
+     00006675  __divslong                         _divslong
+     00006705  __divulong                         _divulong
+     0000677F  __mullong                          _mullong
 ASxxxx Linker V03.00 + NoICE + sdld,  page 12.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZER                        00006851    00000056 =          86. bytes (REL,CON)
+_INITIALIZER                        0000686A    00000056 =          86. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -596,7 +599,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSINIT                             000068A7    00000041 =          65. bytes (REL,CON)
+_GSINIT                             000068C0    00000041 =          65. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -605,11 +608,11 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSFINAL                            000068E8    00000000 =           0. bytes (REL,CON)
+_GSFINAL                            00006901    00000000 =           0. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
-     000068E8  _g_LastAddr                        crt0
+     00006901  _g_LastAddr                        crt0
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 15.
 Hexadecimal  [32-Bits]
@@ -735,7 +738,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG2                               00028000    00003F64 =       16228. bytes (REL,CON)
+_SEG2                               00028000    000032CF =       13007. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -746,32 +749,29 @@ _SEG2                               00028000    00003F64 =       16228. bytes (R
      000281BD  _TickGameFieldScrolling            soccerlg_s2_b1
      000282D4  _MainSub                           soccerlg_s2_b1
      000283FF  _MainGameLoop                      soccerlg_s2_b1
-     000286A6  _TickShowKickOff                   soccerlg_s2_b1
-     0002873E  _TickShotCursor                    soccerlg_s2_b1
-     0002883F  _EnforcePenaltyBoxRestriction      soccerlg_s2_b1
-     000288F1  _GetPlayerIdByRole                 soccerlg_s2_b1
-     0002894C  _GetClosestPlayerToBall            soccerlg_s2_b1
-     00028A6F  _SetPlayerBallPossession           soccerlg_s2_b1
-     00028AAD  _PutBallOnPlayerFeet               soccerlg_s2_b1
-     00028FAC  _GetNoMovingPlayerPatternId        soccerlg_s2_b1
-     00029004  _TickCornerKick                    soccerlg_s2_b1
-     000299D8  _IsJoystickTriggerPressed          soccerlg_s2_b1
-     000299EF  _PerformPass                       soccerlg_s2_b1
-     00029DBD  _IsOffside                         soccerlg_s2_b1
-     00029EB4  _TickGoalKick                      soccerlg_s2_b1
-     0002A3E2  _GoalkeeperWithBall                soccerlg_s2_b1
-     0002A5EB  _TickThrowIn                       soccerlg_s2_b1
-     0002B257  _TickPlayerToOwnTarget             soccerlg_s2_b1
-     0002BB67  _PutPlayerSprite                   soccerlg_s2_b1
-     0002BE47  _UpdatePlayerPatternByDirection    soccerlg_s2_b1
-     0002BF0E  _GetPatternIdByPoseAndDirection    soccerlg_s2_b1
-
+     000286AB  _TickShowKickOff                   soccerlg_s2_b1
+     00028743  _TickShotCursor                    soccerlg_s2_b1
+     00028844  _EnforcePenaltyBoxRestriction      soccerlg_s2_b1
+     000288F6  _GetPlayerIdByRole                 soccerlg_s2_b1
+     00028951  _GetClosestPlayerToBall            soccerlg_s2_b1
+     00028A74  _SetPlayerBallPossession           soccerlg_s2_b1
+     00028AB2  _PutBallOnPlayerFeet               soccerlg_s2_b1
+     00028FB1  _TickCornerKick                    soccerlg_s2_b1
+     00029993  _IsJoystickTriggerPressed          soccerlg_s2_b1
+     000299AA  _PerformPass                       soccerlg_s2_b1
+     00029D78  _IsOffside                         soccerlg_s2_b1
+     00029E6F  _TickGoalKick                      soccerlg_s2_b1
+     0002A3A4  _GoalkeeperWithBall                soccerlg_s2_b1
+     0002A5AD  _TickPlayerToOwnTarget             soccerlg_s2_b1
+     0002AEC4  _PutPlayerSprite                   soccerlg_s2_b1
+     0002B1A4  _UpdatePlayerPatternByDirection    soccerlg_s2_b1
+     0002B271  _GetPatternIdByPoseAndDirection    soccerlg_s2_b1
 ASxxxx Linker V03.00 + NoICE + sdld,  page 19.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG3                               00038000    00001B38 =        6968. bytes (REL,CON)
+_SEG3                               00038000    000027CB =       10187. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -790,12 +790,14 @@ _SEG3                               00038000    00001B38 =        6968. bytes (R
      0003959C  _CornerKick                        soccerlg_s3_b1
      000399F2  _PeopleMoving                      soccerlg_s3_b1
      00039A89  _PutPonPonGirlSprite               soccerlg_s3_b1
+     00039B38  _TickThrowIn                       soccerlg_s3_b1
+
 ASxxxx Linker V03.00 + NoICE + sdld,  page 20.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG4                               00048000    00002D22 =       11554. bytes (REL,CON)
+_SEG4                               00048000    00002D7A =       11642. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -813,41 +815,52 @@ _SEG4                               00048000    00002D22 =       11554. bytes (R
      000488D1  _SetTeam2Palette                   soccerlg_s4_b1
      000488FE  _GetTeamPaletteById                soccerlg_s4_b1
      00048939  _GameStart                         soccerlg_s4_b1
-     000489D1  _PerformShot                       soccerlg_s4_b1
-     00048CB5  _TickBallFlying                    soccerlg_s4_b1
-     000495D8  _TickActiveFieldZone               soccerlg_s4_b1
-     00049645  _TickUpdateTime                    soccerlg_s4_b1
-     00049693  _BallInGoal                        soccerlg_s4_b1
-     0004973E  _GoalKick                          soccerlg_s4_b1
-     00049785  _BallThrowIn                       soccerlg_s4_b1
-     0004988D  _TickCheckBallBoundaries           soccerlg_s4_b1
-     00049AD9  _TickGoalkeeperAnimation           soccerlg_s4_b1
-     00049EEB  _UpdatePassTarget                  soccerlg_s4_b1
-     00049F28  _GetBestPassTarget                 soccerlg_s4_b1
-     0004A315  _TickBallCollision                 soccerlg_s4_b1
-     0004A70F  _PrintTeamName                     soccerlg_s4_b1
-     0004A80F  _GetNumberString                   soccerlg_s4_b1
-     0004A84E  _ShowHeaderInfo                    soccerlg_s4_b1
-     0004A92A  _SetTeamsPresentationSpritesPosi   soccerlg_s4_b1
-     0004AA84  _ResetBallInfo                     soccerlg_s4_b1
-     0004AAA5  _SetPlayerTarget                   soccerlg_s4_b1
-     0004AC52  _ShowField                         soccerlg_s4_b1
+     000489D1  _GetNoMovingPlayerPatternId        soccerlg_s4_b1
+     00048A29  _PerformShot                       soccerlg_s4_b1
+     00048D0D  _TickBallFlying                    soccerlg_s4_b1
+     00049630  _TickActiveFieldZone               soccerlg_s4_b1
+     0004969D  _TickUpdateTime                    soccerlg_s4_b1
+     000496EB  _BallInGoal                        soccerlg_s4_b1
+     00049796  _GoalKick                          soccerlg_s4_b1
+     000497DD  _BallThrowIn                       soccerlg_s4_b1
+     000498E5  _TickCheckBallBoundaries           soccerlg_s4_b1
+     00049B31  _TickGoalkeeperAnimation           soccerlg_s4_b1
+     00049F43  _UpdatePassTarget                  soccerlg_s4_b1
+     00049F80  _GetBestPassTarget                 soccerlg_s4_b1
+     0004A36D  _TickBallCollision                 soccerlg_s4_b1
+     0004A767  _PrintTeamName                     soccerlg_s4_b1
+     0004A867  _GetNumberString                   soccerlg_s4_b1
+     0004A8A6  _ShowHeaderInfo                    soccerlg_s4_b1
+     0004A982  _SetTeamsPresentationSpritesPosi   soccerlg_s4_b1
+     0004AADC  _ResetBallInfo                     soccerlg_s4_b1
+     0004AAFD  _SetPlayerTarget                   soccerlg_s4_b1
+     0004ACAA  _ShowField                         soccerlg_s4_b1
+
 ASxxxx Linker V03.00 + NoICE + sdld,  page 21.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG5                               00058000    00003F52 =       16210. bytes (REL,CON)
+_SEG5                               00058000    00002116 =        8470. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
      00058000  _TickAI                            soccerlg_s5_b1
-     00059FC5  _PenaltyShots                      soccerlg_s5_b1
-     0005B621  _TimeUp                            soccerlg_s5_b1
-     0005B68A  _TeamVictory                       soccerlg_s5_b1
-     0005BE71  _GetOffsideLineY                   soccerlg_s5_b1
-
+     00059FC5  _TimeUp                            soccerlg_s5_b1
+     0005A035  _GetOffsideLineY                   soccerlg_s5_b1
 ASxxxx Linker V03.00 + NoICE + sdld,  page 22.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG6                               00068000    00001E43 =        7747. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00068000  _PenaltyShots                      soccerlg_s6_b1
+     0006965C  _TeamVictory                       soccerlg_s6_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 23.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -858,7 +871,7 @@ _SEG30                              001E8000    00000604 =        1540. bytes (R
       -----  --------------------------------   ------------------------
      001E8000  _g_Data_Fonts                      soccerlg_s30_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 23.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 24.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -869,7 +882,7 @@ _SEG31                              001F8000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      001F8000  _g_Data_Img_Presentation_Part1     soccerlg_s31_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 24.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 25.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -880,7 +893,7 @@ _SEG32                              00208000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00208000  _g_Data_Img_Presentation_Part2     soccerlg_s32_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 25.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 26.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -891,7 +904,7 @@ _SEG33                              00218000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00218000  _g_Data_Img_Presentation_Part3     soccerlg_s33_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 26.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 27.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -903,7 +916,7 @@ _SEG34                              00228000    00002089 =        8329. bytes (R
      00228000  _g_Data_Img_Presentation_Part4     soccerlg_s34_b1
      00229400  _g_MusicMenu                       soccerlg_s34_b1
      00229AB0  _g_MusicMatch                      soccerlg_s34_b1
-ASxxxx Linker V03.00 + NoICE + sdld,  page 27.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 28.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -914,7 +927,7 @@ _SEG35                              00238000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00238000  _g_Data_P1_LayerA_Std              soccerlg_s35_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 28.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 29.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -925,7 +938,7 @@ _SEG36                              00248000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00248000  _g_Data_LayerA_Menu_Teams_Part1    soccerlg_s36_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 29.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 30.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -937,7 +950,7 @@ _SEG37                              00258000    00001030 =        4144. bytes (R
      00258000  _g_Data_LayerA_Menu_Teams_Part2    soccerlg_s37_b1
      00259000  _g_Data_Palette_Teams_Colors       soccerlg_s37_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 30.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 31.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -948,7 +961,7 @@ _SEG38                              00268000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00268000  _g_Data_Teams_Gray_Part1           soccerlg_s38_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 31.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 32.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -960,7 +973,7 @@ _SEG39                              00278000    00001060 =        4192. bytes (R
      00278000  _g_Data_Teams_Gray_Part2           soccerlg_s39_b1
      00279000  _g_Data_Palette_Gray_Scale         soccerlg_s39_b1
      00279030  _g_Data_Palette_Buttons            soccerlg_s39_b1
-ASxxxx Linker V03.00 + NoICE + sdld,  page 32.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 33.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -971,7 +984,7 @@ _SEG40                              00288000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00288000  _g_Data_Sprites_Part1              soccerlg_s40_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 33.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 34.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -982,7 +995,7 @@ _SEG41                              00298000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00298000  _g_Data_Sprites_Part2              soccerlg_s41_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 34.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 35.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -993,7 +1006,7 @@ _SEG42                              002A8000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      002A8000  _g_Data_Img_Buttons_Presentation   soccerlg_s42_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 35.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 36.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1004,7 +1017,7 @@ _SEG43                              002B8000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      002B8000  _g_Data_Img_Buttons_Presentation   soccerlg_s43_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 36.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 37.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1015,7 +1028,7 @@ _SEG44                              002C8000    000028A4 =       10404. bytes (R
       -----  --------------------------------   ------------------------
      002C8000  _g_Data_PCM_CornerKick             soccerlg_s44_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 37.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 38.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1026,7 +1039,7 @@ _SEG45                              002D8000    000035D9 =       13785. bytes (R
       -----  --------------------------------   ------------------------
      002D8000  _g_Data_PCM_KickOff                soccerlg_s45_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 38.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 39.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1037,7 +1050,7 @@ _SEG46                              002E8000    00003DB0 =       15792. bytes (R
       -----  --------------------------------   ------------------------
      002E8000  _g_Data_PCM_InGoal_1               soccerlg_s46_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 39.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 40.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1048,7 +1061,7 @@ _SEG47                              002F8000    0000376A =       14186. bytes (R
       -----  --------------------------------   ------------------------
      002F8000  _g_Data_PCM_InGoal_2               soccerlg_s47_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 40.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 41.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1059,7 +1072,7 @@ _SEG48                              00308000    00003320 =       13088. bytes (R
       -----  --------------------------------   ------------------------
      00308000  _g_Data_PCM_InGoal_3               soccerlg_s48_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 41.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 42.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1070,7 +1083,7 @@ _SEG49                              00318000    0000359A =       13722. bytes (R
       -----  --------------------------------   ------------------------
      00318000  _g_Data_PCM_ThrowIn                soccerlg_s49_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 42.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 43.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1081,7 +1094,7 @@ _SEG50                              00328000    000028F4 =       10484. bytes (R
       -----  --------------------------------   ------------------------
      00328000  _g_Data_PCM_GoalKick               soccerlg_s50_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 43.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 44.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1092,7 +1105,7 @@ _SEG51                              00338000    000015A5 =        5541. bytes (R
       -----  --------------------------------   ------------------------
      00338000  _g_Data_PCM_Refereer               soccerlg_s51_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 44.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 45.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1103,7 +1116,7 @@ _SEG52                              00348000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00348000  _g_Data_Field_LayerB_Part1         soccerlg_s52_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 45.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 46.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1114,7 +1127,7 @@ _SEG53                              00358000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00358000  _g_Data_Field_LayerB_Part2         soccerlg_s53_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 46.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 47.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1125,7 +1138,7 @@ _SEG54                              00368000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00368000  _g_Data_Field_LayerB_Part3         soccerlg_s54_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 47.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 48.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1136,7 +1149,7 @@ _SEG55                              00378000    00003C00 =       15360. bytes (R
       -----  --------------------------------   ------------------------
      00378000  _g_Data_Field_LayerB_Part4         soccerlg_s55_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 48.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 49.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1147,7 +1160,7 @@ _SEG56                              00388000    00004000 =       16384. bytes (R
       -----  --------------------------------   ------------------------
      00388000  _g_Data_Field_LayerB_Part5         soccerlg_s56_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 49.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 50.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
@@ -1158,7 +1171,7 @@ _SEG57                              00398000    0000014E =         334. bytes (R
       -----  --------------------------------   ------------------------
      00398000  _g_Data_AYFX_Bank                  soccerlg_s57_b1
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 50.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 51.
 
 Files Linked                              [ module(s) ]
 
@@ -1176,6 +1189,8 @@ E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/out/soccerlg_s4_b1
                                           [ soccerlg_s4_b1 ]
 E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/out/soccerlg_s5_b1.rel
                                           [ soccerlg_s5_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/out/soccerlg_s6_b1.rel
+                                          [ soccerlg_s6_b1 ]
 E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/out/soccerlg_s30_b1.rel
                                           [ soccerlg_s30_b1 ]
 E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/out/soccerlg_s31_b1.rel
@@ -1275,7 +1290,7 @@ E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
 E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
                                           [ divsigned.rel ]
 
-ASxxxx Linker V03.00 + NoICE + sdld,  page 51.
+ASxxxx Linker V03.00 + NoICE + sdld,  page 52.
 
 User Base Address Definitions
 
@@ -1285,6 +1300,7 @@ _SEG2=0x00028000
 _SEG3=0x00038000
 _SEG4=0x00048000
 _SEG5=0x00058000
+_SEG6=0x00068000
 _SEG30=0x001E8000
 _SEG31=0x001F8000
 _SEG32=0x00208000

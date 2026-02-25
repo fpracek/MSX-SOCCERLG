@@ -392,6 +392,7 @@ void V9990_LoadButtonsImageData();
 void InterruptHook();
 void Trampoline_VOID(u8 bank, void (*func)());
 void Trampoline_VOID_P1(u8 bank, void (*func)(u8), u8 p1);
+bool Trampoline_BOOL(u8 bank, u8 (*func)()) ;
 u8 Trampoline_U8(u8 bank, u8 (*func)());
 void Trampoline_VOID_16_P2(u8 bank, void (*func)(u16,u16), u16 p1, u16 p2);
 bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1);
@@ -421,11 +422,9 @@ bool IsTeamJoystickTriggerPressed();
 void MainGameLoop();
 void TickCornerKick();
 u8 GetPlayerIdByRole(u8 teamId, u8 role);
-u8 GetNoMovingPlayerPatternId(u8 direction);
 void SetPlayerBallPossession(u8 playerId);
 void TickGoalKick();
 void GoalkeeperWithBall(u8 teamId, bool isSteal);
-void TickThrowIn();
 void TickPlayerToOwnTarget();
 void PutPlayerSprite(u8 playerId);
 void UpdatePlayerPatternByDirection(u8 playerId);
@@ -435,6 +434,7 @@ void EnforcePenaltyBoxRestriction();
 void TickShowKickOff();
 
 // +++ SEGMENT 3 +++
+void TickThrowIn();
 void CornerKick(u8 teamId);
 void PutBallSprite();
 void PutPonPonGirlSprite(u8 ponPonGirlId);
@@ -449,6 +449,7 @@ void UpdateSpritesPositions();
 void TickTeamJoystick(u8 direction);
 
 // +++ SEGMENT 4 +++
+u8 GetNoMovingPlayerPatternId(u8 direction);
 u8 GetBestPassTarget(u8 passerId);
 void GoalKick(u8 teamId);
 void BallInGoal(u8 teamScored);
@@ -480,6 +481,8 @@ void TickActiveFieldZone();
 // +++ SEGMENT 5 +++
 void TickAI(u8 playerId);
 u16 GetOffsideLineY(u8 attackingTeamId);
-void TeamVictory(u8 teamId);
 void TimeUp();
+
+// +++ SEGMENT 6 +++
 void PenaltyShots();
+void TeamVictory(u8 teamId);
