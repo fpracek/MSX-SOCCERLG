@@ -197,7 +197,7 @@ u8 SelectTeam(u8 cursorPatternId, u8 excludeIndex) {
         oldDir = dir;
 
         if (trigger && !oldTrigger) {
-            PlayAyFx(AYFX_TEAM_SELECTION);
+            PlayAyFx(AYFX_BALL);
 			return currentIdx;
         }
         oldTrigger = trigger;
@@ -843,6 +843,10 @@ void GoalKick(u8 teamId){
 	g_MatchStatus=MATCH_BEFORE_GOAL_KICK;
 	g_RestartKickTeamId = teamId;
 	g_Timer = 0;
+    
+    // Clear possession immediately to stop ball sticking to GK during setup
+    Trampoline_VOID_P1(2,SetPlayerBallPossession,NO_VALUE);
+    g_Ball.PossessionPlayerId = NO_VALUE;
 
     // Detect Side based on Ball Position
     if (g_Ball.X < FIELD_POS_X_CENTER) g_GoalKickSide = CORNER_SIDE_LEFT;
@@ -1033,7 +1037,10 @@ void TickGoalkeeperAnimation() {
             g_Players[g_GkAnimPlayerId].TargetY = g_Players[g_GkAnimPlayerId].Y; // Sync target
         }
         // Force Pose again
-        if (g_Players[g_GkAnimPlayerId].TeamId == TEAM_1) g_Players[g_GkAnimPlayerId].PatternId = PLAYER_POSE_TEAM1_GK_BALL_FRONT;
+        if (g_Players[g_GkAnimPlayerId].TeamId == TEAM_1) {
+             if (g_GkIsGroundKick) g_Players[g_GkAnimPlayerId].PatternId = PLAYER_POSE_BACK;
+             else g_Players[g_GkAnimPlayerId].PatternId = PLAYER_POSE_TEAM1_GK_BALL_FRONT;
+        }
         else g_Players[g_GkAnimPlayerId].PatternId = PLAYER_POSE_FRONT; // Team 2 GK plays like a player (feet)
 
         Trampoline_VOID_P1(2, PutBallOnPlayerFeet,g_GkAnimPlayerId);

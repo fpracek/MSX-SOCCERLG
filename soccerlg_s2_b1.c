@@ -1132,6 +1132,21 @@ void TickGoalKick() {
         }
     }
     
+    // FORCE BALL POSITION during setup (60-110) to prevent drift or pickup
+    if (g_Timer >= 60 && g_Timer < 115) {
+        u16 ballY;
+        if (g_RestartKickTeamId == TEAM_1) ballY = GK_BOX_Y_BOTTOM_MIN; 
+        else ballY = GK_BOX_Y_TOP_MAX;
+        
+        u16 targetX;
+        if (g_GoalKickSide == CORNER_SIDE_LEFT) targetX = GK_BOX_X_MIN;
+        else targetX = GK_BOX_X_MAX;
+
+        g_Ball.X = targetX;
+        g_Ball.Y = ballY;
+        g_Ball.PossessionPlayerId = NO_VALUE; // Ensure no one grabs it
+    }
+    
     // Check Arrival
     i16 dx = (i16)g_Players[gkId].X - (i16)g_Players[gkId].TargetX;
     i16 dy = (i16)g_Players[gkId].Y - (i16)g_Players[gkId].TargetY;
@@ -1156,7 +1171,7 @@ void TickGoalKick() {
              if (g_Timer > 100) {
                  // Start Run
                  u16 kickY;
-                 if (g_RestartKickTeamId == TEAM_1) kickY = g_Ball.Y + 6; 
+                 if (g_RestartKickTeamId == TEAM_1) kickY = g_Ball.Y + 4; // Adjusted for perfect foot alignment
                  else kickY = g_Ball.Y - 6;
                  
                  g_Players[gkId].TargetY = kickY;
@@ -1165,7 +1180,7 @@ void TickGoalKick() {
         } else {
              // At Kick Position
              g_Timer++;
-             if (g_Timer > 110) {
+             if (g_Timer > 102) { // Kick immediately upon arrival (was 110)
                   V9990_ClearTextFromLayerA(10, 18, 9); 
                   GoalkeeperWithBall(g_RestartKickTeamId, true); 
                   g_GkRecoilY = 0;
@@ -1187,7 +1202,8 @@ void GoalkeeperWithBall(u8 teamId, bool isSteal) {
     
     // Set Pose based on Team
     if (teamId == TEAM_1) {
-        g_Players[gkId].PatternId = PLAYER_POSE_TEAM1_GK_BALL_FRONT;
+        if (isSteal) g_Players[gkId].PatternId = PLAYER_POSE_BACK;
+        else g_Players[gkId].PatternId = PLAYER_POSE_TEAM1_GK_BALL_FRONT;
         g_Players[gkId].Direction = DIRECTION_UP; // Face Up (Attack Direction)
     }
     else {

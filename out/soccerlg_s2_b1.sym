@@ -12,11 +12,11 @@ Symbol Table
   7 _GetClosestPlayerToBall                                         0000097B GR
   7 _GetJoystickDirection                                           00000017 GR
     _GetNoMovingPlayerPatternId                                     ******** GX
-  7 _GetPatternIdByPoseAndDirection                                 0000337F GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1595           000033CB R
+  7 _GetPatternIdByPoseAndDirection                                 000033CB GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1597           00003417 R
   7 _GetPlayerIdByRole                                              00000920 GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalkeeperWithBall                                             000023CE GR
+  7 _GoalkeeperWithBall                                             00002404 GR
   7 _InitVariables                                                  00000117 GR
   7 _IsJoystickTriggerPressed                                       000019BD GR
   7 _IsOffside                                                      00001DA2 GR
@@ -34,7 +34,7 @@ Symbol Table
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
   7 _PutBallOnPlayerFeet                                            00000ADC GR
-  7 _PutPlayerSprite                                                00002FD2 GR
+  7 _PutPlayerSprite                                                0000301E GR
     _PutPonPonGirlSprite                                            ******** GX
   7 _SetPlayerBallPossession                                        00000A9E GR
     _SetPlayerTarget                                                ******** GX
@@ -52,8 +52,8 @@ Symbol Table
     _TickGoalCelebration                                            ******** GX
   7 _TickGoalKick                                                   00001E99 GR
     _TickGoalkeeperAnimation                                        ******** GX
-  7 _TickPlayerToOwnTarget                                          000025D7 GR
-  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1503                 00000004 R
+  7 _TickPlayerToOwnTarget                                          00002623 GR
+  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1505                 00000004 R
     _TickPonPonGirlsAnimation                                       ******** GX
   7 _TickShotCursor                                                 0000076D GR
   7 _TickShowKickOff                                                000006D5 GR
@@ -70,7 +70,7 @@ Symbol Table
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 000032B2 GR
+  7 _UpdatePlayerPatternByDirection                                 000032FE GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -415,7 +415,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       1E   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     33DD   flags    0
+   7 _SEG2                                      size     3429   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
