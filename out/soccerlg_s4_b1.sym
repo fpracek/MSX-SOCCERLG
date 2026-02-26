@@ -7,53 +7,53 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  7 _BallInGoal                                                     000016EC GR
-  7 _BallThrowIn                                                    000017DE GR
+  7 _BallInGoal                                                     000016EB GR
+  7 _BallThrowIn                                                    000017DD GR
     _CornerKick                                                     ******** GX
   7 _GameStart                                                      00000939 GR
-  7 _GetBestPassTarget                                              00001F81 GR
+  7 _GetBestPassTarget                                              00001F80 GR
     _GetClosestPlayerToBall                                         ******** GX
     _GetJoystickDirection                                           ******** GX
-  7 _GetNoMovingPlayerPatternId                                     000009D2 GR
-  7 _GetNumberString                                                00002845 GR
+  7 _GetNoMovingPlayerPatternId                                     000009D1 GR
+  7 _GetNumberString                                                00002844 GR
   1 _GetNumberString_str_65536_1596                                 00000001 R
   7 _GetTeamPaletteById                                             000008FE GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalKick                                                       00001797 GR
+  7 _GoalKick                                                       00001796 GR
     _GoalkeeperWithBall                                             ******** GX
     _InitPonPonGirls                                                ******** GX
     _IsTeamJoystickTriggerPressed                                   ******** GX
     _Math_Abs32                                                     ******** GX
   7 _MenuSpriteBlinking                                             000002EE GR
     _PerformPass                                                    ******** GX
-  7 _PerformShot                                                    00000A2A GR
+  7 _PerformShot                                                    00000A29 GR
     _PlayAyFx                                                       ******** GX
     _PlayPCM                                                        ******** GX
     _PlayVGM                                                        ******** GX
-  7 _PrintTeamName                                                  00002745 GR
+  7 _PrintTeamName                                                  00002744 GR
     _PutBallOnPlayerFeet                                            ******** GX
     _PutBallSprite                                                  ******** GX
-  7 _ResetBallInfo                                                  00002ABA GR
+  7 _ResetBallInfo                                                  00002AB9 GR
   7 _ResetPlayersInfo                                               000003FF GR
   7 _SelectTeam                                                     00000000 GR
     _SetPlayerBallPossession                                        ******** GX
-  7 _SetPlayerTarget                                                00002ADB GR
-  7 _SetPlayerTarget_k_KO_X_196608_1618                             00002C65 R
-  7 _SetPlayerTarget_k_KO_Y_T1_196608_1618                          00002C6C R
-  7 _SetPlayerTarget_k_KO_Y_T2_196608_1618                          00002C7A R
+  7 _SetPlayerTarget                                                00002ADA GR
+  7 _SetPlayerTarget_k_KO_X_196608_1618                             00002C64 R
+  7 _SetPlayerTarget_k_KO_Y_T1_196608_1618                          00002C6B R
+  7 _SetPlayerTarget_k_KO_Y_T2_196608_1618                          00002C79 R
   7 _SetTeam1Palette                                                000008A4 GR
   7 _SetTeam2Palette                                                000008D1 GR
-  7 _SetTeamsPresentationSpritesPosition                            00002960 GR
-  7 _SetTeamsPresentationSpritesPosition_k_PlayerRoles_65537_160    00002AB3 R
-  7 _ShowField                                                      00002C88 GR
-  7 _ShowHeaderInfo                                                 00002884 GR
+  7 _SetTeamsPresentationSpritesPosition                            0000295F GR
+  7 _SetTeamsPresentationSpritesPosition_k_PlayerRoles_65537_160    00002AB2 R
+  7 _ShowField                                                      00002C87 GR
+  7 _ShowHeaderInfo                                                 00002883 GR
   7 _ShowMenu                                                       00000460 GR
-  7 _TickActiveFieldZone                                            00001631 GR
-  7 _TickBallCollision                                              0000236E GR
-  7 _TickBallFlying                                                 00000D0E GR
-  7 _TickCheckBallBoundaries                                        000018E6 GR
-  7 _TickGoalkeeperAnimation                                        00001B32 GR
-  7 _TickUpdateTime                                                 0000169E GR
+  7 _TickActiveFieldZone                                            00001630 GR
+  7 _TickBallCollision                                              0000236D GR
+  7 _TickBallFlying                                                 00000D0D GR
+  7 _TickCheckBallBoundaries                                        000018E5 GR
+  7 _TickGoalkeeperAnimation                                        00001B31 GR
+  7 _TickUpdateTime                                                 0000169D GR
     _TimeUp                                                         ******** GX
     _Trampoline_U8                                                  ******** GX
     _Trampoline_U8_P2                                               ******** GX
@@ -65,7 +65,7 @@ Symbol Table
 
     _Trampoline_VOID_P1                                             ******** GX
     _Trampoline_VOID_P2                                             ******** GX
-  7 _UpdatePassTarget                                               00001F44 GR
+  7 _UpdatePassTarget                                               00001F43 GR
   1 _UpdatePassTarget_passUpdateTimer_65537_1547                    00000000 R
     _V9990_InitPalette                                              ******** GX
     _V9990_LoadButtonsImageData                                     ******** GX
@@ -88,19 +88,19 @@ Symbol Table
     ___mulsint2slong                                                ******** GX
   7 ___str_0                                                        00000875 R
   7 ___str_1                                                        0000088C R
-  7 ___str_10                                                       0000283D R
-  7 ___str_11                                                       00002841 R
-  7 ___str_12                                                       0000295A R
-  7 ___str_13                                                       0000295C R
-  7 ___str_14                                                       0000295E R
-  7 ___str_2                                                        0000178E R
-  7 ___str_3                                                        000017D4 R
-  7 ___str_4                                                        000018DD R
-  7 ___str_5                                                        00002829 R
-  7 ___str_6                                                        0000282D R
-  7 ___str_7                                                        00002831 R
-  7 ___str_8                                                        00002835 R
-  7 ___str_9                                                        00002839 R
+  7 ___str_10                                                       0000283C R
+  7 ___str_11                                                       00002840 R
+  7 ___str_12                                                       00002959 R
+  7 ___str_13                                                       0000295B R
+  7 ___str_14                                                       0000295D R
+  7 ___str_2                                                        0000178D R
+  7 ___str_3                                                        000017D3 R
+  7 ___str_4                                                        000018DC R
+  7 ___str_5                                                        00002828 R
+  7 ___str_6                                                        0000282C R
+  7 ___str_7                                                        00002830 R
+  7 ___str_8                                                        00002834 R
+  7 ___str_9                                                        00002838 R
     __divsint                                                       ******** GX
     __divslong                                                      ******** GX
     __divuint                                                       ******** GX
@@ -429,7 +429,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        8   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG4                                      size     2D58   flags    0
+   7 _SEG4                                      size     2D57   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
