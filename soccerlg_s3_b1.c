@@ -644,23 +644,35 @@ void TickTeamJoystick(u8 direction){
 				// SLIDE TACKLE 'ALWAYS' LOGIC
                 // Select pose based on relative position (Quadrant)
                 u8 slidePose = 0;
+                u8 slideDir = DIRECTION_NONE;
                 
                 // dx = Player.X - Ball.X
                 // dy = Player.Y - Ball.Y
                 
                 if (dy < 0) {
                     // Player is ABOVE Ball (Up)
-                    if (dx < 0) slidePose = PLAYER_POSE_TACKLE_FROM_UP_LEFT;    // UP-LEFT -> Slides towards Bottom-Right?
-                    else        slidePose = PLAYER_POSE_TACKLE_FROM_UP_RIGHT;   // UP-RIGHT -> Slides towards Bottom-Left?
+                    if (dx < 0) {
+                        slidePose = PLAYER_POSE_TACKLE_FROM_UP_LEFT;    // UP-LEFT -> Slides towards Bottom-Right
+                        slideDir = DIRECTION_DOWN_RIGHT;
+                    } else {
+                        slidePose = PLAYER_POSE_TACKLE_FROM_UP_RIGHT;   // UP-RIGHT -> Slides towards Bottom-Left
+                        slideDir = DIRECTION_DOWN_LEFT;
+                    }
                 } else {
                     // Player is BELOW Ball (Down)
-                    if (dx < 0) slidePose = PLAYER_POSE_TACKLE_FROM_DOWN_LEFT;  // DOWN-LEFT -> Slides towards Top-Right?
-                    else        slidePose = PLAYER_POSE_TACKLE_FROM_DOWN_RIGHT; // DOWN-RIGHT -> Slides towards Top-Left?
+                    if (dx < 0) {
+                        slidePose = PLAYER_POSE_TACKLE_FROM_DOWN_LEFT;  // DOWN-LEFT -> Slides towards Top-Right
+                        slideDir = DIRECTION_UP_RIGHT;
+                    } else {
+                        slidePose = PLAYER_POSE_TACKLE_FROM_DOWN_RIGHT; // DOWN-RIGHT -> Slides towards Top-Left
+                        slideDir = DIRECTION_UP_LEFT;
+                    }
                 }
 				PlayAyFx(AYFX_TACKLE);
 				
                 if (slidePose != 0) {
 					g_Players[playerId].PatternId = slidePose;
+                    g_Players[playerId].Direction = slideDir;
 				}
 
 				// Steal the ball!

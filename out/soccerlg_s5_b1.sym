@@ -8,7 +8,7 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     _GetClosestPlayerToBall                                         ******** GX
-  7 _GetOffsideLineY                                                000020BE GR
+  7 _GetOffsideLineY                                                000020C2 GR
     _GetTeamStats                                                   ******** GX
     _IsOffside                                                      ******** GX
     _Math_Abs32                                                     ******** GX
@@ -322,7 +322,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG5                                      size     219F   flags    0
+   7 _SEG5                                      size     21A3   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

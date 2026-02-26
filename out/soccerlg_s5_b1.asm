@@ -5347,20 +5347,24 @@ _TimeUp::
 	jp	00102$
 00104$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:954: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
-	ld	hl, #_g_Team2Score
-	ld	a, (hl)
-	ld	iy, #_g_Team1Score
-	sub	a, 0 (iy)
+	ld	a, (#_g_Team2Score)
+	ld	hl, #_g_Team1Score
+	sub	a, (hl)
 	jr	NC, 00114$
 	ld	bc, #0x0001
 	jp	00115$
 00114$:
 	ld	bc, #0x0002
 00115$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:955: TeamVictory(winner);
 	ld	a, c
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:955: Trampoline_VOID_P1(6,TeamVictory,winner);
+	push	af
+	inc	sp
+	ld	de, #_TeamVictory
+	ld	a, #0x06
+	call	_Trampoline_VOID_P1
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:958: }
-	jp	_TeamVictory
+	ret
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:961: u16 GetOffsideLineY(u8 attackingTeamId) {
 ;	---------------------------------
 ; Function GetOffsideLineY

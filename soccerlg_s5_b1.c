@@ -952,7 +952,7 @@ void TimeUp(){
         }
         
         u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
-        TeamVictory(winner);
+        Trampoline_VOID_P1(6,TeamVictory,winner);
     }
 
 }
