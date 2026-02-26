@@ -349,6 +349,10 @@ void TickAI(u8 playerId){
 					if (canGoRight || canGoLeft) {
 						// I can dribble around! DO NOT PASS. 
 						shouldPass = false;
+						// Strong Teams: Prefer passing if blocked, even if dribble is possible
+						if (stats->Speed >= 6) {
+							shouldPass = true;
+						}
 					} else {
 						// Trapped front and sides? Pass.
 						shouldPass = true;
@@ -717,15 +721,16 @@ void TickAI(u8 playerId){
                 
                 if (g_Ball.KickMoveState != 0) {
                      // Simple predictive lead
+                     u8 lead = 32; 
                      switch(g_Ball.Direction) {
-                         case DIRECTION_UP: targetY -= 16; break;
-                         case DIRECTION_DOWN: targetY += 16; break;
-                         case DIRECTION_LEFT: targetX -= 16; break;
-                         case DIRECTION_RIGHT: targetX += 16; break;
-                         case DIRECTION_UP_RIGHT: targetY -= 12; targetX += 12; break;
-                         case DIRECTION_UP_LEFT: targetY -= 12; targetX -= 12; break;
-                         case DIRECTION_DOWN_RIGHT: targetY += 12; targetX += 12; break;
-                         case DIRECTION_DOWN_LEFT: targetY += 12; targetX -= 12; break;
+                         case DIRECTION_UP: targetY -= lead; break;
+                         case DIRECTION_DOWN: targetY += lead; break;
+                         case DIRECTION_LEFT: targetX -= lead; break;
+                         case DIRECTION_RIGHT: targetX += lead; break;
+                         case DIRECTION_UP_RIGHT: targetY -= 24; targetX += 24; break;
+                         case DIRECTION_UP_LEFT: targetY -= 24; targetX -= 24; break;
+                         case DIRECTION_DOWN_RIGHT: targetY += 24; targetX += 24; break;
+                         case DIRECTION_DOWN_LEFT: targetY += 24; targetX -= 24; break;
                      }
                 }
                 g_Players[playerId].TargetX = targetX;

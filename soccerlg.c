@@ -128,7 +128,7 @@ const TeamStats g_TeamStats[] = {
     { 3, 12, 5, 5, 14 }, // AUS (Standard)
     { 6, 15, 8, 9, 14 }, // BRA (Super Fast, Strong, Pass++)
     { 3, 17, 4, 5, 16 }, // ITA (Aggressive++, GK+)
-    { 3, 12, 6, 8, 14 }, // FRA (Pass++)
+    { 6, 15, 8, 9, 14 }, // FRA (Pass++) -> BRAZIL (Index 3 in header)
     { 3, 15, 6, 5, 14 }, // GBR (Aggressive+)
     { 6, 16, 7, 8, 15 }  // GER (Super Fast, Strong, Pass+)
 };

@@ -111,6 +111,7 @@ void InitVariables(){
 	g_Ball.ShotActive = 0;
 	g_Ball.LastTouchTeamId = NO_VALUE;
 	g_Ball.ComingFromRestart = 0;
+	g_Ball.StealCooldown = 0;
 }
 
 // +++ Load presentation image +++
@@ -304,6 +305,17 @@ void MainGameLoop(){
 		if(g_FieldScrollingActionInProgress==NO_VALUE){
             // AI runs during ACTION and GK_BALL
             if(g_MatchStatus == MATCH_IN_ACTION || g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
+                
+                // FORCE CHASER UPDATE (Every Frame for responsiveness)
+                if (g_Ball.PossessionPlayerId != NO_VALUE) {
+                     u8 carrierTeam = g_Players[g_Ball.PossessionPlayerId].TeamId;
+                     u8 chaserTeam = (carrierTeam == TEAM_1) ? TEAM_2 : TEAM_1;
+                     u8 chaserId = GetClosestPlayerToBall(chaserTeam, NO_VALUE);
+                     if (chaserId != NO_VALUE) {
+                          Trampoline_VOID_P1(5,TickAI,chaserId);
+                     }
+                }
+
                 // Referee AI
                 if(AiTickSpeed >= 2){ // Speed up AI cycle (was 5)
 					AiTickSpeed=0;
@@ -583,7 +595,7 @@ void PutBallOnPlayerFeet(u8 playerId){
 
 	// Use KickMoveState for animation if set
 	u8 animStep = g_Ball.KickMoveState;
-	if (animStep > 3) animStep = 3; // Default/Reset to 3 (Close) if NO_VALUE (255)
+	if (animStep > 3) animStep = 4; // Default/Reset to 3 (Close) if NO_VALUE (255)
 
 	u8 currentOffset = DribbleAnimOffsets[animStep];
 	u8 currentOffsetDiag = DribbleAnimOffsetsDiag[animStep];

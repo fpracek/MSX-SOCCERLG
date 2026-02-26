@@ -43,13 +43,13 @@ Area                                    Addr        Size        Decimal Bytes (A
      000015A5  l__SEG51                        
      00001E43  l__SEG6                         
      00002089  l__SEG34                        
-     00002116  l__SEG5                         
+     00002125  l__SEG5                         
      00002675  l__CODE                         
-     000027CB  l__SEG3                         
+     000027E7  l__SEG3                         
      000028A4  l__SEG44                        
      000028F4  l__SEG50                        
      00002D7A  l__SEG4                         
-     000032CF  l__SEG2                         
+     000032F9  l__SEG2                         
      00003320  l__SEG48                        
      0000359A  l__SEG49                        
      000035D9  l__SEG45                        
@@ -738,40 +738,40 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG2                               00028000    000032CF =       13007. bytes (REL,CON)
+_SEG2                               00028000    000032F9 =       13049. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
      00028000  _IsTeamJoystickTriggerPressed      soccerlg_s2_b1
      00028017  _GetJoystickDirection              soccerlg_s2_b1
      00028117  _InitVariables                     soccerlg_s2_b1
-     00028136  _LoadPresentation                  soccerlg_s2_b1
-     000281BD  _TickGameFieldScrolling            soccerlg_s2_b1
-     000282D4  _MainSub                           soccerlg_s2_b1
-     000283FF  _MainGameLoop                      soccerlg_s2_b1
-     000286AB  _TickShowKickOff                   soccerlg_s2_b1
-     00028743  _TickShotCursor                    soccerlg_s2_b1
-     00028844  _EnforcePenaltyBoxRestriction      soccerlg_s2_b1
-     000288F6  _GetPlayerIdByRole                 soccerlg_s2_b1
-     00028951  _GetClosestPlayerToBall            soccerlg_s2_b1
-     00028A74  _SetPlayerBallPossession           soccerlg_s2_b1
-     00028AB2  _PutBallOnPlayerFeet               soccerlg_s2_b1
-     00028FB1  _TickCornerKick                    soccerlg_s2_b1
-     00029993  _IsJoystickTriggerPressed          soccerlg_s2_b1
-     000299AA  _PerformPass                       soccerlg_s2_b1
-     00029D78  _IsOffside                         soccerlg_s2_b1
-     00029E6F  _TickGoalKick                      soccerlg_s2_b1
-     0002A3A4  _GoalkeeperWithBall                soccerlg_s2_b1
-     0002A5AD  _TickPlayerToOwnTarget             soccerlg_s2_b1
-     0002AEC4  _PutPlayerSprite                   soccerlg_s2_b1
-     0002B1A4  _UpdatePlayerPatternByDirection    soccerlg_s2_b1
-     0002B271  _GetPatternIdByPoseAndDirection    soccerlg_s2_b1
+     0002813B  _LoadPresentation                  soccerlg_s2_b1
+     000281C2  _TickGameFieldScrolling            soccerlg_s2_b1
+     000282D9  _MainSub                           soccerlg_s2_b1
+     00028404  _MainGameLoop                      soccerlg_s2_b1
+     000286D5  _TickShowKickOff                   soccerlg_s2_b1
+     0002876D  _TickShotCursor                    soccerlg_s2_b1
+     0002886E  _EnforcePenaltyBoxRestriction      soccerlg_s2_b1
+     00028920  _GetPlayerIdByRole                 soccerlg_s2_b1
+     0002897B  _GetClosestPlayerToBall            soccerlg_s2_b1
+     00028A9E  _SetPlayerBallPossession           soccerlg_s2_b1
+     00028ADC  _PutBallOnPlayerFeet               soccerlg_s2_b1
+     00028FDB  _TickCornerKick                    soccerlg_s2_b1
+     000299BD  _IsJoystickTriggerPressed          soccerlg_s2_b1
+     000299D4  _PerformPass                       soccerlg_s2_b1
+     00029DA2  _IsOffside                         soccerlg_s2_b1
+     00029E99  _TickGoalKick                      soccerlg_s2_b1
+     0002A3CE  _GoalkeeperWithBall                soccerlg_s2_b1
+     0002A5D7  _TickPlayerToOwnTarget             soccerlg_s2_b1
+     0002AEEE  _PutPlayerSprite                   soccerlg_s2_b1
+     0002B1CE  _UpdatePlayerPatternByDirection    soccerlg_s2_b1
+     0002B29B  _GetPatternIdByPoseAndDirection    soccerlg_s2_b1
 ASxxxx Linker V03.00 + NoICE + sdld,  page 19.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG3                               00038000    000027CB =       10187. bytes (REL,CON)
+_SEG3                               00038000    000027E7 =       10215. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -787,10 +787,10 @@ _SEG3                               00038000    000027CB =       10187. bytes (R
      00038547  _PutBallSprite                     soccerlg_s3_b1
      000386AC  _TickPonPonGirlsAnimation          soccerlg_s3_b1
      00038726  _TickTeamJoystick                  soccerlg_s3_b1
-     0003959C  _CornerKick                        soccerlg_s3_b1
-     000399F2  _PeopleMoving                      soccerlg_s3_b1
-     00039A89  _PutPonPonGirlSprite               soccerlg_s3_b1
-     00039B38  _TickThrowIn                       soccerlg_s3_b1
+     000395B8  _CornerKick                        soccerlg_s3_b1
+     00039A0E  _PeopleMoving                      soccerlg_s3_b1
+     00039AA5  _PutPonPonGirlSprite               soccerlg_s3_b1
+     00039B54  _TickThrowIn                       soccerlg_s3_b1
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 20.
 Hexadecimal  [32-Bits]
@@ -841,13 +841,13 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG5                               00058000    00002116 =        8470. bytes (REL,CON)
+_SEG5                               00058000    00002125 =        8485. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
      00058000  _TickAI                            soccerlg_s5_b1
-     00059FC5  _TimeUp                            soccerlg_s5_b1
-     0005A035  _GetOffsideLineY                   soccerlg_s5_b1
+     00059FD4  _TimeUp                            soccerlg_s5_b1
+     0005A044  _GetOffsideLineY                   soccerlg_s5_b1
 ASxxxx Linker V03.00 + NoICE + sdld,  page 22.
 Hexadecimal  [32-Bits]
 

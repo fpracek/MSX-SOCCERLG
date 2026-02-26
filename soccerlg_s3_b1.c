@@ -641,6 +641,9 @@ void TickTeamJoystick(u8 direction){
 			// Hitbox for tackle: 16x16 pixels approx
 			if (dx > -16 && dx < 16 && dy > -16 && dy < 16) {
 				
+				// 50% Chance to succeed (Balance for fast teams)
+				if ((g_FrameCounter % 2) == 0) return;
+
 				// SLIDE TACKLE 'ALWAYS' LOGIC
                 // Select pose based on relative position (Quadrant)
                 u8 slidePose = 0;
@@ -665,6 +668,7 @@ void TickTeamJoystick(u8 direction){
 
 				// Steal the ball!
 				Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
+				g_Ball.StealCooldown = 45; // Protect possession for 0.75s
 				
 				if (slidePose != 0) {
 					g_Players[playerId].Status = PLAYER_STATUS_POSITIONED; // Lock visual (Override HAS_BALL)

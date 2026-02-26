@@ -8,7 +8,7 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     _GetClosestPlayerToBall                                         ******** GX
-  7 _GetOffsideLineY                                                00002035 GR
+  7 _GetOffsideLineY                                                00002044 GR
     _GetTeamStats                                                   ******** GX
     _IsOffside                                                      ******** GX
     _Math_Abs32                                                     ******** GX
@@ -19,7 +19,7 @@ Symbol Table
     _PutPonPonGirlSprite                                            ******** GX
     _TeamVictory                                                    ******** GX
   7 _TickAI                                                         00000000 GR
-  7 _TimeUp                                                         00001FC5 GR
+  7 _TimeUp                                                         00001FD4 GR
     _Trampoline_BOOL_P1                                             ******** GX
     _Trampoline_U8_P2                                               ******** GX
     _Trampoline_VOID                                                ******** GX
@@ -320,7 +320,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG5                                      size     2116   flags    0
+   7 _SEG5                                      size     2125   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

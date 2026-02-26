@@ -353,10 +353,10 @@ _TickAI::
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:25: if(g_MatchStatus==MATCH_IN_ACTION || g_MatchStatus == MATCH_BALL_ON_GOALKEEPER){
 	ld	a,(_g_MatchStatus+0)
 	cp	a,#0x0c
-	jr	Z, 00710$
+	jr	Z, 00712$
 	sub	a, #0x0d
-	jp	NZ,00725$
-00710$:
+	jp	NZ,00727$
+00712$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:31: u16 refX = g_Players[playerId].X;
 	ld	c, -3 (ix)
 	ld	b, #0x00
@@ -563,9 +563,9 @@ _TickAI::
 	cp	a, e
 	ld	a, #0x00
 	sbc	a, d
-	jp	PO, 02280$
+	jp	PO, 02287$
 	xor	a, #0x80
-02280$:
+02287$:
 	jp	P, 00123$
 	ld	-1 (ix), #0x05
 00123$:
@@ -592,9 +592,9 @@ _TickAI::
 	cp	a, d
 	ld	a, #0x00
 	sbc	a, l
-	jp	PO, 02281$
+	jp	PO, 02288$
 	xor	a, #0x80
-02281$:
+02288$:
 	jp	P, 00128$
 	ld	e, #0x01
 00128$:
@@ -607,9 +607,9 @@ _TickAI::
 	xor	a, a
 	cp	a, c
 	sbc	a, b
-	jp	PO, 02282$
+	jp	PO, 02289$
 	xor	a, #0x80
-02282$:
+02289$:
 	rlca
 	and	a,#0x01
 	ld	c, a
@@ -844,14 +844,14 @@ _TickAI::
 	ld	(hl), a
 	inc	hl
 	ld	(hl), a
-	jp	00725$
+	jp	00727$
 00171$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:128: g_Players[playerId].Status = PLAYER_STATUS_POSITIONED; // Allow rest
 	ld	(hl), #0x04
 	inc	hl
 	ld	(hl), #0x00
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:131: return;
-	jp	00725$
+	jp	00727$
 00174$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:133: u8 playerTeamId = g_Players[playerId].TeamId;
 	ld	a, #<(_g_Players)
@@ -957,13 +957,13 @@ _TickAI::
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:159: if (ballPossessionByPlayerTeam) {
 	ld	a, -6 (ix)
 	or	a, a
-	jp	Z, 00498$
+	jp	Z, 00500$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:162: if (g_Ball.PossessionPlayerId == playerId) {
 	ld	a, (#_g_Ball + 6)
 	ld	-1 (ix), a
 	ld	a, -3 (ix)
 	sub	a, -1 (ix)
-	jp	NZ,00377$
+	jp	NZ,00379$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:165: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) return;
 	pop	bc
 	push	bc
@@ -972,14 +972,14 @@ _TickAI::
 	ld	a, (hl)
 	ld	-33 (ix), a
 	or	a, a
-	jp	Z,00725$
+	jp	Z,00727$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:171: if (playerTeamId == TEAM_1) { 
 	ld	a, -36 (ix)
 	dec	a
 	ld	a, #0x01
-	jr	Z, 02316$
+	jr	Z, 02323$
 	xor	a, a
-02316$:
+02323$:
 	ld	-32 (ix), a
 	or	a, a
 	jr	Z, 00192$
@@ -1073,7 +1073,7 @@ _TickAI::
 	xor	a, a
 	ld	-2 (ix), a
 	ld	-1 (ix), a
-00713$:
+00715$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:197: if (g_Players[i].TeamId == playerTeamId) continue;
 	ld	c, -2 (ix)
 	ld	b, -1 (ix)
@@ -1173,9 +1173,9 @@ _TickAI::
 	cp	a, -9 (ix)
 	ld	a, #0xff
 	sbc	a, -8 (ix)
-	jp	PO, 02320$
+	jp	PO, 02327$
 	xor	a, #0x80
-02320$:
+02327$:
 	jp	P, 00211$
 	ld	-10 (ix), #0x01
 00211$:
@@ -1189,9 +1189,9 @@ _TickAI::
 	xor	a, a
 	cp	a, -9 (ix)
 	sbc	a, -8 (ix)
-	jp	PO, 02321$
+	jp	PO, 02328$
 	xor	a, #0x80
-02321$:
+02328$:
 	rlca
 	and	a,#0x01
 	ld	c, a
@@ -1215,12 +1215,12 @@ _TickAI::
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:221: u8 safeDist = isBehind ? 12 : 16; 
 	ld	a, -4 (ix)
 	or	a, a
-	jr	Z, 00727$
+	jr	Z, 00729$
 	ld	bc, #0x000c
-	jp	00728$
-00727$:
+	jp	00730$
+00729$:
 	ld	bc, #0x0010
-00728$:
+00730$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:222: if (relX > -safeDist && relX < safeDist && relY > -safeDist && relY < safeDist) {
 	ld	a, c
 	ld	b, #0x00
@@ -1237,34 +1237,34 @@ _TickAI::
 	sub	a, -5 (ix)
 	ld	a, -6 (ix)
 	sbc	a, -4 (ix)
-	jp	PO, 02322$
+	jp	PO, 02329$
 	xor	a, #0x80
-02322$:
+02329$:
 	jp	P, 00224$
 	ld	b, #0x00
 	ld	a, -14 (ix)
 	sub	a, c
 	ld	a, -13 (ix)
 	sbc	a, b
-	jp	PO, 02323$
+	jp	PO, 02330$
 	xor	a, #0x80
-02323$:
+02330$:
 	jp	P, 00224$
 	ld	a, -7 (ix)
 	sub	a, -9 (ix)
 	ld	a, -6 (ix)
 	sbc	a, -8 (ix)
-	jp	PO, 02324$
+	jp	PO, 02331$
 	xor	a, #0x80
-02324$:
+02331$:
 	jp	P, 00224$
 	ld	a, -12 (ix)
 	sub	a, c
 	ld	a, -11 (ix)
 	sbc	a, b
-	jp	PO, 02325$
+	jp	PO, 02332$
 	xor	a, #0x80
-02325$:
+02332$:
 	jp	P, 00224$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:223: dangerousOpponent = true;
 	ld	-19 (ix), #0x01
@@ -1277,9 +1277,9 @@ _TickAI::
 	cp	a, -14 (ix)
 	ld	a, #0xff
 	sbc	a, -13 (ix)
-	jp	PO, 02326$
+	jp	PO, 02333$
 	xor	a, #0x80
-02326$:
+02333$:
 	jp	P, 00231$
 	ld	a, -5 (ix)
 	sub	a, #0x0a
@@ -1317,9 +1317,9 @@ _TickAI::
 	cp	a, -12 (ix)
 	ld	a, #0xff
 	sbc	a, -11 (ix)
-	jp	PO, 02327$
+	jp	PO, 02334$
 	xor	a, #0x80
-02327$:
+02334$:
 	jp	P, 00244$
 00240$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:233: if (relX >= 0 && relX < 24) obstacleRight = true; // Obstacle is to my right
@@ -1347,17 +1347,17 @@ _TickAI::
 	cp	a, -14 (ix)
 	ld	a, #0xff
 	sbc	a, -13 (ix)
-	jp	PO, 02328$
+	jp	PO, 02335$
 	xor	a, #0x80
-02328$:
+02335$:
 	jp	P, 00244$
 	ld	-22 (ix), #0x01
 00244$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:196: for(i=0; i<14; i++) { 
 	inc	-2 (ix)
-	jr	NZ, 02329$
+	jr	NZ, 02336$
 	inc	-1 (ix)
-02329$:
+02336$:
 	ld	a, -2 (ix)
 	sub	a, #0x0e
 	ld	a, -1 (ix)
@@ -1365,7 +1365,7 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x80
-	jp	C, 00713$
+	jp	C, 00715$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:243: bool isHumanControlled = false;
 	ld	-2 (ix), #0x00
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:244: if ((playerTeamId == TEAM_1 && g_Team1ActivePlayer == playerId) || 
@@ -1559,11 +1559,11 @@ _TickAI::
 	sub	a, -7 (ix)
 	ld	a, -1 (ix)
 	sbc	a, -6 (ix)
-	jp	PO, 02335$
+	jp	PO, 02342$
 	xor	a, #0x80
-02335$:
+02342$:
 	jp	P, 00288$
-	jp	00725$
+	jp	00727$
 00288$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:311: u16 shotX = 86 + ((g_FrameCounter + playerId * 13) % 68);
 	ld	a, -3 (ix)
@@ -1643,7 +1643,7 @@ _TickAI::
 	ld	a, #0x04
 	call	_Trampoline_VOID_16_P2
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:323: return;
-	jp	00725$
+	jp	00727$
 00303$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:329: bool shouldPass = false;
 	ld	-5 (ix), #0x00
@@ -1654,66 +1654,74 @@ _TickAI::
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:338: if (dangerousOpponent) {
 	ld	a, -19 (ix)
 	or	a, a
-	jr	Z, 00314$
+	jr	Z, 00316$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:340: shouldPass = true;
 	ld	-5 (ix), #0x01
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:341: isPanicPass = true;
 	ld	-1 (ix), #0x01
-	jp	00315$
-00314$:
+	jp	00317$
+00316$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:343: else if (obstacleFront) {
 	ld	a, -21 (ix)
 	or	a, a
-	jr	Z, 00311$
+	jr	Z, 00313$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:346: bool canGoRight = (g_Players[playerId].X < FIELD_BOUND_X_RIGHT - 20) && !obstacleRight;
 	ld	a, -27 (ix)
 	sub	a, #0xd8
 	ld	a, -26 (ix)
 	sbc	a, #0x00
-	jr	NC, 00729$
+	jr	NC, 00731$
 	ld	a, -23 (ix)
 	or	a, a
-	jr	Z, 00730$
-00729$:
-	ld	-5 (ix), #0x00
-	jp	00731$
-00730$:
-	ld	-5 (ix), #0x01
+	jr	Z, 00732$
 00731$:
+	ld	-5 (ix), #0x00
+	jp	00733$
+00732$:
+	ld	-5 (ix), #0x01
+00733$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:347: bool canGoLeft = (g_Players[playerId].X > FIELD_BOUND_X_LEFT + 20) && !obstacleLeft;
 	ld	a, #0x1e
 	cp	a, -27 (ix)
 	ld	a, #0x00
 	sbc	a, -26 (ix)
-	jr	NC, 00732$
+	jr	NC, 00734$
 	ld	a, -22 (ix)
 	or	a, a
-	jr	Z, 00733$
-00732$:
-	ld	-6 (ix), #0x00
-	jp	00734$
-00733$:
-	ld	-6 (ix), #0x01
+	jr	Z, 00735$
 00734$:
+	ld	-6 (ix), #0x00
+	jp	00736$
+00735$:
+	ld	-6 (ix), #0x01
+00736$:
 	ld	c, -6 (ix)
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:349: if (canGoRight || canGoLeft) {
 	ld	a, -5 (ix)
 	or	a,a
-	jr	NZ, 00304$
+	jr	NZ, 00306$
 	or	a,c
-	jr	Z, 00305$
-00304$:
+	jr	Z, 00307$
+00306$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:351: shouldPass = false;
 	ld	-5 (ix), #0x00
-	jp	00315$
-00305$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:353: if (stats->Speed >= 6) {
+	ld	l, -35 (ix)
+	ld	h, -34 (ix)
+	ld	a, (hl)
+	sub	a, #0x06
+	jr	C, 00317$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:354: shouldPass = true;
 	ld	-5 (ix), #0x01
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:355: isPanicPass = true;
+	jp	00317$
+00307$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:358: shouldPass = true;
+	ld	-5 (ix), #0x01
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:359: isPanicPass = true;
 	ld	-1 (ix), #0x01
-	jp	00315$
-00311$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:361: if ((g_FrameCounter % 10) < stats->PassFreq) checkPassing = true;
+	jp	00317$
+00313$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:365: if ((g_FrameCounter % 10) < stats->PassFreq) checkPassing = true;
 	ld	a, (_g_FrameCounter+0)
 	ld	-7 (ix), a
 	ld	-6 (ix), #0x00
@@ -1744,35 +1752,35 @@ _TickAI::
 	sub	a, -7 (ix)
 	ld	a, -8 (ix)
 	sbc	a, -6 (ix)
-	jp	PO, 02339$
+	jp	PO, 02346$
 	xor	a, #0x80
-02339$:
-	jp	P, 00315$
+02346$:
+	jp	P, 00317$
 	ld	-4 (ix), #0x01
-00315$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:364: if (checkPassing) {
+00317$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:368: if (checkPassing) {
 	ld	a, -4 (ix)
 	or	a, a
-	jr	Z, 00317$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:367: shouldPass = true; 
+	jr	Z, 00319$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:371: shouldPass = true; 
 	ld	-5 (ix), #0x01
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:368: isPanicPass = false;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:372: isPanicPass = false;
 	ld	-1 (ix), #0x00
-00317$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:371: if (shouldPass) {
+00319$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:375: if (shouldPass) {
 	ld	a, -5 (ix)
 	or	a, a
-	jp	Z, 00364$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:372: if (!isHumanControlled) {
+	jp	Z, 00366$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:376: if (!isHumanControlled) {
 	ld	a, -2 (ix)
 	or	a, a
-	jp	NZ, 00364$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:373: u8 bestT = NO_VALUE;
+	jp	NZ, 00366$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:377: u8 bestT = NO_VALUE;
 	ld	-2 (ix), #0xff
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:374: i16 bestScore = -30000;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:378: i16 bestScore = -30000;
 	ld	-9 (ix), #0xd0
 	ld	-8 (ix), #0x8a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:376: for(t=0; t<14; t++) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:380: for(t=0; t<14; t++) {
 	ld	a, -35 (ix)
 	add	a, #0x03
 	ld	-7 (ix), a
@@ -1782,8 +1790,8 @@ _TickAI::
 	xor	a, a
 	ld	-5 (ix), a
 	ld	-4 (ix), a
-00714$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:377: if(g_Players[t].TeamId != playerTeamId) continue;
+00716$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:381: if(g_Players[t].TeamId != playerTeamId) continue;
 	ld	c, -5 (ix)
 	ld	b, -4 (ix)
 	ld	l, c
@@ -1803,22 +1811,22 @@ _TickAI::
 	add	hl,bc
 	ld	a,-36 (ix)
 	sub	a,(hl)
-	jp	NZ,00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:378: if(t == playerId) continue;
+	jp	NZ,00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:382: if(t == playerId) continue;
 	ld	c, -3 (ix)
 	ld	b, #0x00
 	ld	l, -5 (ix)
 	ld	h, -4 (ix)
 	cp	a, a
 	sbc	hl, bc
-	jp	Z,00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:380: if (stats->PassFreq < 8) {
+	jp	Z,00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:384: if (stats->PassFreq < 8) {
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	a, (hl)
 	sub	a, #0x08
-	jr	NC, 00325$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:381: if(g_Players[t].Status == PLAYER_STATUS_NONE) continue;
+	jr	NC, 00327$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:385: if(g_Players[t].Status == PLAYER_STATUS_NONE) continue;
 	ld	c, -11 (ix)
 	ld	b, -10 (ix)
 	ld	hl, #18
@@ -1826,17 +1834,17 @@ _TickAI::
 	ld	a, (hl)
 	inc	hl
 	or	a, (hl)
-	jp	Z, 00353$
-00325$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:383: if(g_Players[t].Role == PLAYER_ROLE_GOALKEEPER) continue;
+	jp	Z, 00355$
+00327$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:387: if(g_Players[t].Role == PLAYER_ROLE_GOALKEEPER) continue;
 	ld	c, -11 (ix)
 	ld	b, -10 (ix)
 	ld	hl, #13
 	add	hl, bc
 	ld	a, (hl)
 	or	a, a
-	jp	Z, 00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:386: bool isOffside=Trampoline_BOOL_P1(2,IsOffside,t);
+	jp	Z, 00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:390: bool isOffside=Trampoline_BOOL_P1(2,IsOffside,t);
 	ld	a, -5 (ix)
 	ld	-16 (ix), a
 	push	af
@@ -1844,10 +1852,10 @@ _TickAI::
 	ld	de, #_IsOffside
 	ld	a, #0x02
 	call	_Trampoline_BOOL_P1
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:387: if (isOffside) continue;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:391: if (isOffside) continue;
 	or	a, a
-	jp	NZ, 00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:389: i16 dx = (i16)g_Players[t].X - (i16)g_Players[playerId].X;
+	jp	NZ, 00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:393: i16 dx = (i16)g_Players[t].X - (i16)g_Players[playerId].X;
 	ld	l, -11 (ix)
 ;	spillPairReg hl
 ;	spillPairReg hl
@@ -1871,7 +1879,7 @@ _TickAI::
 	sbc	a, d
 	ld	-18 (ix), c
 	ld	-17 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:390: i16 dy = (i16)g_Players[t].Y - (i16)g_Players[playerId].Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:394: i16 dy = (i16)g_Players[t].Y - (i16)g_Players[playerId].Y;
 	ld	l, -11 (ix)
 	ld	h, -10 (ix)
 	ld	a, (hl)
@@ -1896,58 +1904,58 @@ _TickAI::
 	ld	-13 (ix), a
 	ld	a, -10 (ix)
 	ld	-12 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:391: u16 adx = (dx < 0) ? -dx : dx;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:395: u16 adx = (dx < 0) ? -dx : dx;
 	ld	a, -18 (ix)
 	ld	-11 (ix), a
 	ld	a, -17 (ix)
 	ld	-10 (ix), a
 	bit	7, -10 (ix)
-	jr	Z, 00735$
+	jr	Z, 00737$
 	xor	a, a
 	sub	a, -18 (ix)
 	ld	-11 (ix), a
 	sbc	a, a
 	sub	a, -17 (ix)
 	ld	-10 (ix), a
-	jp	00736$
-00735$:
+	jp	00738$
+00737$:
 	ld	a, -18 (ix)
 	ld	-11 (ix), a
 	ld	a, -17 (ix)
 	ld	-10 (ix), a
-00736$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:392: u16 ady = (dy < 0) ? -dy : dy;
+00738$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:396: u16 ady = (dy < 0) ? -dy : dy;
 	ld	b, -12 (ix)
 	bit	7, b
-	jr	Z, 00737$
+	jr	Z, 00739$
 	xor	a, a
 	sub	a, -13 (ix)
 	ld	-18 (ix), a
 	sbc	a, a
 	sub	a, -12 (ix)
 	ld	-17 (ix), a
-	jp	00738$
-00737$:
+	jp	00740$
+00739$:
 	ld	a, -13 (ix)
 	ld	-18 (ix), a
 	ld	a, -12 (ix)
 	ld	-17 (ix), a
-00738$:
+00740$:
 	ld	c, -18 (ix)
 	ld	b, -17 (ix)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:393: if (adx < 40 && ady < 40) continue; // Minimum pass distance
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:397: if (adx < 40 && ady < 40) continue; // Minimum pass distance
 	ld	a, -11 (ix)
 	sub	a, #0x28
 	ld	a, -10 (ix)
 	sbc	a, #0x00
-	jr	NC, 00331$
+	jr	NC, 00333$
 	ld	a, c
 	sub	a, #0x28
 	ld	a, b
 	sbc	a, #0x00
-	jp	C, 00353$
-00331$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:396: if (g_Players[t].Y < g_FieldCurrentYPosition - 40 || 
+	jp	C, 00355$
+00333$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:400: if (g_Players[t].Y < g_FieldCurrentYPosition - 40 || 
 	ld	a, (_g_FieldCurrentYPosition+0)
 	add	a, #0xd8
 	ld	e, a
@@ -1960,34 +1968,34 @@ _TickAI::
 	sub	a, e
 	ld	a, b
 	sbc	a, d
-	jp	C, 00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:397: g_Players[t].Y > (g_FieldCurrentYPosition + 252)) continue;
+	jp	C, 00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:401: g_Players[t].Y > (g_FieldCurrentYPosition + 252)) continue;
 	ld	hl, (_g_FieldCurrentYPosition)
 	ld	de, #0x00fc
 	add	hl, de
 	xor	a, a
 	sbc	hl, bc
-	jp	C, 00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:399: i16 advanceScore = (playerTeamId == TEAM_1) ? -dy : dy;
+	jp	C, 00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:403: i16 advanceScore = (playerTeamId == TEAM_1) ? -dy : dy;
 	ld	a, -32 (ix)
 	or	a, a
-	jr	Z, 00739$
+	jr	Z, 00741$
 	xor	a, a
 	sub	a, -13 (ix)
 	ld	c, a
 	sbc	a, a
 	sub	a, -12 (ix)
-	jp	00740$
-00739$:
+	jp	00742$
+00741$:
 	ld	c, -13 (ix)
 	ld	a, -12 (ix)
-00740$:
+00742$:
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:402: if (!isPanicPass) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:406: if (!isPanicPass) {
 	ld	a, -1 (ix)
 	or	a, a
-	jr	NZ, 00346$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:403: bool highSkill = (stats->PassFreq >= 8);
+	jr	NZ, 00348$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:407: bool highSkill = (stats->PassFreq >= 8);
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	a, (hl)
@@ -1996,24 +2004,24 @@ _TickAI::
 	rla
 	xor	a, #0x01
 	ld	e, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:404: bool allowSwitch = (highSkill && adx > 60); // Strong teams switch play (easier width)
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:408: bool allowSwitch = (highSkill && adx > 60); // Strong teams switch play (easier width)
 	or	a, a
-	jr	Z, 00741$
+	jr	Z, 00743$
 	ld	a, #0x3c
 	cp	a, -11 (ix)
 	ld	a, #0x00
 	sbc	a, -10 (ix)
-	jr	C, 00742$
-00741$:
-	xor	a, a
-	jp	00743$
-00742$:
-	ld	a, #0x01
+	jr	C, 00744$
 00743$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:405: if (allowSwitch) {
+	xor	a, a
+	jp	00745$
+00744$:
+	ld	a, #0x01
+00745$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:409: if (allowSwitch) {
 	or	a, a
-	jr	Z, 00341$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:406: if (advanceScore < -10) continue; // Allow flat/slight back for wide balls
+	jr	Z, 00343$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:410: if (advanceScore < -10) continue; // Allow flat/slight back for wide balls
 	ld	a, c
 	sub	a, #0xf6
 	ld	a, b
@@ -2021,30 +2029,30 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x7f
-	jr	NC, 00347$
-	jp	00353$
-00341$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:408: i16 minAdv = highSkill ? 20 : 40;
+	jr	NC, 00349$
+	jp	00355$
+00343$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:412: i16 minAdv = highSkill ? 20 : 40;
 	ld	a, e
 	or	a, a
-	jr	Z, 00744$
+	jr	Z, 00746$
 	ld	de, #0x0014
-	jp	00745$
-00744$:
+	jp	00747$
+00746$:
 	ld	de, #0x0028
-00745$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:409: if (advanceScore < minAdv) continue; // Must gain ground
+00747$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:413: if (advanceScore < minAdv) continue; // Must gain ground
 	ld	a, c
 	sub	a, e
 	ld	a, b
 	sbc	a, d
-	jp	PO, 02343$
+	jp	PO, 02350$
 	xor	a, #0x80
-02343$:
-	jp	M, 00353$
-	jp	00347$
-00346$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:413: if (advanceScore < -150) continue;
+02350$:
+	jp	M, 00355$
+	jp	00349$
+00348$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:417: if (advanceScore < -150) continue;
 	ld	e, c
 	ld	d, b
 	ld	a, e
@@ -2054,61 +2062,61 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x7f
-	jr	C, 00353$
-00347$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:417: if (stats->PassFreq >= 8) {
+	jr	C, 00355$
+00349$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:421: if (stats->PassFreq >= 8) {
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	l, (hl)
 ;	spillPairReg hl
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:418: score = advanceScore + (adx/4); // Reward width (Switch play)
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:422: score = advanceScore + (adx/4); // Reward width (Switch play)
 	ld	e, -11 (ix)
 	ld	d, -10 (ix)
 	srl	d
 	rr	e
 	srl	d
 	rr	e
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:417: if (stats->PassFreq >= 8) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:421: if (stats->PassFreq >= 8) {
 	ld	a, l
 	sub	a, #0x08
-	jr	C, 00349$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:418: score = advanceScore + (adx/4); // Reward width (Switch play)
+	jr	C, 00351$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:422: score = advanceScore + (adx/4); // Reward width (Switch play)
 	ld	l, c
 	ld	h, b
 	add	hl, de
 	ld	c, l
 	ld	b, h
-	jp	00350$
-00349$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:420: score = advanceScore - (adx/4); // Penalize width (Direct play)
+	jp	00352$
+00351$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:424: score = advanceScore - (adx/4); // Penalize width (Direct play)
 	ld	a, c
 	sub	a, e
 	ld	c, a
 	ld	a, b
 	sbc	a, d
 	ld	b, a
-00350$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:423: if (score > bestScore) {
+00352$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:427: if (score > bestScore) {
 	ld	a, -9 (ix)
 	sub	a, c
 	ld	a, -8 (ix)
 	sbc	a, b
-	jp	PO, 02344$
+	jp	PO, 02351$
 	xor	a, #0x80
-02344$:
-	jp	P, 00353$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:424: bestScore = score;
+02351$:
+	jp	P, 00355$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:428: bestScore = score;
 	ld	-9 (ix), c
 	ld	-8 (ix), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:425: bestT = t;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:429: bestT = t;
 	ld	a, -16 (ix)
 	ld	-2 (ix), a
-00353$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:376: for(t=0; t<14; t++) {
+00355$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:380: for(t=0; t<14; t++) {
 	inc	-5 (ix)
-	jr	NZ, 02345$
+	jr	NZ, 02352$
 	inc	-4 (ix)
-02345$:
+02352$:
 	ld	a, -5 (ix)
 	sub	a, #0x0e
 	ld	a, -4 (ix)
@@ -2116,78 +2124,78 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x80
-	jp	C, 00714$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:430: if (bestT != NO_VALUE) {
+	jp	C, 00716$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:434: if (bestT != NO_VALUE) {
 	ld	a, -2 (ix)
 	inc	a
-	jr	Z, 00364$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:433: i16 threshold = isPanicPass ? -80 : 10;
+	jr	Z, 00366$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:437: i16 threshold = isPanicPass ? -80 : 10;
 	ld	a, -1 (ix)
 	or	a, a
-	jr	Z, 00746$
+	jr	Z, 00748$
 	ld	de, #0xffb0
-	jp	00747$
-00746$:
+	jp	00749$
+00748$:
 	ld	de, #0x000a
-00747$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:435: if (bestScore > threshold) {
+00749$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:439: if (bestScore > threshold) {
 	ld	a, e
 	sub	a, -9 (ix)
 	ld	a, d
 	sbc	a, -8 (ix)
-	jp	PO, 02347$
+	jp	PO, 02354$
 	xor	a, #0x80
-02347$:
-	jp	P, 00364$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:436: u8 waitTime = (stats->PassFreq >= 8) ? 8 : 15; // Faster release for skill teams
+02354$:
+	jp	P, 00366$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:440: u8 waitTime = (stats->PassFreq >= 8) ? 8 : 15; // Faster release for skill teams
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	a, (hl)
 	sub	a, #0x08
-	jr	C, 00748$
+	jr	C, 00750$
 	ld	-5 (ix), #0x08
 	ld	-4 (ix), #0
-	jp	00749$
-00748$:
+	jp	00751$
+00750$:
 	ld	-5 (ix), #0x0f
 	ld	-4 (ix), #0
-00749$:
+00751$:
 	ld	a, -5 (ix)
 	ld	-4 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:437: if (g_Ball.PossessionTimer < waitTime) return; 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:441: if (g_Ball.PossessionTimer < waitTime) return; 
 	ld	a, (#_g_Ball + 28)
 	ld	-1 (ix), a
 	sub	a, -4 (ix)
-	jp	C,00725$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:438: Trampoline_VOID_P1(2,PerformPass,bestT);
+	jp	C,00727$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:442: Trampoline_VOID_P1(2,PerformPass,bestT);
 	ld	a, -2 (ix)
 	push	af
 	inc	sp
 	ld	de, #_PerformPass
 	ld	a, #0x02
 	call	_Trampoline_VOID_P1
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:439: return; // End tick
-	jp	00725$
-00364$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:445: u16 finalTargetX = targetX_Goal;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:443: return; // End tick
+	jp	00727$
+00366$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:449: u16 finalTargetX = targetX_Goal;
 	ld	a, -25 (ix)
 	ld	-2 (ix), a
 	ld	a, -24 (ix)
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:446: u16 finalTargetY = targetY_Goal;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:450: u16 finalTargetY = targetY_Goal;
 	ld	a, -31 (ix)
 	ld	-5 (ix), a
 	ld	a, -30 (ix)
 	ld	-4 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:448: if (obstacleFront) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:452: if (obstacleFront) {
 	ld	a, -21 (ix)
 	or	a, a
-	jp	Z, 00375$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:449: if (!obstacleRight) {
+	jp	Z, 00377$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:453: if (!obstacleRight) {
 	ld	a, -23 (ix)
 	or	a, a
-	jr	NZ, 00372$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:450: finalTargetX = g_Players[playerId].X + 24;
+	jr	NZ, 00374$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:454: finalTargetX = g_Players[playerId].X + 24;
 	ld	l, -29 (ix)
 	ld	h, -28 (ix)
 	ld	a, (hl)
@@ -2205,23 +2213,23 @@ _TickAI::
 	ld	a, -6 (ix)
 	adc	a, #0x00
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:451: if (finalTargetX > FIELD_BOUND_X_RIGHT) finalTargetX = FIELD_BOUND_X_RIGHT;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:455: if (finalTargetX > FIELD_BOUND_X_RIGHT) finalTargetX = FIELD_BOUND_X_RIGHT;
 	ld	c, -2 (ix)
 	ld	b, -1 (ix)
 	ld	a, #0xec
 	cp	a, c
 	ld	a, #0x00
 	sbc	a, b
-	jr	NC, 00375$
+	jr	NC, 00377$
 	ld	-2 (ix), #0xec
 	ld	-1 (ix), #0
-	jp	00375$
-00372$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:452: } else if (!obstacleLeft) {
+	jp	00377$
+00374$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:456: } else if (!obstacleLeft) {
 	ld	a, -22 (ix)
 	or	a, a
-	jr	NZ, 00375$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:453: finalTargetX = g_Players[playerId].X - 24; 
+	jr	NZ, 00377$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: finalTargetX = g_Players[playerId].X - 24; 
 	ld	l, -29 (ix)
 	ld	h, -28 (ix)
 	ld	a, (hl)
@@ -2239,17 +2247,17 @@ _TickAI::
 	ld	a, -6 (ix)
 	adc	a, #0xff
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:454: if (finalTargetX < FIELD_BOUND_X_LEFT) finalTargetX = FIELD_BOUND_X_LEFT;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:458: if (finalTargetX < FIELD_BOUND_X_LEFT) finalTargetX = FIELD_BOUND_X_LEFT;
 	ld	a, -2 (ix)
 	ld	b, -1 (ix)
 	sub	a, #0x0a
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00375$
+	jr	NC, 00377$
 	ld	-2 (ix), #0x0a
 	ld	-1 (ix), #0
-00375$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+00377$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-7 (ix), a
@@ -2263,7 +2271,7 @@ _TickAI::
 	inc	hl
 	ld	a, -4 (ix)
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:458: g_Players[playerId].TargetX = finalTargetX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:462: g_Players[playerId].TargetX = finalTargetX;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	-5 (ix), a
@@ -2277,14 +2285,14 @@ _TickAI::
 	inc	hl
 	ld	a, -1 (ix)
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:459: return; // IMPORTANT: Ball Carrier handled. Stop.
-	jp	00725$
-00377$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:465: if (g_Ball.PossessionPlayerId == NO_VALUE) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:463: return; // IMPORTANT: Ball Carrier handled. Stop.
+	jp	00727$
+00379$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:469: if (g_Ball.PossessionPlayerId == NO_VALUE) {
 	ld	a, -1 (ix)
 	inc	a
-	jr	NZ, 00381$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:467: u8 closestId=Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE);
+	jr	NZ, 00383$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:471: u8 closestId=Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE);
 	ld	h, #0xff
 	ld	l, -36 (ix)
 	push	hl
@@ -2292,11 +2300,11 @@ _TickAI::
 	ld	a, #0x02
 	call	_Trampoline_U8_P2
 	ld	c, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:468: if (closestId == playerId) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:472: if (closestId == playerId) {
 	ld	a, -3 (ix)
 	sub	a, c
-	jr	NZ, 00381$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:469: g_Players[playerId].TargetX = g_Ball.X;
+	jr	NZ, 00383$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:473: g_Players[playerId].TargetX = g_Ball.X;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	c, a
@@ -2309,7 +2317,7 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:470: g_Players[playerId].TargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:474: g_Players[playerId].TargetY = g_Ball.Y;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	c, a
@@ -2322,9 +2330,9 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:471: return;
-	jp	00725$
-00381$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:475: return;
+	jp	00727$
+00383$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:165: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) return;
 	ld	a, -38 (ix)
 	add	a, #0x0d
@@ -2332,95 +2340,95 @@ _TickAI::
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	-8 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:504: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER || 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:508: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER || 
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
 	ld	-2 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:478: if (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:482: if (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
 	ld	a, (_g_MatchStatus+0)
 	sub	a, #0x0d
-	jp	NZ,00415$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+	jp	NZ,00417$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	c, a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:481: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetY = 160;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:485: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetY = 160;
 	ld	a, -2 (ix)
 	sub	a, #0x05
 	ld	a, #0x00
 	rla
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:480: if (playerTeamId == TEAM_1) { // Moving UP
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:484: if (playerTeamId == TEAM_1) { // Moving UP
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00395$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:481: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetY = 160;
+	jr	NZ, 00397$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:485: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetY = 160;
 	bit	0, -1 (ix)
-	jr	NZ, 00386$
+	jr	NZ, 00388$
 	ld	a, #0xa0
 	ld	(bc), a
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-	jp	00396$
-00386$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:482: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetY = 240;
+	jp	00398$
+00388$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:486: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetY = 240;
 	ld	a, -2 (ix)
 	sub	a, #0x03
-	jr	C, 00383$
+	jr	C, 00385$
 	ld	a, #0xf0
 	ld	(bc), a
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-	jp	00396$
-00383$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:483: else g_Players[playerId].TargetY = 350;
+	jp	00398$
+00385$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:487: else g_Players[playerId].TargetY = 350;
 	ld	a, #0x5e
 	ld	(bc), a
 	inc	bc
 	ld	a, #0x01
 	ld	(bc), a
-	jp	00396$
-00395$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:485: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetY = 320;
+	jp	00398$
+00397$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:489: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetY = 320;
 	bit	0, -1 (ix)
-	jr	NZ, 00392$
+	jr	NZ, 00394$
 	ld	a, #0x40
 	ld	(bc), a
 	inc	bc
 	ld	a, #0x01
 	ld	(bc), a
-	jp	00396$
-00392$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:486: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetY = 240;
+	jp	00398$
+00394$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:490: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetY = 240;
 	ld	a, -2 (ix)
 	sub	a, #0x03
-	jr	C, 00389$
+	jr	C, 00391$
 	ld	a, #0xf0
 	ld	(bc), a
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-	jp	00396$
-00389$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:487: else g_Players[playerId].TargetY = 130;
+	jp	00398$
+00391$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:491: else g_Players[playerId].TargetY = 130;
 	ld	a, #0x82
 	ld	(bc), a
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-00396$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:491: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetX = 64;
+00398$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:495: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetX = 64;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
 	cp	a, #0x05
-	jr	NZ, 00412$
+	jr	NZ, 00414$
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2428,11 +2436,11 @@ _TickAI::
 	ld	(hl), #0x40
 	inc	hl
 	ld	(hl), #0x00
-	jp	00725$
-00412$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:492: else if (g_Players[playerId].Role == PLAYER_ROLE_RIGHT_STRIKER) g_Players[playerId].TargetX = 192;
+	jp	00727$
+00414$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:496: else if (g_Players[playerId].Role == PLAYER_ROLE_RIGHT_STRIKER) g_Players[playerId].TargetX = 192;
 	cp	a, #0x06
-	jr	NZ, 00409$
+	jr	NZ, 00411$
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2440,11 +2448,11 @@ _TickAI::
 	ld	(hl), #0xc0
 	inc	hl
 	ld	(hl), #0x00
-	jp	00725$
-00409$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:493: else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetX = 48;
+	jp	00727$
+00411$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:497: else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetX = 48;
 	cp	a, #0x03
-	jr	NZ, 00406$
+	jr	NZ, 00408$
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2452,11 +2460,11 @@ _TickAI::
 	ld	(hl), #0x30
 	inc	hl
 	ld	(hl), #0x00
-	jp	00725$
-00406$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:494: else if (g_Players[playerId].Role == PLAYER_ROLE_RIGHT_HALFFIELDER) g_Players[playerId].TargetX = 208;
+	jp	00727$
+00408$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:498: else if (g_Players[playerId].Role == PLAYER_ROLE_RIGHT_HALFFIELDER) g_Players[playerId].TargetX = 208;
 	cp	a, #0x04
-	jr	NZ, 00403$
+	jr	NZ, 00405$
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2464,11 +2472,11 @@ _TickAI::
 	ld	(hl), #0xd0
 	inc	hl
 	ld	(hl), #0x00
-	jp	00725$
-00403$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:495: else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) g_Players[playerId].TargetX = 80;
+	jp	00727$
+00405$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:499: else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) g_Players[playerId].TargetX = 80;
 	cp	a, #0x01
-	jr	NZ, 00400$
+	jr	NZ, 00402$
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2476,11 +2484,11 @@ _TickAI::
 	ld	(hl), #0x50
 	inc	hl
 	ld	(hl), #0x00
-	jp	00725$
-00400$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:496: else if (g_Players[playerId].Role == PLAYER_ROLE_RIGHT_DEFENDER) g_Players[playerId].TargetX = 176;
+	jp	00727$
+00402$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:500: else if (g_Players[playerId].Role == PLAYER_ROLE_RIGHT_DEFENDER) g_Players[playerId].TargetX = 176;
 	sub	a, #0x02
-	jp	NZ,00725$
+	jp	NZ,00727$
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2488,87 +2496,87 @@ _TickAI::
 	ld	(hl), #0xb0
 	inc	hl
 	ld	(hl), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:498: return;
-	jp	00725$
-00415$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:504: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER || 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:502: return;
+	jp	00727$
+00417$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:508: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER || 
 	ld	a, -2 (ix)
 	sub	a, #0x05
-	jr	Z, 00465$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:505: g_Players[playerId].Role == PLAYER_ROLE_RIGHT_STRIKER) {
+	jr	Z, 00467$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:509: g_Players[playerId].Role == PLAYER_ROLE_RIGHT_STRIKER) {
 	ld	a, -2 (ix)
 	sub	a, #0x06
-	jr	NZ, 00466$
-00465$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+	jr	NZ, 00468$
+00467$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
 	add	hl, de
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:508: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = GK_BOX_Y_TOP_MAX - 10;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:512: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = GK_BOX_Y_TOP_MAX - 10;
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00417$
+	jr	NZ, 00419$
 	ld	(hl), #0x41
 	inc	hl
 	ld	(hl), #0x00
-	jp	00418$
-00417$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:509: else g_Players[playerId].TargetY = GK_BOX_Y_BOTTOM_MIN + 10;
+	jp	00420$
+00419$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:513: else g_Players[playerId].TargetY = GK_BOX_Y_BOTTOM_MIN + 10;
 	ld	(hl), #0x9f
 	inc	hl
 	ld	(hl), #0x01
-00418$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:511: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetX = 64;
+00420$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:515: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetX = 64;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	c, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:458: g_Players[playerId].TargetX = finalTargetX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:462: g_Players[playerId].TargetX = finalTargetX;
 	pop	hl
 	push	hl
 	ld	de, #0x0010
 	add	hl, de
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:511: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetX = 64;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:515: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_STRIKER) g_Players[playerId].TargetX = 64;
 	ld	a, c
 	sub	a, #0x05
-	jr	NZ, 00420$
+	jr	NZ, 00422$
 	ld	(hl), #0x40
 	inc	hl
 	ld	(hl), #0x00
-	jp	00956$
-00420$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:512: else g_Players[playerId].TargetX = 192;
+	jp	00959$
+00422$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:516: else g_Players[playerId].TargetX = 192;
 	ld	(hl), #0xc0
 	inc	hl
 	ld	(hl), #0x00
-	jp	00956$
-00466$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:514: } else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER || 
+	jp	00959$
+00468$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:518: } else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER || 
 	ld	a, -2 (ix)
 	sub	a, #0x03
-	jr	Z, 00461$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:515: g_Players[playerId].Role == PLAYER_ROLE_RIGHT_HALFFIELDER) {
+	jr	Z, 00463$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:519: g_Players[playerId].Role == PLAYER_ROLE_RIGHT_HALFFIELDER) {
 	ld	a, -2 (ix)
 	sub	a, #0x04
-	jp	NZ,00462$
-00461$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+	jp	NZ,00464$
+00463$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-5 (ix), a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	-4 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:470: g_Players[playerId].TargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:474: g_Players[playerId].TargetY = g_Ball.Y;
 	ld	hl, (#_g_Ball + 0)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:522: g_Players[playerId].TargetY = g_Ball.Y - 40;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:526: g_Players[playerId].TargetY = g_Ball.Y - 40;
 	ld	-2 (ix), l
 	ld	-1 (ix), h
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:519: if (playerTeamId == TEAM_1) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:523: if (playerTeamId == TEAM_1) {
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00427$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:522: g_Players[playerId].TargetY = g_Ball.Y - 40;
+	jr	NZ, 00429$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:526: g_Players[playerId].TargetY = g_Ball.Y - 40;
 	ld	a, -2 (ix)
 	add	a, #0xd8
 	ld	c, a
@@ -2580,20 +2588,20 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:523: if (g_Players[playerId].TargetY < limitY) g_Players[playerId].TargetY = limitY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:527: if (g_Players[playerId].TargetY < limitY) g_Players[playerId].TargetY = limitY;
 	ld	a, c
 	sub	a, #0x6a
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00428$
+	jr	NC, 00430$
 	ld	l, -5 (ix)
 	ld	h, -4 (ix)
 	ld	(hl), #0x6a
 	inc	hl
 	ld	(hl), #0x00
-	jp	00428$
-00427$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:527: g_Players[playerId].TargetY = g_Ball.Y + 40;
+	jp	00430$
+00429$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:531: g_Players[playerId].TargetY = g_Ball.Y + 40;
 	ld	l, -2 (ix)
 	ld	h, -1 (ix)
 	ld	de, #0x0028
@@ -2604,68 +2612,68 @@ _TickAI::
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:528: if (g_Players[playerId].TargetY > limitY) g_Players[playerId].TargetY = limitY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:532: if (g_Players[playerId].TargetY > limitY) g_Players[playerId].TargetY = limitY;
 	ld	a, #0x3e
 	cp	a, e
 	ld	a, #0x01
 	sbc	a, d
-	jr	NC, 00428$
+	jr	NC, 00430$
 	ld	l, -5 (ix)
 	ld	h, -4 (ix)
 	ld	(hl), #0x3e
 	inc	hl
 	ld	(hl), #0x01
-00428$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:531: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetX = 48;
+00430$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:535: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetX = 48;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	c, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:458: g_Players[playerId].TargetX = finalTargetX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:462: g_Players[playerId].TargetX = finalTargetX;
 	pop	hl
 	push	hl
 	ld	de, #0x0010
 	add	hl, de
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:531: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetX = 48;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:535: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_HALFFIELDER) g_Players[playerId].TargetX = 48;
 	ld	a, c
 	sub	a, #0x03
-	jr	NZ, 00430$
+	jr	NZ, 00432$
 	ld	(hl), #0x30
 	inc	hl
 	ld	(hl), #0x00
-	jp	00956$
-00430$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:532: else g_Players[playerId].TargetX = 208;
+	jp	00959$
+00432$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:536: else g_Players[playerId].TargetX = 208;
 	ld	(hl), #0xd0
 	inc	hl
 	ld	(hl), #0x00
-	jp	00956$
-00462$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:534: } else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER || 
+	jp	00959$
+00464$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:538: } else if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER || 
 	ld	a, -2 (ix)
 	dec	a
-	jr	Z, 00457$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:535: g_Players[playerId].Role == PLAYER_ROLE_RIGHT_DEFENDER) {
+	jr	Z, 00459$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:539: g_Players[playerId].Role == PLAYER_ROLE_RIGHT_DEFENDER) {
 	ld	a, -2 (ix)
 	sub	a, #0x02
-	jp	NZ,00458$
-00457$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+	jp	NZ,00460$
+00459$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-7 (ix), a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	-6 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:470: g_Players[playerId].TargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:474: g_Players[playerId].TargetY = g_Ball.Y;
 	ld	hl, (#_g_Ball + 0)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:522: g_Players[playerId].TargetY = g_Ball.Y - 40;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:526: g_Players[playerId].TargetY = g_Ball.Y - 40;
 	ld	-5 (ix), l
 	ld	-4 (ix), h
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:538: if (playerTeamId == TEAM_1) { // Attacking UP
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:542: if (playerTeamId == TEAM_1) { // Attacking UP
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00447$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:539: g_Players[playerId].TargetY = g_Ball.Y + 30;
+	jr	NZ, 00449$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:543: g_Players[playerId].TargetY = g_Ball.Y + 30;
 	ld	a, -5 (ix)
 	add	a, #0x1e
 	ld	-2 (ix), a
@@ -2679,43 +2687,43 @@ _TickAI::
 	inc	hl
 	ld	a, -1 (ix)
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:541: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:545: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:543: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:547: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
 	ld	c, -2 (ix)
 	ld	b, -1 (ix)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:541: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:545: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
 	dec	a
-	jr	NZ, 00437$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:543: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
+	jr	NZ, 00439$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:547: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
 	ld	a, c
 	sub	a, #0x3e
 	ld	a, b
 	sbc	a, #0x01
-	jr	NC, 00448$
+	jr	NC, 00450$
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	(hl), #0x3e
 	inc	hl
 	ld	(hl), #0x01
-	jp	00448$
-00437$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:546: if (g_Players[playerId].TargetY < 190) g_Players[playerId].TargetY = 190;
+	jp	00450$
+00439$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:550: if (g_Players[playerId].TargetY < 190) g_Players[playerId].TargetY = 190;
 	ld	a, c
 	sub	a, #0xbe
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00448$
+	jr	NC, 00450$
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	(hl), #0xbe
 	inc	hl
 	ld	(hl), #0x00
-	jp	00448$
-00447$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:550: g_Players[playerId].TargetY = g_Ball.Y - 30;
+	jp	00450$
+00449$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:554: g_Players[playerId].TargetY = g_Ball.Y - 30;
 	ld	a, -5 (ix)
 	add	a, #0xe2
 	ld	-2 (ix), a
@@ -2729,54 +2737,54 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:552: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:556: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:543: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:552: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:547: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:556: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) {
 	dec	a
-	jr	NZ, 00444$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:554: if (g_Players[playerId].TargetY > 106) g_Players[playerId].TargetY = 106;
+	jr	NZ, 00446$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:558: if (g_Players[playerId].TargetY > 106) g_Players[playerId].TargetY = 106;
 	ld	a, #0x6a
 	cp	a, c
 	ld	a, #0x00
 	sbc	a, b
-	jr	NC, 00448$
+	jr	NC, 00450$
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	(hl), #0x6a
 	inc	hl
 	ld	(hl), #0x00
-	jp	00448$
-00444$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:557: if (g_Players[playerId].TargetY > 234) g_Players[playerId].TargetY = 234;
+	jp	00450$
+00446$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:561: if (g_Players[playerId].TargetY > 234) g_Players[playerId].TargetY = 234;
 	ld	a, #0xea
 	cp	a, c
 	ld	a, #0x00
 	sbc	a, b
-	jr	NC, 00448$
+	jr	NC, 00450$
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	(hl), #0xea
 	inc	hl
 	ld	(hl), #0x00
-00448$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:563: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) defTargetX = 80;
+00450$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:567: if (g_Players[playerId].Role == PLAYER_ROLE_LEFT_DEFENDER) defTargetX = 80;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
 	dec	a
-	jr	NZ, 00450$
+	jr	NZ, 00452$
 	ld	-7 (ix), #0x50
 	ld	-6 (ix), #0
-	jp	00451$
-00450$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:564: else defTargetX = 176;
+	jp	00453$
+00452$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:568: else defTargetX = 176;
 	ld	-7 (ix), #0xb0
 	ld	-6 (ix), #0
-00451$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:567: defTargetX = (defTargetX + g_Ball.X) / 2;
+00453$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:571: defTargetX = (defTargetX + g_Ball.X) / 2;
 	ld	hl, #_g_Ball + 2
 	ld	a, (hl)
 	ld	-5 (ix), a
@@ -2791,7 +2799,7 @@ _TickAI::
 	ld	-1 (ix), a
 	srl	-1 (ix)
 	rr	-2 (ix)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:568: g_Players[playerId].TargetX = defTargetX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:572: g_Players[playerId].TargetX = defTargetX;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	-5 (ix), a
@@ -2805,13 +2813,13 @@ _TickAI::
 	inc	hl
 	ld	a, -1 (ix)
 	ld	(hl), a
-	jp	00956$
-00458$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:570: } else if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
+	jp	00959$
+00460$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:574: } else if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
 	ld	a, -2 (ix)
 	or	a, a
-	jr	NZ, 00956$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:571: g_Players[playerId].TargetX = FIELD_POS_X_CENTER;
+	jr	NZ, 00959$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:575: g_Players[playerId].TargetX = FIELD_POS_X_CENTER;
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -2819,44 +2827,44 @@ _TickAI::
 	ld	(hl), #0x78
 	inc	hl
 	ld	(hl), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-2 (ix), a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:572: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = GK_BOX_Y_BOTTOM_MIN + 20;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:576: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = GK_BOX_Y_BOTTOM_MIN + 20;
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00453$
+	jr	NZ, 00455$
 	ld	l, -2 (ix)
 	ld	h, -1 (ix)
 	ld	(hl), #0xa9
 	inc	hl
 	ld	(hl), #0x01
-	jp	00725$
-00453$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:573: else g_Players[playerId].TargetY = GK_BOX_Y_TOP_MAX - 20;
+	jp	00727$
+00455$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:577: else g_Players[playerId].TargetY = GK_BOX_Y_TOP_MAX - 20;
 	ld	l, -2 (ix)
 	ld	h, -1 (ix)
 	ld	(hl), #0x37
 	inc	hl
 	ld	(hl), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:574: return; // GK Done
-	jp	00725$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:578: for(u8 i=0; i<14; i++) {
-00956$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:578: return; // GK Done
+	jp	00727$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:582: for(u8 i=0; i<14; i++) {
+00959$:
 	ld	-1 (ix), #0x00
-00716$:
+00718$:
 	ld	a, -1 (ix)
 	sub	a, #0x0e
-	jp	NC, 00489$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:579: if (i == playerId) continue;
+	jp	NC, 00491$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:583: if (i == playerId) continue;
 	ld	a, -3 (ix)
 	sub	a, -1 (ix)
-	jp	Z,00488$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:580: if (g_Players[i].Status == PLAYER_STATUS_NONE) continue;
+	jp	Z,00490$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:584: if (g_Players[i].Status == PLAYER_STATUS_NONE) continue;
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	ld	l, c
@@ -2889,24 +2897,24 @@ _TickAI::
 	ld	a, (hl)
 	ld	-6 (ix), a
 	or	a, -7 (ix)
-	jp	Z, 00488$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:581: if (g_Players[i].TeamId != playerTeamId) continue;
+	jp	Z, 00490$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:585: if (g_Players[i].TeamId != playerTeamId) continue;
 	ld	c, -5 (ix)
 	ld	b, -4 (ix)
 	ld	hl, #9
 	add	hl, bc
 	ld	a,-36 (ix)
 	sub	a,(hl)
-	jp	NZ,00488$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:582: if (g_Players[i].Role == PLAYER_ROLE_GOALKEEPER) continue;
+	jp	NZ,00490$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:586: if (g_Players[i].Role == PLAYER_ROLE_GOALKEEPER) continue;
 	ld	c, -5 (ix)
 	ld	b, -4 (ix)
 	ld	hl, #13
 	add	hl, bc
 	ld	a, (hl)
 	or	a, a
-	jp	Z, 00488$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:584: i16 dx = (i16)g_Players[playerId].TargetX - (i16)g_Players[i].X;
+	jp	Z, 00490$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:588: i16 dx = (i16)g_Players[playerId].TargetX - (i16)g_Players[i].X;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	-17 (ix), a
@@ -2951,7 +2959,7 @@ _TickAI::
 	ld	-13 (ix), a
 	ld	a, -6 (ix)
 	ld	-12 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:585: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:589: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-11 (ix), a
@@ -2988,15 +2996,15 @@ _TickAI::
 	ld	-4 (ix), a
 	ld	e, -5 (ix)
 	ld	d, -4 (ix)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:586: if (dx > -75 && dx < 75 && dy > -75 && dy < 75) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:590: if (dx > -75 && dx < 75 && dy > -75 && dy < 75) {
 	ld	a, #0xb5
 	cp	a, -13 (ix)
 	ld	a, #0xff
 	sbc	a, -12 (ix)
-	jp	PO, 02398$
+	jp	PO, 02405$
 	xor	a, #0x80
-02398$:
-	jp	P, 00488$
+02405$:
+	jp	P, 00490$
 	ld	a, -13 (ix)
 	ld	b, -12 (ix)
 	sub	a, #0x4b
@@ -3005,15 +3013,15 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x80
-	jp	NC, 00488$
+	jp	NC, 00490$
 	ld	a, #0xb5
 	cp	a, e
 	ld	a, #0xff
 	sbc	a, d
-	jp	PO, 02399$
+	jp	PO, 02406$
 	xor	a, #0x80
-02399$:
-	jp	P, 00488$
+02406$:
+	jp	P, 00490$
 	ld	-7 (ix), e
 	ld	-6 (ix), d
 	ld	a, -7 (ix)
@@ -3023,14 +3031,14 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x80
-	jp	NC, 00488$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:587: if (dx >= 0) g_Players[playerId].TargetX += 12; else g_Players[playerId].TargetX -= 12;
+	jp	NC, 00490$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:591: if (dx >= 0) g_Players[playerId].TargetX += 12; else g_Players[playerId].TargetX -= 12;
 	ld	a, -15 (ix)
 	ld	-5 (ix), a
 	ld	a, -14 (ix)
 	ld	-4 (ix), a
 	bit	7, b
-	jr	NZ, 00478$
+	jr	NZ, 00480$
 	ld	a, -5 (ix)
 	add	a, #0x0c
 	ld	-9 (ix), a
@@ -3048,8 +3056,8 @@ _TickAI::
 	inc	hl
 	ld	a, -4 (ix)
 	ld	(hl), a
-	jp	00479$
-00478$:
+	jp	00481$
+00480$:
 	ld	a, -5 (ix)
 	add	a, #0xf4
 	ld	-9 (ix), a
@@ -3063,16 +3071,16 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-00479$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:585: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
+00481$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:589: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
 	ld	l, -11 (ix)
 	ld	h, -10 (ix)
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:588: if (dy >= 0) g_Players[playerId].TargetY += 12; else g_Players[playerId].TargetY -= 12;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:592: if (dy >= 0) g_Players[playerId].TargetY += 12; else g_Players[playerId].TargetY -= 12;
 	bit	7, -6 (ix)
-	jr	NZ, 00481$
+	jr	NZ, 00483$
 	ld	hl, #0x000c
 	add	hl, bc
 	ex	de, hl
@@ -3081,8 +3089,8 @@ _TickAI::
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
-	jp	00488$
-00481$:
+	jp	00490$
+00483$:
 	ld	a, c
 	add	a, #0xf4
 	ld	c, a
@@ -3094,31 +3102,31 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-00488$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:578: for(u8 i=0; i<14; i++) {
+00490$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:582: for(u8 i=0; i<14; i++) {
 	inc	-1 (ix)
-	jp	00716$
-00489$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:593: u16 offsideY = GetOffsideLineY(playerTeamId);
+	jp	00718$
+00491$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:597: u16 offsideY = GetOffsideLineY(playerTeamId);
 	ld	a, -36 (ix)
 	call	_GetOffsideLineY
 	ld	-5 (ix), e
 	ld	-4 (ix), d
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-2 (ix), a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:470: g_Players[playerId].TargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:474: g_Players[playerId].TargetY = g_Ball.Y;
 	ld	hl, #_g_Ball
 	ld	a, (hl)
 	ld	-9 (ix), a
 	inc	hl
 	ld	a, (hl)
 	ld	-8 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:543: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:547: if (g_Players[playerId].TargetY < 318) g_Players[playerId].TargetY = 318;
 	ld	l, -2 (ix)
 	ld	h, -1 (ix)
 	ld	c, (hl)
@@ -3126,45 +3134,15 @@ _TickAI::
 	ld	a, (hl)
 	ld	-7 (ix), c
 	ld	-6 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:596: if (playerTeamId == TEAM_1) { // Attacking UP (TargetY decreases)
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:600: if (playerTeamId == TEAM_1) { // Attacking UP (TargetY decreases)
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00495$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:600: effectiveLimit = (g_Ball.Y < offsideY) ? g_Ball.Y : offsideY;
+	jr	NZ, 00497$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:604: effectiveLimit = (g_Ball.Y < offsideY) ? g_Ball.Y : offsideY;
 	ld	a, -9 (ix)
 	sub	a, -5 (ix)
 	ld	a, -8 (ix)
 	sbc	a, -4 (ix)
-	jr	NC, 00750$
-	ld	e, -9 (ix)
-	ld	d, -8 (ix)
-	jp	00751$
-00750$:
-	ld	e, -5 (ix)
-	ld	d, -4 (ix)
-00751$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:602: if (g_Players[playerId].TargetY < (effectiveLimit + 30)) { 
-	ld	hl, #0x001e
-	add	hl, de
-	ex	de, hl
-	ld	a, -7 (ix)
-	sub	a, e
-	ld	a, -6 (ix)
-	sbc	a, d
-	jp	NC,00725$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:603: g_Players[playerId].TargetY = effectiveLimit + 30;
-	ld	l, -2 (ix)
-	ld	h, -1 (ix)
-	ld	(hl), e
-	inc	hl
-	ld	(hl), d
-	jp	00725$
-00495$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:607: effectiveLimit = (g_Ball.Y > offsideY) ? g_Ball.Y : offsideY;
-	ld	a, -5 (ix)
-	sub	a, -9 (ix)
-	ld	a, -4 (ix)
-	sbc	a, -8 (ix)
 	jr	NC, 00752$
 	ld	e, -9 (ix)
 	ld	d, -8 (ix)
@@ -3173,7 +3151,37 @@ _TickAI::
 	ld	e, -5 (ix)
 	ld	d, -4 (ix)
 00753$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:609: if (g_Players[playerId].TargetY > (effectiveLimit - 30)) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:606: if (g_Players[playerId].TargetY < (effectiveLimit + 30)) { 
+	ld	hl, #0x001e
+	add	hl, de
+	ex	de, hl
+	ld	a, -7 (ix)
+	sub	a, e
+	ld	a, -6 (ix)
+	sbc	a, d
+	jp	NC,00727$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:607: g_Players[playerId].TargetY = effectiveLimit + 30;
+	ld	l, -2 (ix)
+	ld	h, -1 (ix)
+	ld	(hl), e
+	inc	hl
+	ld	(hl), d
+	jp	00727$
+00497$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:611: effectiveLimit = (g_Ball.Y > offsideY) ? g_Ball.Y : offsideY;
+	ld	a, -5 (ix)
+	sub	a, -9 (ix)
+	ld	a, -4 (ix)
+	sbc	a, -8 (ix)
+	jr	NC, 00754$
+	ld	e, -9 (ix)
+	ld	d, -8 (ix)
+	jp	00755$
+00754$:
+	ld	e, -5 (ix)
+	ld	d, -4 (ix)
+00755$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:613: if (g_Players[playerId].TargetY > (effectiveLimit - 30)) {
 	ld	a, e
 	add	a, #0xe2
 	ld	c, a
@@ -3184,17 +3192,17 @@ _TickAI::
 	sub	a, -7 (ix)
 	ld	a, b
 	sbc	a, -6 (ix)
-	jp	NC,00725$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:610: g_Players[playerId].TargetY = effectiveLimit - 30;
+	jp	NC,00727$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:614: g_Players[playerId].TargetY = effectiveLimit - 30;
 	ld	l, -2 (ix)
 	ld	h, -1 (ix)
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:615: return; 
-	jp	00725$
-00498$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:624: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:619: return; 
+	jp	00727$
+00500$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:628: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
 	ld	a, -38 (ix)
 	add	a, #0x0d
 	ld	-7 (ix), a
@@ -3205,33 +3213,33 @@ _TickAI::
 	ld	h, -6 (ix)
 	ld	a, (hl)
 	or	a, a
-	jp	NZ, 00523$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:626: if (g_Ball.ShotActive) return;
+	jp	NZ, 00525$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:630: if (g_Ball.ShotActive) return;
 	ld	a, (#_g_Ball + 27)
 	or	a, a
-	jp	NZ,00725$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:633: if (playerTeamId == TEAM_1) { 
+	jp	NZ,00727$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:637: if (playerTeamId == TEAM_1) { 
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00502$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:634: gkTargetY = FIELD_POS_Y_TEAM1_GOALKEEPER;
+	jr	NZ, 00504$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:638: gkTargetY = FIELD_POS_Y_TEAM1_GOALKEEPER;
 	ld	bc, #0x01a8
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:635: boxYMin = GK_BOX_Y_BOTTOM_MIN; boxYMax = GK_BOX_Y_BOTTOM_MAX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:639: boxYMin = GK_BOX_Y_BOTTOM_MIN; boxYMax = GK_BOX_Y_BOTTOM_MAX;
 	ld	-5 (ix), #0x95
 	ld	-4 (ix), #0x01
 	ld	-2 (ix), #0xb3
 	ld	-1 (ix), #0x01
-	jp	00503$
-00502$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:637: gkTargetY = FIELD_POS_Y_TEAM2_GOALKEEPER;
+	jp	00505$
+00504$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:641: gkTargetY = FIELD_POS_Y_TEAM2_GOALKEEPER;
 	ld	bc, #0x0032
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:638: boxYMin = GK_BOX_Y_TOP_MIN; boxYMax = GK_BOX_Y_TOP_MAX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:642: boxYMin = GK_BOX_Y_TOP_MIN; boxYMax = GK_BOX_Y_TOP_MAX;
 	ld	-5 (ix), #0x23
 	ld	-4 (ix), #0
 	ld	-2 (ix), #0x4b
 	ld	-1 (ix), #0
-00503$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:640: u8 closestId =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE);
+00505$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:644: u8 closestId =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE);
 	push	bc
 	ld	h, #0xff
 	ld	l, -36 (ix)
@@ -3241,7 +3249,7 @@ _TickAI::
 	call	_Trampoline_U8_P2
 	pop	bc
 	ld	-11 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:641: bool ballInBox = (g_Ball.X > (boxXMin-5) && g_Ball.X < (boxXMax+5) && 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:645: bool ballInBox = (g_Ball.X > (boxXMin-5) && g_Ball.X < (boxXMax+5) && 
 	ld	hl, #_g_Ball + 2
 	ld	a, (hl)
 	ld	-10 (ix), a
@@ -3256,12 +3264,12 @@ _TickAI::
 	cp	a, -8 (ix)
 	ld	a, #0x00
 	sbc	a, -7 (ix)
-	jr	NC, 00754$
+	jr	NC, 00756$
 	ld	a, -8 (ix)
 	sub	a, #0xa5
 	ld	a, -7 (ix)
 	sbc	a, #0x00
-	jr	NC, 00754$
+	jr	NC, 00756$
 	ld	hl, (#_g_Ball + 0)
 	ld	a, -5 (ix)
 	ld	d, -4 (ix)
@@ -3274,7 +3282,7 @@ _TickAI::
 	sub	a, l
 	ld	a, d
 	sbc	a, h
-	jr	NC, 00754$
+	jr	NC, 00756$
 	ld	e, -2 (ix)
 	ld	d, -1 (ix)
 	inc	de
@@ -3284,94 +3292,94 @@ _TickAI::
 	inc	de
 	xor	a, a
 	sbc	hl, de
-	jr	C, 00755$
-00754$:
-	ld	-6 (ix), #0x00
-	jp	00756$
-00755$:
-	ld	-6 (ix), #0x01
+	jr	C, 00757$
 00756$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:644: if (ballInBox && closestId == playerId) {
+	ld	-6 (ix), #0x00
+	jp	00758$
+00757$:
+	ld	-6 (ix), #0x01
+00758$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:648: if (ballInBox && closestId == playerId) {
 	ld	a, -6 (ix)
 	or	a, a
-	jr	Z, 00511$
+	jr	Z, 00513$
 	ld	a, -3 (ix)
 	sub	a, -11 (ix)
-	jr	NZ, 00511$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:645: gkTargetX = g_Ball.X;
+	jr	NZ, 00513$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:649: gkTargetX = g_Ball.X;
 	ld	a, -10 (ix)
 	ld	l, -9 (ix)
 ;	spillPairReg hl
 ;	spillPairReg hl
 	ld	-7 (ix), a
 	ld	-6 (ix), l
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:646: gkTargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:650: gkTargetY = g_Ball.Y;
 	ld	bc, (#_g_Ball + 0)
-	jp	00512$
-00511$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:648: if (g_Ball.X > gkTargetX + 24) gkTargetX += 16;
+	jp	00514$
+00513$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:652: if (g_Ball.X > gkTargetX + 24) gkTargetX += 16;
 	ld	a, #0x90
 	cp	a, -8 (ix)
 	ld	a, #0x00
 	sbc	a, -7 (ix)
-	jr	NC, 00508$
+	jr	NC, 00510$
 	ld	-7 (ix), #0x88
 	ld	-6 (ix), #0
-	jp	00512$
-00508$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:649: else if (g_Ball.X < gkTargetX - 24) gkTargetX -= 16;
+	jp	00514$
+00510$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:653: else if (g_Ball.X < gkTargetX - 24) gkTargetX -= 16;
 	ld	a, -8 (ix)
 	sub	a, #0x60
 	ld	a, -7 (ix)
 	sbc	a, #0x00
-	jr	NC, 00505$
+	jr	NC, 00507$
 	ld	-7 (ix), #0x68
 	ld	-6 (ix), #0
-	jp	00512$
-00505$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:650: else gkTargetX = g_Ball.X; 
+	jp	00514$
+00507$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:654: else gkTargetX = g_Ball.X; 
 	ld	a, -10 (ix)
 	ld	e, -9 (ix)
 	ld	-7 (ix), a
 	ld	-6 (ix), e
-00512$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:653: if (gkTargetX < boxXMin) gkTargetX = boxXMin;
+00514$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:657: if (gkTargetX < boxXMin) gkTargetX = boxXMin;
 	ld	a, -7 (ix)
 	sub	a, #0x50
 	ld	a, -6 (ix)
 	sbc	a, #0x00
-	jr	NC, 00515$
+	jr	NC, 00517$
 	ld	-7 (ix), #0x50
 	ld	-6 (ix), #0
-00515$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:654: if (gkTargetX > boxXMax) gkTargetX = boxXMax;
+00517$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:658: if (gkTargetX > boxXMax) gkTargetX = boxXMax;
 	ld	a, #0xa0
 	cp	a, -7 (ix)
 	ld	a, #0x00
 	sbc	a, -6 (ix)
-	jr	NC, 00517$
+	jr	NC, 00519$
 	ld	-7 (ix), #0xa0
 	ld	-6 (ix), #0
-00517$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:655: if (gkTargetY < boxYMin) gkTargetY = boxYMin;
+00519$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:659: if (gkTargetY < boxYMin) gkTargetY = boxYMin;
 	ld	a, c
 	sub	a, -5 (ix)
 	ld	a, b
 	sbc	a, -4 (ix)
-	jr	NC, 00519$
+	jr	NC, 00521$
 	ld	c, -5 (ix)
 	ld	b, -4 (ix)
-00519$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:656: if (gkTargetY > boxYMax) gkTargetY = boxYMax;
+00521$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:660: if (gkTargetY > boxYMax) gkTargetY = boxYMax;
 	ld	a, -2 (ix)
 	sub	a, c
 	ld	a, -1 (ix)
 	sbc	a, b
-	jr	NC, 00521$
+	jr	NC, 00523$
 	ld	c, -2 (ix)
 	ld	b, -1 (ix)
-00521$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:658: g_Players[playerId].TargetX = gkTargetX;
+00523$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:662: g_Players[playerId].TargetX = gkTargetX;
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -3381,7 +3389,7 @@ _TickAI::
 	inc	hl
 	ld	a, -6 (ix)
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:659: g_Players[playerId].TargetY = gkTargetY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:663: g_Players[playerId].TargetY = gkTargetY;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -3389,10 +3397,10 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:660: return; 
-	jp	00725$
-00523$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:664: u8 playerClosesestToBallId =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE); 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:664: return; 
+	jp	00727$
+00525$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:668: u8 playerClosesestToBallId =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE); 
 	ld	h, #0xff
 	ld	l, -36 (ix)
 	push	hl
@@ -3400,15 +3408,15 @@ _TickAI::
 	ld	a, #0x02
 	call	_Trampoline_U8_P2
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:665: bool amIEffectiveChaser = (playerClosesestToBallId == playerId);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:669: bool amIEffectiveChaser = (playerClosesestToBallId == playerId);
 	ld	a, -3 (ix)
 	sub	a, b
 	ld	a, #0x01
-	jr	Z, 02407$
+	jr	Z, 02414$
 	xor	a, a
-02407$:
+02414$:
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:667: if (g_Players[playerClosesestToBallId].Role == PLAYER_ROLE_GOALKEEPER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:671: if (g_Players[playerClosesestToBallId].Role == PLAYER_ROLE_GOALKEEPER) {
 	ld	e, b
 	ld	d, #0x00
 	ld	l, e
@@ -3428,28 +3436,28 @@ _TickAI::
 	add	hl, de
 	ld	a, (hl)
 	or	a, a
-	jp	NZ, 00535$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:668: u16 limitY = (playerTeamId == TEAM_1) ? GK_BOX_Y_BOTTOM_MIN : GK_BOX_Y_TOP_MAX;
+	jp	NZ, 00537$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:672: u16 limitY = (playerTeamId == TEAM_1) ? GK_BOX_Y_BOTTOM_MIN : GK_BOX_Y_TOP_MAX;
 	ld	a, -36 (ix)
 	dec	a
 	ld	a, #0x01
-	jr	Z, 02409$
+	jr	Z, 02416$
 	xor	a, a
-02409$:
+02416$:
 	ld	c, a
 	or	a, a
-	jr	Z, 00763$
+	jr	Z, 00765$
 	ld	de, #0x0195
-	jp	00764$
-00763$:
+	jp	00766$
+00765$:
 	ld	de, #0x004b
-00764$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:669: bool ballFar = false;
+00766$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:673: bool ballFar = false;
 	ld	-2 (ix), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:670: if (playerTeamId == TEAM_1 && g_Ball.Y < limitY - 10) ballFar = true;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:674: if (playerTeamId == TEAM_1 && g_Ball.Y < limitY - 10) ballFar = true;
 	ld	a, c
 	or	a, a
-	jr	Z, 00525$
+	jr	Z, 00527$
 	ld	hl, #_g_Ball
 	ld	a, (hl)
 	ld	-9 (ix), a
@@ -3467,32 +3475,32 @@ _TickAI::
 	sub	a, -11 (ix)
 	ld	a, -8 (ix)
 	sbc	a, -10 (ix)
-	jr	NC, 00525$
+	jr	NC, 00527$
 	ld	-2 (ix), #0x01
-00525$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:671: if (playerTeamId == TEAM_2 && g_Ball.Y > limitY + 10) ballFar = true;
+00527$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:675: if (playerTeamId == TEAM_2 && g_Ball.Y > limitY + 10) ballFar = true;
 	ld	a, -36 (ix)
 	sub	a, #0x02
-	jr	NZ, 00528$
+	jr	NZ, 00530$
 	ld	hl, (#_g_Ball + 0)
 	ld	a, e
 	add	a, #0x0a
 	ld	c, a
-	jr	NC, 02412$
+	jr	NC, 02419$
 	inc	d
-02412$:
+02419$:
 	ld	a, c
 	sub	a, l
 	ld	a, d
 	sbc	a, h
-	jr	NC, 00528$
+	jr	NC, 00530$
 	ld	-2 (ix), #0x01
-00528$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:673: if (ballFar) {
+00530$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:677: if (ballFar) {
 	ld	a, -2 (ix)
 	or	a, a
-	jr	Z, 00535$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:674: u8 nextClosest =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,playerClosesestToBallId);
+	jr	Z, 00537$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:678: u8 nextClosest =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,playerClosesestToBallId);
 	push	bc
 	push	bc
 	inc	sp
@@ -3504,25 +3512,25 @@ _TickAI::
 	call	_Trampoline_U8_P2
 	pop	bc
 	ld	c, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:675: if (nextClosest == playerId) amIEffectiveChaser = true;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:679: if (nextClosest == playerId) amIEffectiveChaser = true;
 	ld	a, -3 (ix)
 	sub	a, c
-	jr	NZ, 00535$
+	jr	NZ, 00537$
 	ld	-1 (ix), #0x01
-00535$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:679: if (amIEffectiveChaser) {
+00537$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:683: if (amIEffectiveChaser) {
 	ld	a, -1 (ix)
 	or	a, a
-	jp	Z, 00708$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:681: if (g_Ball.PossessionPlayerId == NO_VALUE) {
+	jp	Z, 00710$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:685: if (g_Ball.PossessionPlayerId == NO_VALUE) {
 	ld	hl, #_g_Ball + 6
 	ld	e, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:682: g_Players[playerId].TargetX = g_Ball.X;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:686: g_Players[playerId].TargetX = g_Ball.X;
 	ld	bc, (#_g_Ball + 2)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:681: if (g_Ball.PossessionPlayerId == NO_VALUE) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:685: if (g_Ball.PossessionPlayerId == NO_VALUE) {
 	inc	e
-	jr	NZ, 00563$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:682: g_Players[playerId].TargetX = g_Ball.X;
+	jr	NZ, 00565$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:686: g_Players[playerId].TargetX = g_Ball.X;
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -3530,7 +3538,7 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:683: g_Players[playerId].TargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:687: g_Players[playerId].TargetY = g_Ball.Y;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	c, a
@@ -3543,9 +3551,9 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-	jp	00725$
-00563$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:689: i16 dx = (i16)g_Players[playerId].X - (i16)g_Ball.X;
+	jp	00727$
+00565$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:693: i16 dx = (i16)g_Players[playerId].X - (i16)g_Ball.X;
 	pop	hl
 	push	hl
 	inc	hl
@@ -3567,7 +3575,7 @@ _TickAI::
 	ld	d, a
 	ld	-7 (ix), e
 	ld	-6 (ix), d
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:690: i16 dy = (i16)g_Players[playerId].Y - (i16)g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:694: i16 dy = (i16)g_Players[playerId].Y - (i16)g_Ball.Y;
 	pop	hl
 	push	hl
 	ld	e, (hl)
@@ -3592,7 +3600,7 @@ _TickAI::
 	sbc	a, h
 	ld	-2 (ix), e
 	ld	-1 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:691: i16 range = stats->Aggression;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:695: i16 range = stats->Aggression;
 	ld	l, -35 (ix)
 ;	spillPairReg hl
 ;	spillPairReg hl
@@ -3601,7 +3609,7 @@ _TickAI::
 ;	spillPairReg hl
 	inc	hl
 	ld	e, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:692: if (dx > -range && dx < range && dy > -range && dy < range) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:696: if (dx > -range && dx < range && dy > -range && dy < range) {
 	xor	a, a
 	ld	d, a
 	sub	a, e
@@ -3613,206 +3621,206 @@ _TickAI::
 	sub	a, -7 (ix)
 	ld	a, -8 (ix)
 	sbc	a, -6 (ix)
-	jp	PO, 02417$
+	jp	PO, 02424$
 	xor	a, #0x80
-02417$:
-	jp	P, 00547$
+02424$:
+	jp	P, 00549$
 	ld	a, -7 (ix)
 	sub	a, e
 	ld	a, -6 (ix)
 	sbc	a, d
-	jp	PO, 02418$
+	jp	PO, 02425$
 	xor	a, #0x80
-02418$:
-	jp	P, 00547$
+02425$:
+	jp	P, 00549$
 	ld	a, -9 (ix)
 	sub	a, -2 (ix)
 	ld	a, -8 (ix)
 	sbc	a, -1 (ix)
-	jp	PO, 02419$
+	jp	PO, 02426$
 	xor	a, #0x80
-02419$:
-	jp	P, 00547$
+02426$:
+	jp	P, 00549$
 	ld	a, -2 (ix)
 	sub	a, e
 	ld	a, -1 (ix)
 	sbc	a, d
-	jp	PO, 02420$
+	jp	PO, 02427$
 	xor	a, #0x80
-02420$:
-	jp	P, 00547$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:697: bool isHumanControlled = false;
+02427$:
+	jp	P, 00549$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:701: bool isHumanControlled = false;
 	ld	-1 (ix), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:698: if ((playerTeamId == TEAM_1 && g_Team1ActivePlayer == playerId) || 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:702: if ((playerTeamId == TEAM_1 && g_Team1ActivePlayer == playerId) || 
 	ld	a, -36 (ix)
 	dec	a
-	jr	NZ, 00541$
+	jr	NZ, 00543$
 	ld	a, (_g_Team1ActivePlayer+0)
 	sub	a, -3 (ix)
-	jr	Z, 00536$
-00541$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:699: (playerTeamId == TEAM_2 && g_GameWith2Players && g_Team2ActivePlayer == playerId)) {
+	jr	Z, 00538$
+00543$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:703: (playerTeamId == TEAM_2 && g_GameWith2Players && g_Team2ActivePlayer == playerId)) {
 	ld	a, -36 (ix)
 	sub	a, #0x02
-	jr	NZ, 00537$
+	jr	NZ, 00539$
 	ld	a, (_g_GameWith2Players+0)
 	or	a, a
-	jr	Z, 00537$
+	jr	Z, 00539$
 	ld	a, (_g_Team2ActivePlayer+0)
 	sub	a, -3 (ix)
-	jr	NZ, 00537$
-00536$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:700: isHumanControlled = true;
+	jr	NZ, 00539$
+00538$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:704: isHumanControlled = true;
 	ld	-1 (ix), #0x01
-00537$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:703: if (!isHumanControlled) {
+00539$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:707: if (!isHumanControlled) {
 	ld	a, -1 (ix)
 	or	a, a
-	jr	NZ, 00547$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:706: if ((g_FrameCounter % 4) == 0) {
+	jr	NZ, 00549$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:710: if ((g_FrameCounter % 4) == 0) {
 	ld	a, (_g_FrameCounter+0)
 	and	a, #0x03
-	jr	NZ, 00547$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:707: Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
+	jr	NZ, 00549$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:711: Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
 	ld	a, -3 (ix)
 	push	af
 	inc	sp
 	ld	de, #_PutBallOnPlayerFeet
 	ld	a, #0x02
 	call	_Trampoline_VOID_P1
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:708: return;
-	jp	00725$
-00547$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:715: i16 targetX = g_Ball.X;
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:716: i16 targetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:712: return;
+	jp	00727$
+00549$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:719: i16 targetX = g_Ball.X;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:720: i16 targetY = g_Ball.Y;
 	ld	a, -5 (ix)
 	ld	e, -4 (ix)
 	ld	-2 (ix), a
 	ld	-1 (ix), e
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:718: if (g_Ball.KickMoveState != 0) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:722: if (g_Ball.KickMoveState != 0) {
 	ld	a, (#_g_Ball + 13)
 	or	a, a
-	jp	Z, 00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:720: switch(g_Ball.Direction) {
+	jp	Z, 00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:725: switch(g_Ball.Direction) {
 	ld	hl, #_g_Ball + 5
 	ld	e, (hl)
 	ld	a, #0x08
 	sub	a, e
-	jp	C, 00561$
+	jp	C, 00563$
 	ld	d, #0x00
-	ld	hl, #02430$
+	ld	hl, #02437$
 	add	hl, de
 	add	hl, de
 	add	hl, de
 	jp	(hl)
-02430$:
-	jp	00561$
-	jp	00551$
-	jp	00555$
-	jp	00554$
-	jp	00557$
-	jp	00552$
-	jp	00558$
+02437$:
+	jp	00563$
 	jp	00553$
+	jp	00557$
 	jp	00556$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:721: case DIRECTION_UP: targetY -= 16; break;
-00551$:
-	ld	a, -2 (ix)
-	ld	d, -1 (ix)
-	add	a, #0xf0
-	ld	e, a
-	ld	a, d
-	adc	a, #0xff
-	ld	-2 (ix), e
-	ld	-1 (ix), a
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:722: case DIRECTION_DOWN: targetY += 16; break;
-00552$:
-	ld	e, -2 (ix)
-	ld	d, -1 (ix)
-	ld	hl, #0x0010
-	add	hl, de
-	ld	-2 (ix), l
-	ld	-1 (ix), h
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:723: case DIRECTION_LEFT: targetX -= 16; break;
+	jp	00559$
+	jp	00554$
+	jp	00560$
+	jp	00555$
+	jp	00558$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:726: case DIRECTION_UP: targetY -= lead; break;
 00553$:
-	ld	a, c
-	add	a, #0xf0
-	ld	c, a
-	ld	a, b
+	ld	a, -2 (ix)
+	ld	d, -1 (ix)
+	add	a, #0xe0
+	ld	e, a
+	ld	a, d
 	adc	a, #0xff
-	ld	b, a
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:724: case DIRECTION_RIGHT: targetX += 16; break;
+	ld	-2 (ix), e
+	ld	-1 (ix), a
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:727: case DIRECTION_DOWN: targetY += lead; break;
 00554$:
-	ld	hl, #0x0010
-	add	hl, bc
-	ld	c, l
-	ld	b, h
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:725: case DIRECTION_UP_RIGHT: targetY -= 12; targetX += 12; break;
+	ld	e, -2 (ix)
+	ld	d, -1 (ix)
+	ld	hl, #0x0020
+	add	hl, de
+	ld	-2 (ix), l
+	ld	-1 (ix), h
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:728: case DIRECTION_LEFT: targetX -= lead; break;
 00555$:
-	ld	a, -2 (ix)
-	ld	d, -1 (ix)
-	add	a, #0xf4
-	ld	e, a
-	ld	a, d
+	ld	a, c
+	add	a, #0xe0
+	ld	c, a
+	ld	a, b
 	adc	a, #0xff
-	ld	-2 (ix), e
-	ld	-1 (ix), a
-	ld	hl, #0x000c
-	add	hl, bc
-	ld	c, l
-	ld	b, h
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:726: case DIRECTION_UP_LEFT: targetY -= 12; targetX -= 12; break;
+	ld	b, a
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:729: case DIRECTION_RIGHT: targetX += lead; break;
 00556$:
+	ld	hl, #0x0020
+	add	hl, bc
+	ld	c, l
+	ld	b, h
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:730: case DIRECTION_UP_RIGHT: targetY -= 24; targetX += 24; break;
+00557$:
 	ld	a, -2 (ix)
 	ld	d, -1 (ix)
-	add	a, #0xf4
+	add	a, #0xe8
+	ld	e, a
+	ld	a, d
+	adc	a, #0xff
+	ld	-2 (ix), e
+	ld	-1 (ix), a
+	ld	hl, #0x0018
+	add	hl, bc
+	ld	c, l
+	ld	b, h
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:731: case DIRECTION_UP_LEFT: targetY -= 24; targetX -= 24; break;
+00558$:
+	ld	a, -2 (ix)
+	ld	d, -1 (ix)
+	add	a, #0xe8
 	ld	e, a
 	ld	a, d
 	adc	a, #0xff
 	ld	-2 (ix), e
 	ld	-1 (ix), a
 	ld	a, c
-	add	a, #0xf4
+	add	a, #0xe8
 	ld	c, a
 	ld	a, b
 	adc	a, #0xff
 	ld	b, a
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:727: case DIRECTION_DOWN_RIGHT: targetY += 12; targetX += 12; break;
-00557$:
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:732: case DIRECTION_DOWN_RIGHT: targetY += 24; targetX += 24; break;
+00559$:
 	ld	e, -2 (ix)
 	ld	d, -1 (ix)
-	ld	hl, #0x000c
+	ld	hl, #0x0018
 	add	hl, de
 	ld	-2 (ix), l
 	ld	-1 (ix), h
-	ld	hl, #0x000c
+	ld	hl, #0x0018
 	add	hl, bc
 	ld	c, l
 	ld	b, h
-	jp	00561$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:728: case DIRECTION_DOWN_LEFT: targetY += 12; targetX -= 12; break;
-00558$:
+	jp	00563$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:733: case DIRECTION_DOWN_LEFT: targetY += 24; targetX -= 24; break;
+00560$:
 	ld	e, -2 (ix)
 	ld	d, -1 (ix)
-	ld	hl, #0x000c
+	ld	hl, #0x0018
 	add	hl, de
 	ld	-2 (ix), l
 	ld	-1 (ix), h
 	ld	a, c
-	add	a, #0xf4
+	add	a, #0xe8
 	ld	c, a
 	ld	a, b
 	adc	a, #0xff
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:729: }
-00561$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:731: g_Players[playerId].TargetX = targetX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:734: }
+00563$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:736: g_Players[playerId].TargetX = targetX;
 	pop	hl
 	push	hl
 	ld	de, #0x0010
@@ -3820,7 +3828,7 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:732: g_Players[playerId].TargetY = targetY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:737: g_Players[playerId].TargetY = targetY;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -3830,22 +3838,22 @@ _TickAI::
 	inc	hl
 	ld	a, -1 (ix)
 	ld	(hl), a
-	jp	00725$
-00708$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:737: u16 defGoalY = (playerTeamId == TEAM_1) ? FIELD_BOUND_Y_BOTTOM : FIELD_BOUND_Y_TOP;
+	jp	00727$
+00710$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:742: u16 defGoalY = (playerTeamId == TEAM_1) ? FIELD_BOUND_Y_BOTTOM : FIELD_BOUND_Y_TOP;
 	ld	a, -36 (ix)
 	dec	a
 	ld	a, #0x01
-	jr	Z, 02432$
+	jr	Z, 02439$
 	xor	a, a
-02432$:
+02439$:
 	ld	-2 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:738: bool chaserBeaten = false;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:743: bool chaserBeaten = false;
 	ld	-9 (ix), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:739: bool opponentHasBall = (g_Ball.PossessionPlayerId != NO_VALUE && g_Players[g_Ball.PossessionPlayerId].TeamId != playerTeamId);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:744: bool opponentHasBall = (g_Ball.PossessionPlayerId != NO_VALUE && g_Players[g_Ball.PossessionPlayerId].TeamId != playerTeamId);
 	ld	a, (#(_g_Ball + 6) + 0)
 	cp	a, #0xff
-	jr	Z, 00767$
+	jr	Z, 00769$
 	ld	e, a
 	ld	d, #0x00
 	ld	l, e
@@ -3862,66 +3870,66 @@ _TickAI::
 	add	hl, de
 	ld	a,-36 (ix)
 	sub	a,(hl)
-	jr	NZ, 00768$
-00767$:
-	ld	c, #0x00
-	jp	00769$
-00768$:
-	ld	c, #0x01
+	jr	NZ, 00770$
 00769$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:741: bool forceRetreat = (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER);
+	ld	c, #0x00
+	jp	00771$
+00770$:
+	ld	c, #0x01
+00771$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:746: bool forceRetreat = (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER);
 	ld	a, (_g_MatchStatus+0)
 	sub	a, #0x0d
 	ld	a, #0x01
-	jr	Z, 02437$
+	jr	Z, 02444$
 	xor	a, a
-02437$:
+02444$:
 	ld	-8 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:742: if (opponentHasBall && playerClosesestToBallId != NO_VALUE && !forceRetreat) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:747: if (opponentHasBall && playerClosesestToBallId != NO_VALUE && !forceRetreat) {
 	ld	a, c
 	or	a, a
-	jr	Z, 00573$
+	jr	Z, 00575$
 	inc	b
-	jr	Z, 00573$
+	jr	Z, 00575$
 	ld	a, -8 (ix)
 	or	a, a
-	jr	NZ, 00573$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:743: u16 chaserY = g_Players[playerClosesestToBallId].Y;
+	jr	NZ, 00575$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:748: u16 chaserY = g_Players[playerClosesestToBallId].Y;
 	ld	l, -5 (ix)
 	ld	h, -4 (ix)
 	ld	e, (hl)
 	inc	hl
 	ld	d, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:744: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:749: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
 	ld	hl, (#_g_Ball + 0)
 	ld	a, -2 (ix)
 	or	a, a
-	jr	Z, 00570$
+	jr	Z, 00572$
 	ld	a, e
 	sub	a, l
 	ld	a, d
 	sbc	a, h
-	jr	NC, 00573$
+	jr	NC, 00575$
 	ld	-9 (ix), #0x01
-	jp	00573$
-00570$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:745: else { if (g_Ball.Y < chaserY) chaserBeaten = true; }
+	jp	00575$
+00572$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:750: else { if (g_Ball.Y < chaserY) chaserBeaten = true; }
 	xor	a, a
 	sbc	hl, de
-	jr	NC, 00573$
+	jr	NC, 00575$
 	ld	-9 (ix), #0x01
-00573$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:748: if (opponentHasBall && chaserBeaten && !forceRetreat) {
+00575$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:753: if (opponentHasBall && chaserBeaten && !forceRetreat) {
 	ld	a, c
 	or	a, a
-	jr	Z, 00640$
+	jr	Z, 00642$
 	ld	a, -9 (ix)
 	or	a, a
-	jr	Z, 00640$
+	jr	Z, 00642$
 	ld	a, -8 (ix)
 	or	a, a
-	jr	NZ, 00640$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:749: g_Players[playerId].TargetX = g_Ball.X;
+	jr	NZ, 00642$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:754: g_Players[playerId].TargetX = g_Ball.X;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	c, a
@@ -3934,19 +3942,19 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	c, a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:744: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:749: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
 	ld	hl, (#_g_Ball + 0)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:750: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Ball.Y + 15;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:755: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Ball.Y + 15;
 	ld	a, -2 (ix)
 	or	a, a
-	jr	Z, 00577$
+	jr	Z, 00579$
 	ld	de, #0x000f
 	add	hl, de
 	ex	de, hl
@@ -3955,9 +3963,9 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-	jp	00641$
-00577$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:751: else g_Players[playerId].TargetY = g_Ball.Y - 15;
+	jp	00643$
+00579$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:756: else g_Players[playerId].TargetY = g_Ball.Y - 15;
 	ld	de, #0xfff1
 	add	hl, de
 	ex	de,hl
@@ -3966,26 +3974,26 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-	jp	00641$
-00640$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:624: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
+	jp	00643$
+00642$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:628: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	a, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:755: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:760: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) {
 	ld	-5 (ix), a
 	sub	a, #0x05
 	ld	a, #0x00
 	rla
 	ld	-4 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:754: if (playerTeamId == TEAM_1) { // Defend Bottom (High Y)
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:759: if (playerTeamId == TEAM_1) { // Defend Bottom (High Y)
 	ld	a, -2 (ix)
 	or	a, a
-	jp	Z, 00624$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:755: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) {
+	jp	Z, 00626$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:760: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) {
 	bit	0, -4 (ix)
-	jr	NZ, 00599$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:757: g_Players[playerId].TargetY = FIELD_POS_Y_CENTER;
+	jr	NZ, 00601$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:762: g_Players[playerId].TargetY = FIELD_POS_Y_CENTER;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -3993,13 +4001,13 @@ _TickAI::
 	ld	(hl), #0xf3
 	inc	hl
 	ld	(hl), #0x00
-	jp	00625$
-00599$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:759: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) {
+	jp	00627$
+00601$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:764: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) {
 	ld	a, -5 (ix)
 	sub	a, #0x03
-	jr	C, 00596$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:761: g_Players[playerId].TargetY = 318; 
+	jr	C, 00598$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:766: g_Players[playerId].TargetY = 318; 
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -4007,12 +4015,12 @@ _TickAI::
 	ld	(hl), #0x3e
 	inc	hl
 	ld	(hl), #0x01
-	jp	00625$
-00596$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:766: u16 defenseLineY = 350;
+	jp	00627$
+00598$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:771: u16 defenseLineY = 350;
 	ld	-11 (ix), #0x5e
 	ld	-10 (ix), #0x01
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:771: for(u8 k=0; k<14; k++) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:776: for(u8 k=0; k<14; k++) {
 	pop	hl
 	push	hl
 	ld	c, (hl)
@@ -4020,15 +4028,15 @@ _TickAI::
 	ld	b, (hl)
 	ld	e, #0x00
 	ld	-4 (ix), #0x00
-00718$:
+00720$:
 	ld	a, -4 (ix)
 	sub	a, #0x0e
-	jr	NC, 00587$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:772: if (k==playerId) continue;
+	jr	NC, 00589$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:777: if (k==playerId) continue;
 	ld	a, -3 (ix)
 	sub	a, -4 (ix)
-	jr	Z, 00586$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:773: if (g_Players[k].TeamId == playerTeamId && g_Players[k].Role != PLAYER_ROLE_GOALKEEPER) {
+	jr	Z, 00588$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:778: if (g_Players[k].TeamId == playerTeamId && g_Players[k].Role != PLAYER_ROLE_GOALKEEPER) {
 	push	de
 	ld	e, -4 (ix)
 	ld	d, #0x00
@@ -4060,7 +4068,7 @@ _TickAI::
 	ld	d, (hl)
 	ld	a, -36 (ix)
 	sub	a, d
-	jr	NZ, 00586$
+	jr	NZ, 00588$
 	ld	l, -9 (ix)
 ;	spillPairReg hl
 ;	spillPairReg hl
@@ -4073,8 +4081,8 @@ _TickAI::
 	pop	bc
 	ld	a, (hl)
 	or	a, a
-	jr	Z, 00586$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:774: if (g_Players[k].Y < g_Players[playerId].Y) teammatesAhead++;
+	jr	Z, 00588$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:779: if (g_Players[k].Y < g_Players[playerId].Y) teammatesAhead++;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
@@ -4086,36 +4094,36 @@ _TickAI::
 ;	spillPairReg hl
 	xor	a, a
 	sbc	hl, bc
-	jr	NC, 00586$
+	jr	NC, 00588$
 	inc	e
-00586$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:771: for(u8 k=0; k<14; k++) {
+00588$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:776: for(u8 k=0; k<14; k++) {
 	inc	-4 (ix)
-	jp	00718$
-00587$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:744: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
+	jp	00720$
+00589$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:749: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
 	ld	bc, (#_g_Ball + 0)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:750: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Ball.Y + 15;
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:779: if (teammatesAhead < 2 || g_Ball.Y > 280) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:755: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Ball.Y + 15;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:784: if (teammatesAhead < 2 || g_Ball.Y > 280) {
 	ld	a, e
 	sub	a, #0x02
-	jr	C, 00592$
+	jr	C, 00594$
 	ld	a, #0x18
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
-	jr	NC, 00593$
-00592$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:781: if (g_Ball.Y > defenseLineY - 40) {
+	jr	NC, 00595$
+00594$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:786: if (g_Ball.Y > defenseLineY - 40) {
 	ld	a, #0x36
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
-	jr	NC, 00593$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:783: defenseLineY = g_Ball.Y + 15; 
+	jr	NC, 00595$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:788: defenseLineY = g_Ball.Y + 15; 
 	ld	hl, #0x000f
 	add	hl, bc
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:784: if (defenseLineY > FIELD_BOUND_Y_BOTTOM - 10) defenseLineY = FIELD_BOUND_Y_BOTTOM - 10;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:789: if (defenseLineY > FIELD_BOUND_Y_BOTTOM - 10) defenseLineY = FIELD_BOUND_Y_BOTTOM - 10;
 	ld	-11 (ix), l
 	ld	-10 (ix), h
 	ld	c, l
@@ -4124,11 +4132,11 @@ _TickAI::
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
-	jr	NC, 00593$
+	jr	NC, 00595$
 	ld	-11 (ix), #0xa4
 	ld	-10 (ix), #0x01
-00593$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:787: g_Players[playerId].TargetY = defenseLineY; 
+00595$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:792: g_Players[playerId].TargetY = defenseLineY; 
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -4138,12 +4146,12 @@ _TickAI::
 	inc	hl
 	ld	a, -10 (ix)
 	ld	(hl), a
-	jp	00625$
-00624$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:791: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) {
+	jp	00627$
+00626$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:796: if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_STRIKER) {
 	bit	0, -4 (ix)
-	jr	NZ, 00621$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:793: g_Players[playerId].TargetY = FIELD_POS_Y_CENTER;
+	jr	NZ, 00623$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:798: g_Players[playerId].TargetY = FIELD_POS_Y_CENTER;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -4151,13 +4159,13 @@ _TickAI::
 	ld	(hl), #0xf3
 	inc	hl
 	ld	(hl), #0x00
-	jp	00625$
-00621$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:795: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) {
+	jp	00627$
+00623$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:800: else if (g_Players[playerId].Role >= PLAYER_ROLE_LEFT_HALFFIELDER) {
 	ld	a, -5 (ix)
 	sub	a, #0x03
-	jr	C, 00618$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:797: g_Players[playerId].TargetY = 106;
+	jr	C, 00620$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:802: g_Players[playerId].TargetY = 106;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -4165,12 +4173,12 @@ _TickAI::
 	ld	(hl), #0x6a
 	inc	hl
 	ld	(hl), #0x00
-	jp	00625$
-00618$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:802: u16 defenseLineY = 130;
+	jp	00627$
+00620$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:807: u16 defenseLineY = 130;
 	ld	-11 (ix), #0x82
 	ld	-10 (ix), #0
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:806: for(u8 k=0; k<14; k++) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:811: for(u8 k=0; k<14; k++) {
 	pop	hl
 	push	hl
 	ld	c, (hl)
@@ -4178,15 +4186,15 @@ _TickAI::
 	ld	b, (hl)
 	ld	e, #0x00
 	ld	-4 (ix), #0x00
-00720$:
+00722$:
 	ld	a, -4 (ix)
 	sub	a, #0x0e
-	jr	NC, 00609$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:807: if (k==playerId) continue;
+	jr	NC, 00611$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:812: if (k==playerId) continue;
 	ld	a, -3 (ix)
 	sub	a, -4 (ix)
-	jr	Z, 00608$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:808: if (g_Players[k].TeamId == playerTeamId && g_Players[k].Role != PLAYER_ROLE_GOALKEEPER) {
+	jr	Z, 00610$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:813: if (g_Players[k].TeamId == playerTeamId && g_Players[k].Role != PLAYER_ROLE_GOALKEEPER) {
 	push	de
 	ld	e, -4 (ix)
 	ld	d, #0x00
@@ -4218,7 +4226,7 @@ _TickAI::
 	ld	d, (hl)
 	ld	a, -36 (ix)
 	sub	a, d
-	jr	NZ, 00608$
+	jr	NZ, 00610$
 	ld	l, -9 (ix)
 ;	spillPairReg hl
 ;	spillPairReg hl
@@ -4231,8 +4239,8 @@ _TickAI::
 	pop	bc
 	ld	a, (hl)
 	or	a, a
-	jr	Z, 00608$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:809: if (g_Players[k].Y > g_Players[playerId].Y) teammatesAhead++;
+	jr	Z, 00610$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:814: if (g_Players[k].Y > g_Players[playerId].Y) teammatesAhead++;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, (hl)
@@ -4245,33 +4253,33 @@ _TickAI::
 	sub	a, l
 	ld	a, b
 	sbc	a, d
-	jr	NC, 00608$
+	jr	NC, 00610$
 	inc	e
-00608$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:806: for(u8 k=0; k<14; k++) {
+00610$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:811: for(u8 k=0; k<14; k++) {
 	inc	-4 (ix)
-	jp	00720$
-00609$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:744: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
+	jp	00722$
+00611$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:749: if (playerTeamId == TEAM_1) { if (g_Ball.Y > chaserY) chaserBeaten = true; } 
 	ld	bc, (#_g_Ball + 0)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:750: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Ball.Y + 15;
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:813: if (teammatesAhead < 2 || g_Ball.Y < 200) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:755: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Ball.Y + 15;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:818: if (teammatesAhead < 2 || g_Ball.Y < 200) {
 	ld	a, e
 	sub	a, #0x02
-	jr	C, 00614$
+	jr	C, 00616$
 	ld	a, c
 	sub	a, #0xc8
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00615$
-00614$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:815: if (g_Ball.Y < defenseLineY + 40) {
+	jr	NC, 00617$
+00616$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:820: if (g_Ball.Y < defenseLineY + 40) {
 	ld	a, c
 	sub	a, #0xaa
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00615$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:816: defenseLineY = g_Ball.Y - 15;
+	jr	NC, 00617$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:821: defenseLineY = g_Ball.Y - 15;
 	ld	a, c
 	add	a, #0xf1
 	ld	c, a
@@ -4279,16 +4287,16 @@ _TickAI::
 	adc	a, #0xff
 	ld	-11 (ix), c
 	ld	-10 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:817: if (defenseLineY < FIELD_BOUND_Y_TOP + 10) defenseLineY = FIELD_BOUND_Y_TOP + 10;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:822: if (defenseLineY < FIELD_BOUND_Y_TOP + 10) defenseLineY = FIELD_BOUND_Y_TOP + 10;
 	ld	a, -11 (ix)
 	sub	a, #0x3c
 	ld	a, -10 (ix)
 	sbc	a, #0x00
-	jr	NC, 00615$
+	jr	NC, 00617$
 	ld	-11 (ix), #0x3c
 	ld	-10 (ix), #0
-00615$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:820: g_Players[playerId].TargetY = defenseLineY;
+00617$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:825: g_Players[playerId].TargetY = defenseLineY;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -4298,82 +4306,82 @@ _TickAI::
 	inc	hl
 	ld	a, -10 (ix)
 	ld	(hl), a
-00625$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:824: if (g_Players[playerId].Role % 2 != 0) {
+00627$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:829: if (g_Players[playerId].Role % 2 != 0) {
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	a, (hl)
 	and	a, #0x01
 	ld	c, a
 	ld	b, #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:458: g_Players[playerId].TargetX = finalTargetX;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:462: g_Players[playerId].TargetX = finalTargetX;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	-9 (ix), a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	-8 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:749: g_Players[playerId].TargetX = g_Ball.X;
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:827: u16 intendedX = g_Ball.X - 40;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:754: g_Players[playerId].TargetX = g_Ball.X;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:832: u16 intendedX = g_Ball.X - 40;
 	ld	hl, (#_g_Ball + 2)
 	ld	-7 (ix), l
 	ld	-6 (ix), h
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:824: if (g_Players[playerId].Role % 2 != 0) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:829: if (g_Players[playerId].Role % 2 != 0) {
 	ld	a, b
 	or	a, c
-	jr	Z, 00633$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:827: u16 intendedX = g_Ball.X - 40;
+	jr	Z, 00635$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:832: u16 intendedX = g_Ball.X - 40;
 	ld	a, -7 (ix)
 	add	a, #0xd8
 	ld	c, a
 	ld	a, -6 (ix)
 	adc	a, #0xff
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:828: if (g_Ball.X > FIELD_POS_X_CENTER && intendedX > FIELD_POS_X_CENTER + 20) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:833: if (g_Ball.X > FIELD_POS_X_CENTER && intendedX > FIELD_POS_X_CENTER + 20) {
 	ld	a, #0x78
 	cp	a, -7 (ix)
 	ld	a, #0x00
 	sbc	a, -6 (ix)
-	jr	NC, 00627$
+	jr	NC, 00629$
 	ld	a, #0x8c
 	cp	a, c
 	ld	a, #0x00
 	sbc	a, b
-	jr	NC, 00627$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:829: intendedX = FIELD_POS_X_CENTER + 20; // Stay central
+	jr	NC, 00629$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:834: intendedX = FIELD_POS_X_CENTER + 20; // Stay central
 	ld	bc, #0x008c
-00627$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:831: g_Players[playerId].TargetX = intendedX; 
+00629$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:836: g_Players[playerId].TargetX = intendedX; 
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-	jp	00634$
-00633$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:836: u16 intendedX = g_Ball.X + 40;
+	jp	00636$
+00635$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:841: u16 intendedX = g_Ball.X + 40;
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	de, #0x0028
 	add	hl, de
 	ld	-5 (ix), l
 	ld	-4 (ix), h
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:837: if (g_Ball.X < FIELD_POS_X_CENTER && intendedX < FIELD_POS_X_CENTER - 20) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:842: if (g_Ball.X < FIELD_POS_X_CENTER && intendedX < FIELD_POS_X_CENTER - 20) {
 	ld	a, -7 (ix)
 	sub	a, #0x78
 	ld	a, -6 (ix)
 	sbc	a, #0x00
-	jr	NC, 00630$
+	jr	NC, 00632$
 	ld	a, -5 (ix)
 	sub	a, #0x64
 	ld	a, -4 (ix)
 	sbc	a, #0x00
-	jr	NC, 00630$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:838: intendedX = FIELD_POS_X_CENTER - 20; // Stay central
+	jr	NC, 00632$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:843: intendedX = FIELD_POS_X_CENTER - 20; // Stay central
 	ld	-5 (ix), #0x64
 	ld	-4 (ix), #0
-00630$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:840: g_Players[playerId].TargetX = intendedX; 
+00632$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:845: g_Players[playerId].TargetX = intendedX; 
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	a, -5 (ix)
@@ -4381,8 +4389,8 @@ _TickAI::
 	inc	hl
 	ld	a, -4 (ix)
 	ld	(hl), a
-00634$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:843: if (g_Players[playerId].TargetX < FIELD_BOUND_X_LEFT + 20) g_Players[playerId].TargetX = FIELD_BOUND_X_LEFT + 20;
+00636$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:848: if (g_Players[playerId].TargetX < FIELD_BOUND_X_LEFT + 20) g_Players[playerId].TargetX = FIELD_BOUND_X_LEFT + 20;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	c, (hl)
@@ -4392,14 +4400,14 @@ _TickAI::
 	sub	a, #0x1e
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00636$
+	jr	NC, 00638$
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	(hl), #0x1e
 	inc	hl
 	ld	(hl), #0x00
-00636$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:844: if (g_Players[playerId].TargetX > FIELD_BOUND_X_RIGHT - 20) g_Players[playerId].TargetX = FIELD_BOUND_X_RIGHT - 20;
+00638$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:849: if (g_Players[playerId].TargetX > FIELD_BOUND_X_RIGHT - 20) g_Players[playerId].TargetX = FIELD_BOUND_X_RIGHT - 20;
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	c, (hl)
@@ -4409,39 +4417,39 @@ _TickAI::
 	cp	a, c
 	ld	a, #0x00
 	sbc	a, b
-	jr	NC, 00641$
+	jr	NC, 00643$
 	ld	l, -9 (ix)
 	ld	h, -8 (ix)
 	ld	(hl), #0xd8
 	inc	hl
 	ld	(hl), #0x00
-00641$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:848: if (stats->Aggression >= 15 && !amIEffectiveChaser) {
+00643$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:853: if (stats->Aggression >= 15 && !amIEffectiveChaser) {
 	ld	c, -35 (ix)
 	ld	b, -34 (ix)
 	inc	bc
 	ld	a, (bc)
 	sub	a, #0x0f
-	jp	C, 01066$
+	jp	C, 01069$
 	ld	a, -1 (ix)
 	or	a, a
-	jp	NZ, 01066$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:849: u8 bestMark = NO_VALUE;
+	jp	NZ, 01069$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:854: u8 bestMark = NO_VALUE;
 	ld	-15 (ix), #0xff
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:850: u16 minD = 120; // Look for opponents within this range
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:855: u16 minD = 120; // Look for opponents within this range
 	ld	-14 (ix), #0x78
 	ld	-13 (ix), #0
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:852: for(u8 m=0; m<14; m++) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:857: for(u8 m=0; m<14; m++) {
 	ld	a, -38 (ix)
 	ld	-12 (ix), a
 	ld	a, -37 (ix)
 	ld	-11 (ix), a
 	ld	-1 (ix), #0x00
-00722$:
+00724$:
 	ld	a, -1 (ix)
 	sub	a, #0x0e
-	jp	NC, 00662$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:853: if (g_Players[m].TeamId == playerTeamId) continue;
+	jp	NC, 00664$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:858: if (g_Players[m].TeamId == playerTeamId) continue;
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	ld	l, c
@@ -4461,23 +4469,23 @@ _TickAI::
 	add	hl,bc
 	ld	a,-36 (ix)
 	sub	a,(hl)
-	jp	Z,00661$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:854: if (m == g_Ball.PossessionPlayerId) continue; // Don't mark ball carrier (chaser handles it)
+	jp	Z,00663$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:859: if (m == g_Ball.PossessionPlayerId) continue; // Don't mark ball carrier (chaser handles it)
 	ld	hl, #(_g_Ball + 6)
 	ld	a,-1 (ix)
 	sub	a,(hl)
-	jp	Z,00661$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:855: if (g_Players[m].Role == PLAYER_ROLE_GOALKEEPER) continue;
+	jp	Z,00663$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:860: if (g_Players[m].Role == PLAYER_ROLE_GOALKEEPER) continue;
 	ld	c, -10 (ix)
 	ld	b, -9 (ix)
 	ld	hl, #13
 	add	hl, bc
 	ld	a, (hl)
 	or	a, a
-	jp	Z, 00661$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:858: bool inBox = false;
+	jp	Z, 00663$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:863: bool inBox = false;
 	ld	-8 (ix), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:860: if (g_Players[m].Y > PENALTY_BOX_Y_BOTTOM) inBox = true;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:865: if (g_Players[m].Y > PENALTY_BOX_Y_BOTTOM) inBox = true;
 	ld	l, -10 (ix)
 	ld	h, -9 (ix)
 	ld	a, (hl)
@@ -4489,32 +4497,32 @@ _TickAI::
 	ld	-5 (ix), a
 	ld	a, -6 (ix)
 	ld	-4 (ix), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:859: if (playerTeamId == TEAM_1) { // Defending Bottom
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:864: if (playerTeamId == TEAM_1) { // Defending Bottom
 	ld	a, -2 (ix)
 	or	a, a
-	jr	Z, 00655$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:860: if (g_Players[m].Y > PENALTY_BOX_Y_BOTTOM) inBox = true;
+	jr	Z, 00657$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:865: if (g_Players[m].Y > PENALTY_BOX_Y_BOTTOM) inBox = true;
 	ld	a, #0x5e
 	cp	a, -5 (ix)
 	ld	a, #0x01
 	sbc	a, -4 (ix)
-	jr	NC, 00656$
+	jr	NC, 00658$
 	ld	-8 (ix), #0x01
-	jp	00656$
-00655$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:862: if (g_Players[m].Y < PENALTY_BOX_Y_TOP) inBox = true;
+	jp	00658$
+00657$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:867: if (g_Players[m].Y < PENALTY_BOX_Y_TOP) inBox = true;
 	ld	a, -5 (ix)
 	sub	a, #0x82
 	ld	a, -4 (ix)
 	sbc	a, #0x00
-	jr	NC, 00656$
+	jr	NC, 00658$
 	ld	-8 (ix), #0x01
-00656$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:864: if (inBox) continue; 
+00658$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:869: if (inBox) continue; 
 	ld	a, -8 (ix)
 	or	a, a
-	jr	NZ, 00661$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:866: i16 mdx = (i16)g_Players[m].X - (i16)g_Players[playerId].X;
+	jr	NZ, 00663$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:871: i16 mdx = (i16)g_Players[m].X - (i16)g_Players[playerId].X;
 	ld	l, -10 (ix)
 ;	spillPairReg hl
 ;	spillPairReg hl
@@ -4539,7 +4547,7 @@ _TickAI::
 	ld	a, b
 	sbc	a, d
 	ld	d, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:867: i16 mdy = (i16)g_Players[m].Y - (i16)g_Players[playerId].Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:872: i16 mdy = (i16)g_Players[m].Y - (i16)g_Players[playerId].Y;
 	ld	c, -7 (ix)
 	ld	b, -6 (ix)
 	pop	hl
@@ -4557,7 +4565,7 @@ _TickAI::
 	ld	a, b
 	sbc	a, h
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:868: u16 dist = (u16)(Math_Abs32(mdx) + Math_Abs32(mdy));
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:873: u16 dist = (u16)(Math_Abs32(mdx) + Math_Abs32(mdy));
 	ld	a, d
 	rlca
 	sbc	hl, hl
@@ -4579,28 +4587,28 @@ _TickAI::
 	ex	de, hl
 	add	hl, bc
 	ex	de, hl
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:870: if (dist < minD) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:875: if (dist < minD) {
 	ld	a, e
 	sub	a, -14 (ix)
 	ld	a, d
 	sbc	a, -13 (ix)
-	jr	NC, 00661$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:871: minD = dist;
+	jr	NC, 00663$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:876: minD = dist;
 	ld	-14 (ix), e
 	ld	-13 (ix), d
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:872: bestMark = m;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:877: bestMark = m;
 	ld	a, -1 (ix)
 	ld	-15 (ix), a
-00661$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:852: for(u8 m=0; m<14; m++) {
+00663$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:857: for(u8 m=0; m<14; m++) {
 	inc	-1 (ix)
-	jp	00722$
-00662$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:876: if (bestMark != NO_VALUE) {
+	jp	00724$
+00664$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:881: if (bestMark != NO_VALUE) {
 	ld	a, -15 (ix)
 	inc	a
-	jr	Z, 00675$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:878: g_Players[playerId].TargetX = g_Players[bestMark].X;
+	jr	Z, 00677$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:883: g_Players[playerId].TargetX = g_Players[bestMark].X;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	-5 (ix), a
@@ -4635,21 +4643,21 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:457: g_Players[playerId].TargetY = finalTargetY;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:461: g_Players[playerId].TargetY = finalTargetY;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	c, a
 	ld	a, -37 (ix)
 	adc	a, #0x00
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:880: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Players[bestMark].Y + 12;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:885: if (playerTeamId == TEAM_1) g_Players[playerId].TargetY = g_Players[bestMark].Y + 12;
 	ex	de,hl
 	ld	e, (hl)
 	inc	hl
 	ld	d, (hl)
 	ld	a, -2 (ix)
 	or	a, a
-	jr	Z, 00664$
+	jr	Z, 00666$
 	ld	hl, #0x000c
 	add	hl, de
 	ex	de, hl
@@ -4658,9 +4666,9 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-	jp	01066$
-00664$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:881: else g_Players[playerId].TargetY = g_Players[bestMark].Y - 12;
+	jp	01069$
+00666$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:886: else g_Players[playerId].TargetY = g_Players[bestMark].Y - 12;
 	ld	a, e
 	add	a, #0xf4
 	ld	e, a
@@ -4672,38 +4680,38 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-	jp	01066$
-00675$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:884: bool deepDefense = false;
+	jp	01069$
+00677$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:889: bool deepDefense = false;
 	ld	c, #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:885: if (playerTeamId == TEAM_1 && g_Ball.Y > PENALTY_BOX_Y_BOTTOM) deepDefense = true;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:890: if (playerTeamId == TEAM_1 && g_Ball.Y > PENALTY_BOX_Y_BOTTOM) deepDefense = true;
 	ld	a, -2 (ix)
 	or	a, a
-	jr	Z, 00667$
+	jr	Z, 00669$
 	ld	hl, (#_g_Ball + 0)
 	ld	a, #0x5e
 	cp	a, l
 	ld	a, #0x01
 	sbc	a, h
-	jr	NC, 00667$
+	jr	NC, 00669$
 	ld	c, #0x01
-00667$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:886: if (playerTeamId == TEAM_2 && g_Ball.Y < PENALTY_BOX_Y_TOP) deepDefense = true;
+00669$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:891: if (playerTeamId == TEAM_2 && g_Ball.Y < PENALTY_BOX_Y_TOP) deepDefense = true;
 	ld	a, -36 (ix)
 	sub	a, #0x02
-	jr	NZ, 00670$
+	jr	NZ, 00672$
 	ld	hl, (#_g_Ball + 0)
 	ld	de, #0x0082
 	cp	a, a
 	sbc	hl, de
-	jr	NC, 00670$
+	jr	NC, 00672$
 	ld	c, #0x01
-00670$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:888: if (deepDefense) {
+00672$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:893: if (deepDefense) {
 	ld	a, c
 	or	a, a
-	jr	Z, 01066$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:889: g_Players[playerId].TargetX = g_Ball.X;
+	jr	Z, 01069$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:894: g_Players[playerId].TargetX = g_Ball.X;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	c, a
@@ -4716,7 +4724,7 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:890: g_Players[playerId].TargetY = g_Ball.Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:895: g_Players[playerId].TargetY = g_Ball.Y;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	c, a
@@ -4729,18 +4737,18 @@ _TickAI::
 	inc	bc
 	ld	a, d
 	ld	(bc), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:896: for(u8 i=0; i<14; i++) {
-01066$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:901: for(u8 i=0; i<14; i++) {
+01069$:
 	ld	-1 (ix), #0x00
-00724$:
+00726$:
 	ld	a, -1 (ix)
 	sub	a, #0x0e
-	jp	NC, 00698$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:897: if (i == playerId) continue;
+	jp	NC, 00700$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:902: if (i == playerId) continue;
 	ld	a, -3 (ix)
 	sub	a, -1 (ix)
-	jp	Z,00697$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:898: if (g_Players[i].TeamId != playerTeamId) continue;
+	jp	Z,00699$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:903: if (g_Players[i].TeamId != playerTeamId) continue;
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	ld	l, c
@@ -4761,16 +4769,16 @@ _TickAI::
 	add	hl, bc
 	ld	a,-36 (ix)
 	sub	a,(hl)
-	jp	NZ,00697$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:899: if (g_Players[i].Role == PLAYER_ROLE_GOALKEEPER) continue;
+	jp	NZ,00699$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:904: if (g_Players[i].Role == PLAYER_ROLE_GOALKEEPER) continue;
 	ld	c, e
 	ld	b, d
 	ld	hl, #13
 	add	hl, bc
 	ld	a, (hl)
 	or	a, a
-	jp	Z, 00697$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:900: i16 dx = (i16)g_Players[playerId].TargetX - (i16)g_Players[i].X;
+	jp	Z, 00699$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:905: i16 dx = (i16)g_Players[playerId].TargetX - (i16)g_Players[i].X;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	-13 (ix), a
@@ -4807,7 +4815,7 @@ _TickAI::
 	ld	a, b
 	sbc	a, h
 	ld	b, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:901: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:906: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
 	ld	a, -38 (ix)
 	add	a, #0x0e
 	ld	-11 (ix), a
@@ -4833,15 +4841,15 @@ _TickAI::
 	ld	a, -6 (ix)
 	sbc	a, d
 	ld	d, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:902: if (dx > -60 && dx < 60 && dy > -60 && dy < 60) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:907: if (dx > -60 && dx < 60 && dy > -60 && dy < 60) {
 	ld	a, #0xc4
 	cp	a, c
 	ld	a, #0xff
 	sbc	a, b
-	jp	PO, 02453$
+	jp	PO, 02460$
 	xor	a, #0x80
-02453$:
-	jp	P, 00697$
+02460$:
+	jp	P, 00699$
 	ld	a, c
 	sub	a, #0x3c
 	ld	a, b
@@ -4849,15 +4857,15 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x80
-	jp	NC, 00697$
+	jp	NC, 00699$
 	ld	a, #0xc4
 	cp	a, e
 	ld	a, #0xff
 	sbc	a, d
-	jp	PO, 02454$
+	jp	PO, 02461$
 	xor	a, #0x80
-02454$:
-	jp	P, 00697$
+02461$:
+	jp	P, 00699$
 	ld	-9 (ix), e
 	ld	-8 (ix), d
 	ld	a, -9 (ix)
@@ -4867,14 +4875,14 @@ _TickAI::
 	ccf
 	rra
 	sbc	a, #0x80
-	jr	NC, 00697$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:903: if (dx >= 0) g_Players[playerId].TargetX += 12; else g_Players[playerId].TargetX -= 12;
+	jr	NC, 00699$
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:908: if (dx >= 0) g_Players[playerId].TargetX += 12; else g_Players[playerId].TargetX -= 12;
 	ld	a, -5 (ix)
 	ld	-7 (ix), a
 	ld	a, -4 (ix)
 	ld	-6 (ix), a
 	bit	7, b
-	jr	NZ, 00687$
+	jr	NZ, 00689$
 	ld	l, -7 (ix)
 	ld	h, -6 (ix)
 	ld	de, #0x000c
@@ -4885,8 +4893,8 @@ _TickAI::
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
-	jp	00688$
-00687$:
+	jp	00690$
+00689$:
 	ld	a, -7 (ix)
 	add	a, #0xf4
 	ld	-5 (ix), a
@@ -4900,16 +4908,16 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-00688$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:901: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
+00690$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:906: i16 dy = (i16)g_Players[playerId].TargetY - (i16)g_Players[i].Y;
 	ld	l, -11 (ix)
 	ld	h, -10 (ix)
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:904: if (dy >= 0) g_Players[playerId].TargetY += 12; else g_Players[playerId].TargetY -= 12;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:909: if (dy >= 0) g_Players[playerId].TargetY += 12; else g_Players[playerId].TargetY -= 12;
 	bit	7, -8 (ix)
-	jr	NZ, 00690$
+	jr	NZ, 00692$
 	ld	hl, #0x000c
 	add	hl, bc
 	ex	de, hl
@@ -4918,8 +4926,8 @@ _TickAI::
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
-	jp	00697$
-00690$:
+	jp	00699$
+00692$:
 	ld	a, c
 	add	a, #0xf4
 	ld	c, a
@@ -4931,12 +4939,12 @@ _TickAI::
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
-00697$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:896: for(u8 i=0; i<14; i++) {
+00699$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:901: for(u8 i=0; i<14; i++) {
 	inc	-1 (ix)
-	jp	00724$
-00698$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:909: if (g_Players[playerId].TargetY < FIELD_BOUND_Y_TOP) g_Players[playerId].TargetY = FIELD_BOUND_Y_TOP;
+	jp	00726$
+00700$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:914: if (g_Players[playerId].TargetY < FIELD_BOUND_Y_TOP) g_Players[playerId].TargetY = FIELD_BOUND_Y_TOP;
 	pop	hl
 	push	hl
 	ld	de, #0x000e
@@ -4949,13 +4957,13 @@ _TickAI::
 	sub	a, #0x32
 	ld	a, b
 	sbc	a, #0x00
-	jr	NC, 00700$
+	jr	NC, 00702$
 	ld	(hl), #0x32
 	inc	hl
 	ld	(hl), #0x00
 	dec	hl
-00700$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:910: if (g_Players[playerId].TargetY > FIELD_BOUND_Y_BOTTOM) g_Players[playerId].TargetY = FIELD_BOUND_Y_BOTTOM;
+00702$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:915: if (g_Players[playerId].TargetY > FIELD_BOUND_Y_BOTTOM) g_Players[playerId].TargetY = FIELD_BOUND_Y_BOTTOM;
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
@@ -4964,12 +4972,12 @@ _TickAI::
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
-	jr	NC, 00702$
+	jr	NC, 00704$
 	ld	(hl), #0xae
 	inc	hl
 	ld	(hl), #0x01
-00702$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:911: if (g_Players[playerId].TargetX < FIELD_BOUND_X_LEFT) g_Players[playerId].TargetX = FIELD_BOUND_X_LEFT;
+00704$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:916: if (g_Players[playerId].TargetX < FIELD_BOUND_X_LEFT) g_Players[playerId].TargetX = FIELD_BOUND_X_LEFT;
 	ld	a, -38 (ix)
 	add	a, #0x10
 	ld	c, a
@@ -4985,14 +4993,14 @@ _TickAI::
 	sub	a, #0x0a
 	ld	a, d
 	sbc	a, #0x00
-	jr	NC, 00704$
+	jr	NC, 00706$
 	ld	l, c
 	ld	h, b
 	ld	(hl), #0x0a
 	inc	hl
 	ld	(hl), #0x00
-00704$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:912: if (g_Players[playerId].TargetX > FIELD_BOUND_X_RIGHT) g_Players[playerId].TargetX = FIELD_BOUND_X_RIGHT;
+00706$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:917: if (g_Players[playerId].TargetX > FIELD_BOUND_X_RIGHT) g_Players[playerId].TargetX = FIELD_BOUND_X_RIGHT;
 	ld	l, c
 	ld	h, b
 	ld	e, (hl)
@@ -5002,14 +5010,14 @@ _TickAI::
 	cp	a, e
 	ld	a, #0x00
 	sbc	a, d
-	jr	NC, 00725$
+	jr	NC, 00727$
 	ld	a, #0xec
 	ld	(bc), a
 	inc	bc
 	xor	a, a
 	ld	(bc), a
-00725$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:915: }
+00727$:
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:920: }
 	ld	sp, ix
 	pop	ix
 	ret
@@ -5177,7 +5185,7 @@ _g_RAMAD2	=	0xf343
 _g_RAMAD3	=	0xf344
 _g_MASTER	=	0xf348
 _g_BDOS	=	0xf37d
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:920: void TimeUp(){
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:925: void TimeUp(){
 ;	---------------------------------
 ; Function TimeUp
 ; ---------------------------------
@@ -5188,24 +5196,24 @@ _TimeUp::
 ;	spillPairReg hl
 	ld	a, #0x0f
 	call	_V9_SetRegister
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:922: g_LastTimeCounter=g_TimeCounter;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:927: g_LastTimeCounter=g_TimeCounter;
 	ld	hl, (_g_TimeCounter)
 	ld	(_g_LastTimeCounter), hl
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:923: if (g_Team1Score == g_Team2Score) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:928: if (g_Team1Score == g_Team2Score) {
 	ld	a, (_g_Team1Score+0)
 	ld	iy, #_g_Team2Score
 	sub	a, 0 (iy)
 	jr	NZ, 00102$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:924: g_PonPonGirlsAreVisible=FALSE;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:929: g_PonPonGirlsAreVisible=FALSE;
 	ld	iy, #_g_PonPonGirlsAreVisible
 	ld	0 (iy), #0x00
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:925: for(u8 i=0; i<6; i++){
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:930: for(u8 i=0; i<6; i++){
 	ld	b, #0x00
 00110$:
 	ld	a, b
 	sub	a, #0x06
 	jr	NC, 00101$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:926: Trampoline_VOID_P1(3,PutPonPonGirlSprite,i); 
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:931: Trampoline_VOID_P1(3,PutPonPonGirlSprite,i); 
 	push	bc
 	push	bc
 	inc	sp
@@ -5213,15 +5221,15 @@ _TimeUp::
 	ld	a, #0x03
 	call	_Trampoline_VOID_P1
 	pop	bc
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:925: for(u8 i=0; i<6; i++){
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:930: for(u8 i=0; i<6; i++){
 	inc	b
 	jp	00110$
 00101$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:928: Trampoline_VOID(6,PenaltyShots);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:933: Trampoline_VOID(6,PenaltyShots);
 	ld	de, #_PenaltyShots
 	ld	a, #0x06
 	jp	_Trampoline_VOID
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:930: while(g_LastTimeCounter+2<g_TimeCounter){
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:935: while(g_LastTimeCounter+2<g_TimeCounter){
 00102$:
 	ld	bc, (_g_LastTimeCounter)
 	inc	bc
@@ -5233,11 +5241,11 @@ _TimeUp::
 	ld	a, b
 	sbc	a, (hl)
 	jr	NC, 00104$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:931: V9990_WaitSynch();
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:936: V9990_WaitSynch();
 	call	_V9990_WaitSynch
 	jp	00102$
 00104$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:934: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:939: u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
 	ld	hl, #_g_Team2Score
 	ld	a, (hl)
 	ld	iy, #_g_Team1Score
@@ -5248,11 +5256,11 @@ _TimeUp::
 00114$:
 	ld	bc, #0x0002
 00115$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:935: TeamVictory(winner);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:940: TeamVictory(winner);
 	ld	a, c
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:938: }
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:943: }
 	jp	_TeamVictory
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:941: u16 GetOffsideLineY(u8 attackingTeamId) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:946: u16 GetOffsideLineY(u8 attackingTeamId) {
 ;	---------------------------------
 ; Function GetOffsideLineY
 ; ---------------------------------
@@ -5264,7 +5272,7 @@ _GetOffsideLineY::
 	add	hl, sp
 	ld	sp, hl
 	ld	c, a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:942: u8 defendingTeamId = (attackingTeamId == TEAM_1) ? TEAM_2 : TEAM_1;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:947: u8 defendingTeamId = (attackingTeamId == TEAM_1) ? TEAM_2 : TEAM_1;
 	dec	c
 	ld	a, #0x01
 	jr	Z, 00199$
@@ -5278,8 +5286,8 @@ _GetOffsideLineY::
 	ld	bc, #0x0001
 00125$:
 	ld	-5 (ix), c
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:943: bool findMin = (attackingTeamId == TEAM_1);
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:946: u16 val1 = findMin ? 0xFFFF : 0;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:948: bool findMin = (attackingTeamId == TEAM_1);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:951: u16 val1 = findMin ? 0xFFFF : 0;
 	ld	e, a
 	or	a, a
 	jr	Z, 00126$
@@ -5288,16 +5296,16 @@ _GetOffsideLineY::
 00126$:
 	ld	bc, #0x0000
 00127$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:947: u16 val2 = val1;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:952: u16 val2 = val1;
 	ld	-4 (ix), c
 	ld	-3 (ix), b
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:949: for(u8 i=0; i<14; i++){
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:954: for(u8 i=0; i<14; i++){
 	ld	d, #0x00
 00121$:
 	ld	a, d
 	sub	a, #0x0e
 	jp	NC, 00117$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:950: if(g_Players[i].TeamId != defendingTeamId) continue;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:955: if(g_Players[i].TeamId != defendingTeamId) continue;
 	push	de
 	ld	e, d
 	ld	d, #0x00
@@ -5330,7 +5338,7 @@ _GetOffsideLineY::
 	ld	a,-5 (ix)
 	sub	a,(hl)
 	jr	NZ, 00116$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:951: u16 y = g_Players[i].Y;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:956: u16 y = g_Players[i].Y;
 	ld	l, -2 (ix)
 	ld	h, -1 (ix)
 	ld	a, (hl)
@@ -5340,11 +5348,11 @@ _GetOffsideLineY::
 	ld	l, a
 ;	spillPairReg hl
 ;	spillPairReg hl
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:953: if (findMin) {
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:958: if (findMin) {
 	ld	a, e
 	or	a, a
 	jr	Z, 00114$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:954: if (y < val1) { val2 = val1; val1 = y; }
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:959: if (y < val1) { val2 = val1; val1 = y; }
 	ld	a, l
 	sub	a, -4 (ix)
 	ld	a, h
@@ -5356,7 +5364,7 @@ _GetOffsideLineY::
 	ld	-3 (ix), h
 	jp	00116$
 00106$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:955: else if (y < val2) { val2 = y; }
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:960: else if (y < val2) { val2 = y; }
 	ld	a, l
 	sub	a, c
 	ld	a, h
@@ -5366,7 +5374,7 @@ _GetOffsideLineY::
 	ld	b, h
 	jp	00116$
 00114$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:957: if (y > val1) { val2 = val1; val1 = y; }
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:962: if (y > val1) { val2 = val1; val1 = y; }
 	ld	a, -4 (ix)
 	sub	a, l
 	ld	a, -3 (ix)
@@ -5378,7 +5386,7 @@ _GetOffsideLineY::
 	ld	-3 (ix), h
 	jp	00116$
 00111$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:958: else if (y > val2) { val2 = y; }
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:963: else if (y > val2) { val2 = y; }
 	ld	a, c
 	sub	a, l
 	ld	a, b
@@ -5387,11 +5395,11 @@ _GetOffsideLineY::
 	ld	c, l
 	ld	b, h
 00116$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:949: for(u8 i=0; i<14; i++){
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:954: for(u8 i=0; i<14; i++){
 	inc	d
 	jp	00121$
 00117$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:962: if (findMin) return (val2 == 0xFFFF) ? FIELD_BOUND_Y_TOP : val2;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:967: if (findMin) return (val2 == 0xFFFF) ? FIELD_BOUND_Y_TOP : val2;
 	ld	a, e
 	or	a, a
 	jr	Z, 00119$
@@ -5407,7 +5415,7 @@ _GetOffsideLineY::
 	ld	d, b
 	jp	00122$
 00119$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:963: return (val2 == 0) ? FIELD_BOUND_Y_BOTTOM : val2;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:968: return (val2 == 0) ? FIELD_BOUND_Y_BOTTOM : val2;
 	ld	a, b
 	or	a, c
 	jr	NZ, 00130$
@@ -5416,7 +5424,7 @@ _GetOffsideLineY::
 	ld	e, c
 	ld	d, b
 00122$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:964: }
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:969: }
 	ld	sp, ix
 	pop	ix
 	ret
