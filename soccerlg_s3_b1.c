@@ -638,11 +638,8 @@ void TickTeamJoystick(u8 direction){
 			i16 dx = (i16)g_Players[playerId].X - (i16)g_Ball.X;
 			i16 dy = (i16)g_Players[playerId].Y - (i16)g_Ball.Y;
 			
-			// Hitbox for tackle: 16x16 pixels approx
-			if (dx > -16 && dx < 16 && dy > -16 && dy < 16) {
-				
-				// 50% Chance to succeed (Balance for fast teams)
-				if ((g_FrameCounter % 2) == 0) return;
+			// Hitbox for tackle: Increased to 24x24 pixels to make stealing easier
+			if (dx > -24 && dx < 24 && dy > -24 && dy < 24) {
 
 				// SLIDE TACKLE 'ALWAYS' LOGIC
                 // Select pose based on relative position (Quadrant)

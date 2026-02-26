@@ -132,7 +132,8 @@ void TickAI(u8 playerId){
         }
 		u8 playerTeamId = g_Players[playerId].TeamId;
 		bool ballPossessionByPlayerTeam = false;
-        const TeamStats* stats = GetTeamStats(playerTeamId);
+        u8 countryId = (playerTeamId == TEAM_1) ? g_Team1PaletteId : g_Team2PaletteId;
+        const TeamStats* stats = GetTeamStats(countryId);
 
         if (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
             // Force possession logic based on which GK has the ball
@@ -218,7 +219,7 @@ void TickAI(u8 playerId){
 
 					// 1. TACKLE RISK (Proximity)
 					// If behind, allow closer proximity before panicking (let them chase)
-					u8 safeDist = isBehind ? 12 : 16; 
+					u8 safeDist = isBehind ? 8 : 12; 
 					if (relX > -safeDist && relX < safeDist && relY > -safeDist && relY < safeDist) {
 						dangerousOpponent = true;
 					}
@@ -668,6 +669,14 @@ void TickAI(u8 playerId){
 		u8 playerClosesestToBallId =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE); 
 		bool amIEffectiveChaser = (playerClosesestToBallId == playerId);
 		
+		// PERSISTENT CHASE: If I am close to the ball, keep chasing!
+		// This prevents defenders from giving up when the player dribbles past them.
+		if (!amIEffectiveChaser && stats->Aggression > 10) {
+			u16 dist = (u16)(Math_Abs32((i16)g_Players[playerId].X - (i16)g_Ball.X) + 
+							 Math_Abs32((i16)g_Players[playerId].Y - (i16)g_Ball.Y));
+			if (dist < 60) amIEffectiveChaser = true;
+		}
+		
 		if (g_Players[playerClosesestToBallId].Role == PLAYER_ROLE_GOALKEEPER) {
 			u16 limitY = (playerTeamId == TEAM_1) ? GK_BOX_Y_BOTTOM_MIN : GK_BOX_Y_TOP_MAX;
 			bool ballFar = false;
@@ -705,11 +714,13 @@ void TickAI(u8 playerId){
 					}
 					
 					if (!isHumanControlled) {
-						// 25% chance per tick to steal if in range.
-						// This simulates "reaction time" or "struggle".
-						if ((g_FrameCounter % 4) == 0) {
-							Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
-							return;
+						// Prevent CPU from stealing if cooldown is active (Player just won ball)
+						if (g_Ball.StealCooldown == 0) {
+							// 25% chance per tick to steal if in range.
+							if ((g_FrameCounter % 4) == 0) {
+								Trampoline_VOID_P1(2,PutBallOnPlayerFeet,playerId);
+								return;
+							}
 						}
 					}
 				}
@@ -719,10 +730,14 @@ void TickAI(u8 playerId){
                 i16 targetX = g_Ball.X;
                 i16 targetY = g_Ball.Y;
                 
-                if (g_Ball.KickMoveState != 0) {
+				// Use Ball Direction or Owner Direction for prediction
+				u8 predDir = g_Ball.Direction;
+				if (g_Ball.PossessionPlayerId != NO_VALUE) predDir = g_Players[g_Ball.PossessionPlayerId].Direction;
+
+                if (predDir != DIRECTION_NONE) {
                      // Simple predictive lead
                      u8 lead = 32; 
-                     switch(g_Ball.Direction) {
+                     switch(predDir) {
                          case DIRECTION_UP: targetY -= lead; break;
                          case DIRECTION_DOWN: targetY += lead; break;
                          case DIRECTION_LEFT: targetX -= lead; break;

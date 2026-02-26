@@ -1328,7 +1328,8 @@ void TickPlayerToOwnTarget(){
 			u8 step = 1;
 
 			if(g_MatchStatus==MATCH_IN_ACTION){
-                const TeamStats* stats = GetTeamStats(g_Players[i].TeamId);
+                u8 countryId = (g_Players[i].TeamId == TEAM_1) ? g_Team1PaletteId : g_Team2PaletteId;
+                const TeamStats* stats = GetTeamStats(countryId);
                 u8 speed = stats->Speed;
                 
                 // Speed Logic (Frame Skipping)
@@ -1345,13 +1346,16 @@ void TickPlayerToOwnTarget(){
                 if (speed == 0) { if ((tick % 4) == 0) move = true; }
                 else if (speed == 1) { if ((tick % 3) == 0) move = true; }
                 else if (speed == 2) { if ((tick % 2) == 0) move = true; }
-                else if (speed == 3) { if ((tick % 3) != 2) move = true; } // 0, 1, 3, 4...
+                else if (speed == 3) { 
+                    // Standard: 1px/frame (Matches player speed, smooth)
+                    move = true; 
+                    step = 1; 
+                }
                 else if (speed == 4) { if ((tick % 4) != 3) move = true; }
 				else if (speed >= 6) { 
-					if ((tick % 2) == 0) {
-						move = true;
-						step = 4;
-					}
+					// Fast: 1.5px/frame (Alternating 1 and 2 pixels)
+					move = true;
+					step = ((tick % 2) == 0) ? 2 : 1;
 				}
                 else move = true;
                 

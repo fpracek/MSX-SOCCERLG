@@ -1268,6 +1268,11 @@ void TickBallCollision(){
 		if (g_Ball.PossessionTimer < 255) g_Ball.PossessionTimer++;
 	}
 	
+	// Decrement Steal Protection
+	if (g_Ball.StealCooldown > 0) {
+		g_Ball.StealCooldown--;
+	}
+
 	// PASSING HEIGHT CHECK
     bool impossibleToReach = false;
 	if (g_Ball.PossessionPlayerId == NO_VALUE) { // Ball in air
@@ -1289,7 +1294,8 @@ void TickBallCollision(){
         // GK: 14px radius (28x28 box) -> INCREASED FOR DIVING
         u8 hitDist = 14;
         if (g_Players[i].Role == PLAYER_ROLE_GOALKEEPER) {
-             const TeamStats* stats = GetTeamStats(g_Players[i].TeamId);
+             u8 countryId = (g_Players[i].TeamId == TEAM_1) ? g_Team1PaletteId : g_Team2PaletteId;
+             const TeamStats* stats = GetTeamStats(countryId);
              if (g_Ball.ShotActive) hitDist = stats->GkSkill; 
              else hitDist = 14; 
         }
@@ -1382,6 +1388,10 @@ void TickBallCollision(){
 
             } else {
                 // --- BALL IS OWNED (STEAL) ---
+				
+				// If protected (just stolen), ignore collision
+				if (g_Ball.StealCooldown > 0) continue;
+
 				u8 currentOwner = g_Ball.PossessionPlayerId;
 
 				// GK takes ball from anyone (Teammate or Opponent)

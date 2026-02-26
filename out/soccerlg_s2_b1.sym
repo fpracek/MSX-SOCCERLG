@@ -12,8 +12,8 @@ Symbol Table
   7 _GetClosestPlayerToBall                                         0000097B GR
   7 _GetJoystickDirection                                           00000017 GR
     _GetNoMovingPlayerPatternId                                     ******** GX
-  7 _GetPatternIdByPoseAndDirection                                 0000329B GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1596           000032E7 R
+  7 _GetPatternIdByPoseAndDirection                                 0000337F GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1595           000033CB R
   7 _GetPlayerIdByRole                                              00000920 GR
     _GetTeamStats                                                   ******** GX
   7 _GoalkeeperWithBall                                             000023CE GR
@@ -34,7 +34,7 @@ Symbol Table
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
   7 _PutBallOnPlayerFeet                                            00000ADC GR
-  7 _PutPlayerSprite                                                00002EEE GR
+  7 _PutPlayerSprite                                                00002FD2 GR
     _PutPonPonGirlSprite                                            ******** GX
   7 _SetPlayerBallPossession                                        00000A9E GR
     _SetPlayerTarget                                                ******** GX
@@ -70,7 +70,7 @@ Symbol Table
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 000031CE GR
+  7 _UpdatePlayerPatternByDirection                                 000032B2 GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -356,13 +356,15 @@ Symbol Table
     _g_TXTNAM                                                   =   0000F3B3 G
     _g_TXTPAT                                                   =   0000F3BB G
     _g_Team1ActivePlayer                                            ******** GX
+    _g_Team1PaletteId                                               ******** GX
     _g_Team2ActivePlayer                                            ******** GX
-    _g_Timer                                                        ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_Team2PaletteId                                               ******** GX
+    _g_Timer                                                        ******** GX
     _g_TimerActive                                                  ******** GX
     _g_USRTAB                                                   =   0000F39A G
     _g_V9_CmdDataPort                                           =   00000062 
@@ -400,6 +402,7 @@ Symbol Table
     _g_YSAVE                                                    =   0000FB00 G
     _g_currentVGMPlayingSegment                                     ******** GX
 
+
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 8
 Hexadecimal [32-Bits]
 
@@ -412,7 +415,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       1E   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     32F9   flags    0
+   7 _SEG2                                      size     33DD   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

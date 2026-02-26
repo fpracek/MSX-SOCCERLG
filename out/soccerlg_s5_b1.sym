@@ -8,7 +8,7 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     _GetClosestPlayerToBall                                         ******** GX
-  7 _GetOffsideLineY                                                00002044 GR
+  7 _GetOffsideLineY                                                000020BE GR
     _GetTeamStats                                                   ******** GX
     _IsOffside                                                      ******** GX
     _Math_Abs32                                                     ******** GX
@@ -19,7 +19,7 @@ Symbol Table
     _PutPonPonGirlSprite                                            ******** GX
     _TeamVictory                                                    ******** GX
   7 _TickAI                                                         00000000 GR
-  7 _TimeUp                                                         00001FD4 GR
+  7 _TimeUp                                                         0000204E GR
     _Trampoline_BOOL_P1                                             ******** GX
     _Trampoline_U8_P2                                               ******** GX
     _Trampoline_VOID                                                ******** GX
@@ -264,8 +264,10 @@ Symbol Table
     _g_TXTNAM                                                   =   0000F3B3 G
     _g_TXTPAT                                                   =   0000F3BB G
     _g_Team1ActivePlayer                                            ******** GX
+    _g_Team1PaletteId                                               ******** GX
     _g_Team1Score                                                   ******** GX
     _g_Team2ActivePlayer                                            ******** GX
+    _g_Team2PaletteId                                               ******** GX
     _g_Team2Score                                                   ******** GX
     _g_TimeCounter                                                  ******** GX
     _g_USRTAB                                                   =   0000F39A G
@@ -296,13 +298,13 @@ Symbol Table
     _g_VOICAQ                                                   =   0000F975 G
     _g_VOICBQ                                                   =   0000F9F5 G
     _g_VOICCQ                                                   =   0000FA75 G
-    _g_VOICEN                                                   =   0000FB38 G
-    _g_WINWID                                                   =   0000FCA5 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_VOICEN                                                   =   0000FB38 G
+    _g_WINWID                                                   =   0000FCA5 G
     _g_WRPRIM                                                   =   0000F385 G
     _g_XSAVE                                                    =   0000FAFE G
     _g_YSAVE                                                    =   0000FB00 G
@@ -320,7 +322,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG5                                      size     2125   flags    0
+   7 _SEG5                                      size     219F   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
