@@ -1155,51 +1155,59 @@ void TickGoalkeeperAnimation() {
 
         if (safeToKick) {
             // KICK!
-        if (targetId != NO_VALUE) {
-             Trampoline_VOID_P1(2, PerformPass,targetId);
-             g_Ball.StealCooldown = 30; // Prevent immediate self-interception
-             
-             // Update Sprite for Kick
-             u8 dir = g_Players[g_GkAnimPlayerId].Direction;
-             u8 team = g_Players[g_GkAnimPlayerId].TeamId;
-             u8 pose;
-             
-             if (dir == DIRECTION_RIGHT || dir == DIRECTION_UP_RIGHT || dir == DIRECTION_DOWN_RIGHT) 
-                pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_RIGHT : PLAYER_POSE_TEAM2_RESTART_RIGHT;
-             else if (dir == DIRECTION_LEFT || dir == DIRECTION_UP_LEFT || dir == DIRECTION_DOWN_LEFT)
-                pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_LEFT : PLAYER_POSE_TEAM2_RESTART_LEFT;
-             else 
-                pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_FRONT : PLAYER_POSE_TEAM2_RESTART_FRONT;
-             
-             g_Players[g_GkAnimPlayerId].PatternId = pose;
-             // Lock again
-             g_Players[g_GkAnimPlayerId].Status = PLAYER_STATUS_POSITIONED;
-             
-             // UNLOCK GAME IMMEDIATELY
-             g_MatchStatus = MATCH_IN_ACTION;
+                 u8 team = g_Players[g_GkAnimPlayerId].TeamId;
+            u16 tx, ty;
+            
+            // Randomize length and direction slightly (Variable Lengths)
+            u8 rnd = (g_FrameCounter * 17 + g_Ball.X * 3) % 64; // 0-63
+            
+            if (targetId != NO_VALUE) {
+                 tx = g_Players[targetId].X;
+                 ty = g_Players[targetId].Y;
+                 // Add jitter
+                 if (rnd & 1) tx += (rnd >> 2); else tx -= (rnd >> 2);
+                 if (rnd & 2) ty += (rnd >> 2); else ty -= (rnd >> 2);
+            } else {
+                 // Fallback Area (Midfield)
+                 tx = FIELD_POS_X_CENTER + (rnd - 32);
+                    u8 dist = 10 + (rnd * 3) / 2; // Variable length (10-105px from center)
+                 if (team == TEAM_1) ty = FIELD_POS_Y_CENTER + dist;
+                 else ty = FIELD_POS_Y_CENTER - dist;
+            }
 
-        } else {
-             // Fallback if no target (should rarely happen)
-             u8 team = g_Players[g_GkAnimPlayerId].TeamId;
-             u8 pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_FRONT : PLAYER_POSE_TEAM2_RESTART_FRONT;
-             g_Players[g_GkAnimPlayerId].PatternId = pose;
-             
-             // Just shoot forward
-             u16 tx = FIELD_POS_X_CENTER + (g_FrameCounter % 40) - 20; // Aim towards center (+/- jitter)
-			 u16 ty;
-             // Aim deep into opponent half to clear danger
-             if (team == TEAM_1) { 
-				ty = FIELD_POS_Y_CENTER - 20; // Target Midfield (was 3/4 field)
-             } else { 
-				ty = FIELD_POS_Y_CENTER + 20; // Target Midfield
-             }
+           // CONSTRAINT: Never cross midfield
+            if (team == TEAM_1) {
+                // Attack UP. Opponent Box Top is 130. Keep Y > 130.
+                // Attack UP. Keep Y >= Center
+                if (ty < FIELD_POS_Y_CENTER) ty = FIELD_POS_Y_CENTER + (rnd % 30);
+            } else {
+                 // Attack DOWN. Keep Y <= Center
+                if (ty > FIELD_POS_Y_CENTER) ty = FIELD_POS_Y_CENTER - (rnd % 30);
+            }
+            
+            // Clamp X
+            if (tx < FIELD_BOUND_X_LEFT) tx = FIELD_BOUND_X_LEFT;
+            if (tx > FIELD_BOUND_X_RIGHT) tx = FIELD_BOUND_X_RIGHT;
 
-             PerformShot(tx, ty);
-             g_Ball.StealCooldown = 30; // Prevent immediate self-interception
-             
-             // UNLOCK GAME IMMEDIATELY
-             g_MatchStatus = MATCH_IN_ACTION;
-        }
+            // Execute Kick (Use PerformShot for clearance style)
+            Trampoline_VOID_16_P2(4, PerformShot, tx, ty);
+            
+            // Update Sprite for Kick
+            u8 dir = g_Players[g_GkAnimPlayerId].Direction;
+            u8 pose;
+            
+            if (dir == DIRECTION_RIGHT || dir == DIRECTION_UP_RIGHT || dir == DIRECTION_DOWN_RIGHT) 
+               pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_RIGHT : PLAYER_POSE_TEAM2_RESTART_RIGHT;
+            else if (dir == DIRECTION_LEFT || dir == DIRECTION_UP_LEFT || dir == DIRECTION_DOWN_LEFT)
+               pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_LEFT : PLAYER_POSE_TEAM2_RESTART_LEFT;
+            else 
+               pose = (team == TEAM_1) ? PLAYER_POSE_TEAM1_RESTART_FRONT : PLAYER_POSE_TEAM2_RESTART_FRONT;
+            
+            g_Players[g_GkAnimPlayerId].PatternId = pose;
+            g_Players[g_GkAnimPlayerId].Status = PLAYER_STATUS_POSITIONED;
+            
+            g_Ball.StealCooldown = 30; 
+            g_MatchStatus = MATCH_IN_ACTION;
         }
         // If not safe, do nothing (wait for next frame)
     }

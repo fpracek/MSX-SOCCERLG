@@ -49,8 +49,8 @@ Area                                    Addr        Size        Decimal Bytes (A
      000028A4  l__SEG44                        
      000028F4  l__SEG50                        
      00003320  l__SEG48                        
-     000033A9  l__SEG4                         
      000034A6  l__SEG2                         
+     000034DC  l__SEG4                         
      0000359A  l__SEG49                        
      000035D9  l__SEG45                        
      0000376A  l__SEG47                        
@@ -795,7 +795,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG4                               00048000    000033A9 =       13225. bytes (REL,CON)
+_SEG4                               00048000    000034DC =       13532. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -823,16 +823,16 @@ _SEG4                               00048000    000033A9 =       13225. bytes (R
      000499FD  _BallThrowIn                       soccerlg_s4_b1
      00049B05  _TickCheckBallBoundaries           soccerlg_s4_b1
      00049D51  _TickGoalkeeperAnimation           soccerlg_s4_b1
-     0004A555  _UpdatePassTarget                  soccerlg_s4_b1
-     0004A592  _GetBestPassTarget                 soccerlg_s4_b1
-     0004A9B7  _TickBallCollision                 soccerlg_s4_b1
-     0004AD96  _PrintTeamName                     soccerlg_s4_b1
-     0004AE96  _GetNumberString                   soccerlg_s4_b1
-     0004AED5  _ShowHeaderInfo                    soccerlg_s4_b1
-     0004AFB1  _SetTeamsPresentationSpritesPosi   soccerlg_s4_b1
-     0004B10B  _ResetBallInfo                     soccerlg_s4_b1
-     0004B12C  _SetPlayerTarget                   soccerlg_s4_b1
-     0004B2D9  _ShowField                         soccerlg_s4_b1
+     0004A688  _UpdatePassTarget                  soccerlg_s4_b1
+     0004A6C5  _GetBestPassTarget                 soccerlg_s4_b1
+     0004AAEA  _TickBallCollision                 soccerlg_s4_b1
+     0004AEC9  _PrintTeamName                     soccerlg_s4_b1
+     0004AFC9  _GetNumberString                   soccerlg_s4_b1
+     0004B008  _ShowHeaderInfo                    soccerlg_s4_b1
+     0004B0E4  _SetTeamsPresentationSpritesPosi   soccerlg_s4_b1
+     0004B23E  _ResetBallInfo                     soccerlg_s4_b1
+     0004B25F  _SetPlayerTarget                   soccerlg_s4_b1
+     0004B40C  _ShowField                         soccerlg_s4_b1
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 21.
 Hexadecimal  [32-Bits]
