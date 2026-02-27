@@ -36,10 +36,10 @@ Symbol Table
   7 _TickTeamJoystick                                               00000726 GR
   7 _TickTeamJoystick_k_MoveDX_131075_1299                          000015D6 R
   7 _TickTeamJoystick_k_MoveDY_131075_1299                          000015DF R
-  7 _TickThrowIn                                                    00001B84 GR
-  1 _TickThrowIn_s_ForceThrowTimer_65537_1352                       00000003 R
-  1 _TickThrowIn_s_JoyMoved_65537_1352                              00000002 R
-  1 _TickThrowIn_s_ThrowTargetId_65537_1352                         00000001 R
+  7 _TickThrowIn                                                    00001BA2 GR
+  1 _TickThrowIn_s_ForceThrowTimer_65537_1353                       00000003 R
+  1 _TickThrowIn_s_JoyMoved_65537_1353                              00000002 R
+  1 _TickThrowIn_s_ThrowTargetId_65537_1353                         00000001 R
     _Trampoline_BOOL                                                ******** GX
     _Trampoline_U8                                                  ******** GX
     _Trampoline_U8_P1                                               ******** GX
@@ -370,7 +370,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       1B   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG3                                      size     2817   flags    0
+   7 _SEG3                                      size     2835   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

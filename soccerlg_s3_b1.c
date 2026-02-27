@@ -884,9 +884,10 @@ void PutPonPonGirlSprite(u8 ponPonGirlId){
 	attr.D=!g_PonPonGirlsAreVisible;
 	
 	attr.SC=0;
-	attr.Y=g_PonPonGirls[ponPonGirlId].Y-g_FieldCurrentYPosition;
+    int diffY = (int)g_PonPonGirls[ponPonGirlId].Y - g_FieldCurrentYPosition;
+	attr.Y=(u8)diffY;
 	attr.X=g_PonPonGirls[ponPonGirlId].X;
-	if(g_ActiveFieldZone!=FIELD_NORTH_ZONE||attr.Y>100){
+	if(diffY < -32 || diffY > 212){
 		attr.D=1;
 	}
 	attr.Pattern = g_PonPonGirls[ponPonGirlId].PatternId;

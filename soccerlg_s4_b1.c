@@ -285,6 +285,12 @@ void ResetPlayersInfo(){
 
 // +++ Show menu ++++
 void ShowMenu(){
+	g_MatchStatus=MATCH_SHOW_MENU;
+    g_FieldCurrentYPosition = -1; // Sync global variable to desired menu scroll
+	// Set scroll immediately to -1 (alignment) and block ISR updates
+	V9_SetScrollingBY(-1);
+	V9_SetScrollingY(-1);
+
 	VGM_Stop();
     PlayVGM(VGM_MENU);
 	for(u8 i=0;i<32;i++){
@@ -292,11 +298,9 @@ void ShowMenu(){
 		attr.D = 1;
         V9_SetSpriteP1(i, &attr);
 	}
-	
-	//V9_SetScrollingBY(0);
-	V9_SetScrollingY(-1);
-
 	V9_SetDisplayEnable(FALSE);
+	// Removed scroll reset to keep the -1 alignment set at the start
+	
 	V9_FillVRAM(V9_P1_PGT_B, 0x00, 128*212); // Clean layer A pattern
     
     V9990_LoadMenuTeamsData();
@@ -319,7 +323,7 @@ void ShowMenu(){
 	
 	V9_SetDisplayEnable(TRUE);
 	V9990_PrintLayerAStringAtPos(4,0,"    PLAYER TEAM SELECT");
-    g_MatchStatus=MATCH_SHOW_MENU;
+    
     g_Team1PaletteId = SelectTeam(SPRITE_PLAYER, NO_VALUE);
 	
 	
