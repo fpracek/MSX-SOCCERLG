@@ -1224,18 +1224,15 @@ void UpdatePassTarget() {
         return; 
     }
 
-	static u8 passUpdateTimer = 0;
 	u8 carrier = g_Ball.PossessionPlayerId;
     
 	if (g_Ball.PossessionPlayerId == NO_VALUE) {
 		g_PassTargetPlayer = NO_VALUE;
 		return;
 	}
-
-	// Performance Optimization: Only update every 8 frames
-	passUpdateTimer++;
-	if (passUpdateTimer < 8) return;
-	passUpdateTimer = 0;
+    
+    // Update every 2 frames (30fps) for responsiveness without killing CPU
+    if (g_FrameCounter & 1) return;
 
     if (carrier != NO_VALUE) {
         g_PassTargetPlayer = GetBestPassTarget(carrier);
@@ -1319,7 +1316,7 @@ u8 GetBestPassTarget(u8 passerId) {
         // Heuristic
         // Simplified scoring: Dot Product (Alignment) - Linear Distance Penalty
         // Avoids expensive squares and divisions.
-        score = dot - ((i32)(adx + ady) * 40); 
+        score = dot - ((i32)(adx + ady) * 60); 
         
         if (isGK) {
              // GK Strategy: Reward distance (Long balls) instead of penalizing it
