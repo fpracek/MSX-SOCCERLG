@@ -441,11 +441,7 @@ void TickShotCursor() {
     // 2. Draw Sprite
     bool show = false;
     if (g_MatchStatus == MATCH_IN_ACTION && g_ActiveFieldZone == FIELD_NORTH_ZONE) {
-        if (g_Ball.PossessionPlayerId != NO_VALUE) {
-            if (g_Players[g_Ball.PossessionPlayerId].TeamId == TEAM_1) {
-                show = true;
-            }
-        }
+        show = true;
     }
 
     struct V9_Sprite attr;

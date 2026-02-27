@@ -8,18 +8,18 @@ Symbol Table
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
     _DEBUG_INIT                                                     ******** GX
-  7 _EnforcePenaltyBoxRestriction                                   0000086E GR
-  7 _GetClosestPlayerToBall                                         0000097B GR
+  7 _EnforcePenaltyBoxRestriction                                   00000850 GR
+  7 _GetClosestPlayerToBall                                         0000095D GR
   7 _GetJoystickDirection                                           00000017 GR
     _GetNoMovingPlayerPatternId                                     ******** GX
-  7 _GetPatternIdByPoseAndDirection                                 00003448 GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1611           00003494 R
-  7 _GetPlayerIdByRole                                              00000920 GR
+  7 _GetPatternIdByPoseAndDirection                                 0000342A GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1609           00003476 R
+  7 _GetPlayerIdByRole                                              00000902 GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalkeeperWithBall                                             0000244D GR
+  7 _GoalkeeperWithBall                                             0000242F GR
   7 _InitVariables                                                  00000117 GR
-  7 _IsJoystickTriggerPressed                                       000019BD GR
-  7 _IsOffside                                                      00001DA2 GR
+  7 _IsJoystickTriggerPressed                                       0000199F GR
+  7 _IsOffside                                                      00001D84 GR
   7 _IsTeamJoystickTriggerPressed                                   00000000 GR
     _Joystick_Read                                                  ******** GX
     _Keyboard_IsKeyPressed                                          ******** GX
@@ -27,16 +27,16 @@ Symbol Table
   7 _LoadPresentation                                               0000013B GR
   7 _MainGameLoop                                                   00000404 GR
   7 _MainSub                                                        000002D9 GR
-  7 _PerformPass                                                    000019D4 GR
+  7 _PerformPass                                                    000019B6 GR
     _PlayAyFx                                                       ******** GX
     _PlayPCM                                                        ******** GX
     _PlayVGM                                                        ******** GX
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
-  7 _PutBallOnPlayerFeet                                            00000ADC GR
-  7 _PutPlayerSprite                                                000030BD GR
+  7 _PutBallOnPlayerFeet                                            00000ABE GR
+  7 _PutPlayerSprite                                                0000309F GR
     _PutPonPonGirlSprite                                            ******** GX
-  7 _SetPlayerBallPossession                                        00000A9E GR
+  7 _SetPlayerBallPossession                                        00000A80 GR
     _SetPlayerTarget                                                ******** GX
     _ShowMenu                                                       ******** GX
     _TickAI                                                         ******** GX
@@ -44,18 +44,18 @@ Symbol Table
     _TickBallCollision                                              ******** GX
     _TickBallFlying                                                 ******** GX
     _TickCheckBallBoundaries                                        ******** GX
-  7 _TickCornerKick                                                 00000FDB GR
-  1 _TickCornerKick_joyMoved_131078_1420                            00000002 R
-  1 _TickCornerKick_s_ForceKickTimer_65537_1387                     00000000 R
-  1 _TickCornerKick_t1Latched_131079_1425                           00000003 R
+  7 _TickCornerKick                                                 00000FBD GR
+  1 _TickCornerKick_joyMoved_131078_1418                            00000002 R
+  1 _TickCornerKick_s_ForceKickTimer_65537_1385                     00000000 R
+  1 _TickCornerKick_t1Latched_131079_1423                           00000003 R
   7 _TickGameFieldScrolling                                         000001C2 GR
     _TickGoalCelebration                                            ******** GX
-  7 _TickGoalKick                                                   00001E99 GR
-  1 _TickGoalKick_s_SafetyTimeout_65537_1460                        00000004 R
-  1 _TickGoalKick_s_SetupDone_65537_1460                            00000006 R
+  7 _TickGoalKick                                                   00001E7B GR
+  1 _TickGoalKick_s_SafetyTimeout_65537_1458                        00000004 R
+  1 _TickGoalKick_s_SetupDone_65537_1458                            00000006 R
     _TickGoalkeeperAnimation                                        ******** GX
-  7 _TickPlayerToOwnTarget                                          0000265F GR
-  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1516                 00000007 R
+  7 _TickPlayerToOwnTarget                                          00002641 GR
+  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1514                 00000007 R
     _TickPonPonGirlsAnimation                                       ******** GX
   7 _TickShotCursor                                                 0000076D GR
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
@@ -72,7 +72,7 @@ Symbol Table
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 0000337B GR
+  7 _UpdatePlayerPatternByDirection                                 0000335D GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -417,7 +417,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       2C   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     34A6   flags    0
+   7 _SEG2                                      size     3488   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
