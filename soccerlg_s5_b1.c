@@ -693,6 +693,10 @@ void TickAI(u8 playerId){
 		}
 
 		if (amIEffectiveChaser) {
+            // NERF: Add reaction delay (Skip 25% of frames) to allow zig-zag evasion
+            // This prevents the chaser from tracking perfectly every single frame
+            if ((g_FrameCounter & 3) == 0) return;
+
 			// EFFECTIVE CHASER: GO TO BALL
 			if (g_Ball.PossessionPlayerId == NO_VALUE) {
 				g_Players[playerId].TargetX = g_Ball.X;

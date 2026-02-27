@@ -356,6 +356,8 @@ void MainGameLoop(){
 		TickShotCursor();
 		
   		TickShowKickOff();
+        u8 joyDir=Trampoline_U8(2,GetJoystickDirection);
+		Trampoline_VOID_P1(3,TickTeamJoystick,joyDir);
 		if(g_FieldScrollingActionInProgress==NO_VALUE){
 			Trampoline_VOID(4,TickBallCollision);
 			Trampoline_VOID(4,TickBallFlying);
@@ -363,8 +365,7 @@ void MainGameLoop(){
             Trampoline_VOID(4,TickGoalkeeperAnimation);
 		}
 		Trampoline_VOID(4,TickCheckBallBoundaries);
-		u8 joyDir=Trampoline_U8(2,GetJoystickDirection);
-		Trampoline_VOID_P1(3,TickTeamJoystick,joyDir);
+		
 	
 		AiTickSpeed++;
 		// Decrement Cooldown

@@ -268,6 +268,10 @@ void TickPonPonGirlsAnimation(){
 			g_ponPonGirlsInitailized=true;
 		
 		}
+        // Always update positions to sync with camera scroll
+        for(u8 i=0; i<6; i++){
+            PutPonPonGirlSprite(i);
+        }
 		return;
 	}
 	g_ponPonGirlsInitailized=false;
@@ -885,10 +889,12 @@ void PutPonPonGirlSprite(u8 ponPonGirlId){
 	
 	attr.SC=0;
     int diffY = (int)g_PonPonGirls[ponPonGirlId].Y - g_FieldCurrentYPosition;
-	attr.Y=(u8)diffY;
 	attr.X=g_PonPonGirls[ponPonGirlId].X;
 	if(diffY < -32 || diffY > 212){
 		attr.D=1;
+        attr.Y=216; // Force off-screen
+	} else {
+        attr.Y=(u8)diffY;
 	}
 	attr.Pattern = g_PonPonGirls[ponPonGirlId].PatternId;
 	attr.P = 1;

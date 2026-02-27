@@ -286,6 +286,7 @@ void ResetPlayersInfo(){
 // +++ Show menu ++++
 void ShowMenu(){
 	g_MatchStatus=MATCH_SHOW_MENU;
+    g_PonPonGirlsAreVisible = FALSE;
     g_FieldCurrentYPosition = -1; // Sync global variable to desired menu scroll
 	// Set scroll immediately to -1 (alignment) and block ISR updates
 	V9_SetScrollingBY(-1);
