@@ -18,7 +18,7 @@ Symbol Table
     _PlayVGM                                                        ******** GX
     _ShowHeaderInfo                                                 ******** GX
     _ShowMenu                                                       ******** GX
-  7 _TeamVictory                                                    000016EC GR
+  7 _TeamVictory                                                    000016F4 GR
     _Trampoline_U8                                                  ******** GX
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
@@ -30,10 +30,10 @@ Symbol Table
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
     _VGM_Stop                                                       ******** GX
-  7 ___str_0                                                        000016C7 R
-  7 ___str_1                                                        000016D8 R
-  7 ___str_2                                                        000016E1 R
-  7 ___str_3                                                        000016E7 R
+  7 ___str_0                                                        000016CF R
+  7 ___str_1                                                        000016E0 R
+  7 ___str_2                                                        000016E9 R
+  7 ___str_3                                                        000016EF R
     __divsint                                                       ******** GX
     __divuint                                                       ******** GX
     __modsint                                                       ******** GX
@@ -331,7 +331,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG6                                      size     1ED3   flags    0
+   7 _SEG6                                      size     1EDB   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

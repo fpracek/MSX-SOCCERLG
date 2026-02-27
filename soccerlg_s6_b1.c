@@ -32,6 +32,7 @@ void PenaltyShots() {
         if (g_FieldCurrentYPosition < centerScroll) g_FieldCurrentYPosition++;
         else g_FieldCurrentYPosition--;
         V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
+        Trampoline_VOID(3,UpdateSpritesPositions);
         V9990_WaitSynch();
     }
     

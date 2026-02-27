@@ -41,7 +41,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      00001030  l__SEG37                        
      00001060  l__SEG39                        
      000015A5  l__SEG51                        
-     00001ED3  l__SEG6                         
+     00001EDB  l__SEG6                         
      00002089  l__SEG34                        
      000021C9  l__SEG5                         
      00002642  l__CODE                         
@@ -851,12 +851,12 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG6                               00068000    00001ED3 =        7891. bytes (REL,CON)
+_SEG6                               00068000    00001EDB =        7899. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
      00068000  _PenaltyShots                      soccerlg_s6_b1
-     000696EC  _TeamVictory                       soccerlg_s6_b1
+     000696F4  _TeamVictory                       soccerlg_s6_b1
 
 ASxxxx Linker V03.00 + NoICE + sdld,  page 23.
 Hexadecimal  [32-Bits]

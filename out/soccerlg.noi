@@ -32,7 +32,7 @@ DEF l__SEG30 0x604
 DEF l__SEG37 0x1030
 DEF l__SEG39 0x1060
 DEF l__SEG51 0x15A5
-DEF l__SEG6 0x1ED3
+DEF l__SEG6 0x1EDB
 DEF l__SEG34 0x2089
 DEF l__SEG5 0x21C9
 DEF l__CODE 0x2642
@@ -653,7 +653,7 @@ DEF _TickAI 0x58000
 DEF _TimeUp 0x5A074
 DEF _GetOffsideLineY 0x5A0E8
 DEF _PenaltyShots 0x68000
-DEF _TeamVictory 0x696EC
+DEF _TeamVictory 0x696F4
 DEF _g_Data_Fonts 0x1E8000
 DEF _g_Data_Img_Presentation_Part1 0x1F8000
 DEF _g_Data_Img_Presentation_Part2 0x208000
