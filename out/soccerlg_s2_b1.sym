@@ -12,11 +12,11 @@ Symbol Table
   7 _GetClosestPlayerToBall                                         0000097B GR
   7 _GetJoystickDirection                                           00000017 GR
     _GetNoMovingPlayerPatternId                                     ******** GX
-  7 _GetPatternIdByPoseAndDirection                                 000033CB GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1597           00003417 R
+  7 _GetPatternIdByPoseAndDirection                                 00003422 GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1609           0000346E R
   7 _GetPlayerIdByRole                                              00000920 GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalkeeperWithBall                                             00002404 GR
+  7 _GoalkeeperWithBall                                             0000244D GR
   7 _InitVariables                                                  00000117 GR
   7 _IsJoystickTriggerPressed                                       000019BD GR
   7 _IsOffside                                                      00001DA2 GR
@@ -34,7 +34,7 @@ Symbol Table
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
   7 _PutBallOnPlayerFeet                                            00000ADC GR
-  7 _PutPlayerSprite                                                0000301E GR
+  7 _PutPlayerSprite                                                00003075 GR
     _PutPonPonGirlSprite                                            ******** GX
   7 _SetPlayerBallPossession                                        00000A9E GR
     _SetPlayerTarget                                                ******** GX
@@ -51,18 +51,20 @@ Symbol Table
   7 _TickGameFieldScrolling                                         000001C2 GR
     _TickGoalCelebration                                            ******** GX
   7 _TickGoalKick                                                   00001E99 GR
+  1 _TickGoalKick_s_SafetyTimeout_65537_1460                        00000004 R
+  1 _TickGoalKick_s_SetupDone_65537_1460                            00000006 R
     _TickGoalkeeperAnimation                                        ******** GX
-  7 _TickPlayerToOwnTarget                                          00002623 GR
-  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1505                 00000004 R
+  7 _TickPlayerToOwnTarget                                          0000265F GR
+  1 _TickPlayerToOwnTarget_s_GkMoveTick_131072_1516                 00000007 R
     _TickPonPonGirlsAnimation                                       ******** GX
   7 _TickShotCursor                                                 0000076D GR
-  7 _TickShowKickOff                                                000006D5 GR
-    _TickTeamJoystick                                               ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+  7 _TickShowKickOff                                                000006D5 GR
+    _TickTeamJoystick                                               ******** GX
     _TickThrowIn                                                    ******** GX
     _TickUpdateTime                                                 ******** GX
     _Trampoline_U8                                                  ******** GX
@@ -70,7 +72,7 @@ Symbol Table
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 000032FE GR
+  7 _UpdatePlayerPatternByDirection                                 00003355 GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -116,13 +118,13 @@ Symbol Table
     _g_BREAKV                                                   =   0000F325 G
     _g_Ball                                                         ******** GX
     _g_CAPST                                                    =   0000FCAB G
-    _g_CASPRV                                                   =   0000FCB1 G
-    _g_CGTABL                                                   =   00000004 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_CASPRV                                                   =   0000FCB1 G
+    _g_CGTABL                                                   =   00000004 G
     _g_CHAR_16                                                  =   00000034 G
     _g_CHRCNT                                                   =   0000FAF9 G
     _g_CLIKFL                                                   =   0000FBD9 G
@@ -176,13 +178,13 @@ Symbol Table
     _g_GRPCGP                                                   =   0000F3CB G
     _g_GRPCOL                                                   =   0000F3C9 G
     _g_GRPHED                                                   =   0000FCA6 G
-    _g_GRPNAM                                                   =   0000F3C7 G
-    _g_GRPPAT                                                   =   0000F3CF G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_GRPNAM                                                   =   0000F3C7 G
+    _g_GRPPAT                                                   =   0000F3CF G
     _g_GXPOS                                                    =   0000FCB3 G
     _g_GYPOS                                                    =   0000FCB5 G
     _g_GameWith2Players                                             ******** GX
@@ -236,13 +238,13 @@ Symbol Table
     _g_MSXMusic_DataPort                                        =   0000007D 
     _g_MSXMusic_IndexPort                                       =   0000007C 
     _g_MSXVER                                                   =   0000002D G
-    _g_MUSICF                                                   =   0000FB3F G
-    _g_MatchStatus                                                  ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_MUSICF                                                   =   0000FB3F G
+    _g_MatchStatus                                                  ******** GX
     _g_NEWKEY                                                   =   0000FBE5 G
     _g_NORUSE                                                   =   0000FAFD G
     _g_OLDINT                                                   =   0000FB0C G
@@ -296,13 +298,13 @@ Symbol Table
     _g_RG18SAV                                                  =   0000FFF1 G
     _g_RG19SAV                                                  =   0000FFF2 G
     _g_RG1SAV                                                   =   0000F3E0 G
-    _g_RG20SAV                                                  =   0000FFF3 G
-    _g_RG21SAV                                                  =   0000FFF4 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_RG20SAV                                                  =   0000FFF3 G
+    _g_RG21SAV                                                  =   0000FFF4 G
     _g_RG22SAV                                                  =   0000FFF5 G
     _g_RG23SAV                                                  =   0000FFF6 G
     _g_RG25SAV                                                  =   0000FFFA G
@@ -356,13 +358,13 @@ Symbol Table
     _g_TXTNAM                                                   =   0000F3B3 G
     _g_TXTPAT                                                   =   0000F3BB G
     _g_Team1ActivePlayer                                            ******** GX
-    _g_Team1PaletteId                                               ******** GX
-    _g_Team2ActivePlayer                                            ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_Team1PaletteId                                               ******** GX
+    _g_Team2ActivePlayer                                            ******** GX
     _g_Team2PaletteId                                               ******** GX
     _g_Timer                                                        ******** GX
     _g_TimerActive                                                  ******** GX
@@ -409,13 +411,13 @@ Hexadecimal [32-Bits]
 Area Table
 
    0 _CODE                                      size        0   flags    0
-   1 _DATA                                      size        5   flags    0
+   1 _DATA                                      size        8   flags    0
    2 _INITIALIZED                               size        0   flags    0
    3 _DABS                                      size        0   flags    8
    4 _HOME                                      size        0   flags    0
-   5 _GSINIT                                    size       1E   flags    0
+   5 _GSINIT                                    size       2C   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     3429   flags    0
+   7 _SEG2                                      size     3480   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

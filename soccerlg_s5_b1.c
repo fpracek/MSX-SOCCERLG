@@ -669,9 +669,12 @@ void TickAI(u8 playerId){
 		u8 playerClosesestToBallId =Trampoline_U8_P2(2,GetClosestPlayerToBall,playerTeamId,NO_VALUE); 
 		bool amIEffectiveChaser = (playerClosesestToBallId == playerId);
 		
+        // DISABLE CHASING DURING GK KICK (Force Retreat)
+        if (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) amIEffectiveChaser = false;
+
 		// PERSISTENT CHASE: If I am close to the ball, keep chasing!
 		// This prevents defenders from giving up when the player dribbles past them.
-		if (!amIEffectiveChaser && stats->Aggression > 10) {
+		if (!amIEffectiveChaser && stats->Aggression > 10 && g_MatchStatus != MATCH_BALL_ON_GOALKEEPER) {
 			u16 dist = (u16)(Math_Abs32((i16)g_Players[playerId].X - (i16)g_Ball.X) + 
 							 Math_Abs32((i16)g_Players[playerId].Y - (i16)g_Ball.Y));
 			if (dist < 60) amIEffectiveChaser = true;
@@ -865,7 +868,7 @@ void TickAI(u8 playerId){
 			}
 
             // MARKING (High Aggression Teams - Man Marking)
-            if (stats->Aggression >= 15 && !amIEffectiveChaser) {
+            if (stats->Aggression >= 15 && !amIEffectiveChaser && g_MatchStatus != MATCH_BALL_ON_GOALKEEPER) {
                 u8 bestMark = NO_VALUE;
                 u16 minD = 120; // Look for opponents within this range
                 

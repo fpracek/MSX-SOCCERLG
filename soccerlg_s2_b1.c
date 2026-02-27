@@ -1033,12 +1033,21 @@ bool IsOffside(u8 playerId) {
 void TickGoalKick() {
     if (g_MatchStatus != MATCH_BEFORE_GOAL_KICK) return;
     
+    static u16 s_SafetyTimeout = 0;
+    static bool s_SetupDone = false;
+
     // Identify GK
     u8 gkId = NO_VALUE;
     if (g_RestartKickTeamId == TEAM_1) gkId = GetPlayerIdByRole(TEAM_1, PLAYER_ROLE_GOALKEEPER);
     else gkId = GetPlayerIdByRole(TEAM_2, PLAYER_ROLE_GOALKEEPER);
     
     if (gkId == NO_VALUE) return; 
+
+    // Reset internal state at the beginning of the phase
+    if (g_Timer < 10) {
+        s_SetupDone = false;
+        s_SafetyTimeout = 0;
+    }
 
     // WAITING PHASE (1 Second) to show ball out of bounds
     if (g_Timer < 60) {
@@ -1047,7 +1056,9 @@ void TickGoalKick() {
     }
     g_Ball.Size = 1;
     // Phase 1: Setup (First Frame of Action)
-    if (g_Timer == 60) {
+    if (!s_SetupDone) {
+        s_SetupDone = true;
+        s_SafetyTimeout = 0;
         // Coords
         u16 targetX;
         if (g_GoalKickSide == CORNER_SIDE_LEFT) targetX = GK_BOX_X_MIN;
@@ -1101,24 +1112,24 @@ void TickGoalKick() {
                   // TEAM 1 Kicking (Bottom -> Up)
                   if(g_Players[i].TeamId == TEAM_1) {
                         // Move Upfield
-                        targetY = 300; // Midfielders
+                        targetY = 260; // Midfielders (Closer to center)
                         if (g_Players[i].Role == PLAYER_ROLE_LEFT_STRIKER || g_Players[i].Role == PLAYER_ROLE_RIGHT_STRIKER) targetY = 200;
-                        if (g_Players[i].Role == PLAYER_ROLE_LEFT_DEFENDER || g_Players[i].Role == PLAYER_ROLE_RIGHT_DEFENDER) targetY = 350; // Defenders move out of box
+                        if (g_Players[i].Role == PLAYER_ROLE_LEFT_DEFENDER || g_Players[i].Role == PLAYER_ROLE_RIGHT_DEFENDER) targetY = 320; // Defenders move out of box (Safe < 350)
                   } else { // Team 2 Defending
                        targetY = 250;
-                       if (g_Players[i].Role == PLAYER_ROLE_LEFT_STRIKER || g_Players[i].Role == PLAYER_ROLE_RIGHT_STRIKER) targetY = 320; // Pressing High (but not too close)
+                       if (g_Players[i].Role == PLAYER_ROLE_LEFT_STRIKER || g_Players[i].Role == PLAYER_ROLE_RIGHT_STRIKER) targetY = 240; // Keep distance (Safer < 250)
                        if (g_Players[i].Role == PLAYER_ROLE_LEFT_DEFENDER || g_Players[i].Role == PLAYER_ROLE_RIGHT_DEFENDER) targetY = 150;
                   }
              } else {
                   // TEAM 2 Kicking (Top -> Down)
                   if(g_Players[i].TeamId == TEAM_2) {
                         // Move Downfield
-                        targetY = 150; 
+                        targetY = 220; // Midfielders (Closer to center)
                         if (g_Players[i].Role == PLAYER_ROLE_LEFT_STRIKER || g_Players[i].Role == PLAYER_ROLE_RIGHT_STRIKER) targetY = 250;
-                        if (g_Players[i].Role == PLAYER_ROLE_LEFT_DEFENDER || g_Players[i].Role == PLAYER_ROLE_RIGHT_DEFENDER) targetY = 120; // Defenders move out of box
+                        if (g_Players[i].Role == PLAYER_ROLE_LEFT_DEFENDER || g_Players[i].Role == PLAYER_ROLE_RIGHT_DEFENDER) targetY = 160; // Defenders move out of box (Safe > 130)
                   } else { // Team 1 Defending
-                       targetY = 200;
-                       if (g_Players[i].Role == PLAYER_ROLE_LEFT_STRIKER || g_Players[i].Role == PLAYER_ROLE_RIGHT_STRIKER) targetY = 160; // Pressing High (but not too close)
+                       targetY = 240; // Keep distance (Safer > 230)
+                       if (g_Players[i].Role == PLAYER_ROLE_LEFT_STRIKER || g_Players[i].Role == PLAYER_ROLE_RIGHT_STRIKER) targetY = 240; // Keep distance
                        if (g_Players[i].Role == PLAYER_ROLE_LEFT_DEFENDER || g_Players[i].Role == PLAYER_ROLE_RIGHT_DEFENDER) targetY = 300;
                   }
              }
@@ -1167,7 +1178,39 @@ void TickGoalKick() {
         
         if (distY > 16) {
              // At Start Position
-             g_Timer++;
+             
+             // WAIT FOR PLAYERS TO REACH SAFE POSITIONS
+             bool areaSafe = true;
+             for(u8 i=0; i<14; i++) {
+                 if (i == gkId) continue;
+                 if (g_Players[i].TeamId == REFEREE) continue;
+                 
+                 u16 py = g_Players[i].Y;
+                 
+                 if (g_RestartKickTeamId == TEAM_1) { // Bottom Goal (Y=430)
+                     // Teammates must be out of box (Y < 350). Opponents further (Y < 250)
+                     if (g_Players[i].TeamId == TEAM_1 && py > 350) areaSafe = false;
+                      else if (g_Players[i].TeamId != TEAM_1 && py > 280) areaSafe = false; // Relaxed to 280
+                 } else { // Top Goal (Y=50)
+                     // Teammates must be out of box (Y > 130). Opponents further (Y > 230)
+                     if (g_Players[i].TeamId == TEAM_2 && py < 130) areaSafe = false;
+                      else if (g_Players[i].TeamId != TEAM_2 && py < 200) areaSafe = false; // Relaxed to 200
+                 }
+                 if (!areaSafe) break;
+             }
+
+             if (areaSafe) {
+                 g_Timer++;
+             } else {
+                 s_SafetyTimeout++;
+                 if (s_SafetyTimeout > 240) { // 4 seconds timeout force proceed
+                     g_Timer++;
+                 } else {
+                     if (g_Timer > 90) g_Timer = 90; // Hold timer until safe
+                     else g_Timer++; // Allow advancing up to wait point
+                 }
+             }
+
              if (g_Timer > 100) {
                  // Start Run
                  u16 kickY;
@@ -1241,9 +1284,8 @@ void GoalkeeperWithBall(u8 teamId, bool isSteal) {
         if(g_Players[i].TeamId == REFEREE) continue;
         if(g_Players[i].Role == PLAYER_ROLE_GOALKEEPER) continue;
         
-        u16 tx, ty;
-        // Reset current targets
-        tx = g_Players[i].X;
+           u16 ty;
+        // Reset current targets (Only Y, let AI handle X)
         ty = g_Players[i].Y;
 
         if(g_Players[i].TeamId == teamId) {
@@ -1275,7 +1317,6 @@ void GoalkeeperWithBall(u8 teamId, bool isSteal) {
         }
 
         // Apply Target
-        g_Players[i].TargetX = tx;
         g_Players[i].TargetY = ty;
         g_Players[i].Status = PLAYER_STATUS_NONE; // Unlock movement
     }
@@ -1378,6 +1419,12 @@ void TickPlayerToOwnTarget(){
                 if (!move) continue;
 			} else {
 				g_Players[i].AiTickCounter=0;
+                // Speed up movement during setup phases to prevent stuck goal kicks
+                if (g_MatchStatus == MATCH_BEFORE_GOAL_KICK || g_MatchStatus == MATCH_BEFORE_CORNER_KICK || 
+                    g_MatchStatus == MATCH_BEFORE_THROW_IN || g_MatchStatus == MATCH_BEFORE_OFFSIDE ||
+                    g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
+                    step = 2;
+                }
 			}
 			
 			if(!playerInPosition){

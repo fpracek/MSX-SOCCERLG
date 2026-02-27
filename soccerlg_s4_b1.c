@@ -735,18 +735,27 @@ void TickBallFlying() {
 	}
 	else if (g_Ball.ShotActive == 1) {
 		// SHOT ARC (High)
-		// User Request: Cap at Size 2 for shots
-		g_Ball.Size = 2;
-		/*
-		u16 ratio = (distCovered * 100) / totalDist;
-		if (ratio < 10 || ratio > 90) g_Ball.Size = 2;
-		else if (ratio < 25 || ratio > 75) g_Ball.Size = 3;
-		else g_Ball.Size = 4; // High
-		*/
+        if (totalDist > 140) {
+             // Long Kick (GK Clearance) -> Very High Arc (Unreachable)
+             u16 ratio = (distCovered * 100) / totalDist;
+             if (ratio < 15 || ratio > 85) g_Ball.Size = 2;
+             else if (ratio < 30 || ratio > 70) g_Ball.Size = 3;
+             else g_Ball.Size = 5; // Size 5 = Impossible to reach
+        } else {
+		    // Normal Shot -> Cap at Size 2 (User Request)
+		    g_Ball.Size = 2;
+        }
 	}
 	else {
 		// PASS ARC (Medium)
-		if (totalDist > 40) {
+        if (totalDist > 140) {
+             // Long Pass (GK Kick) -> Very High Arc
+             u16 ratio = (distCovered * 100) / totalDist;
+             if (ratio < 15 || ratio > 85) g_Ball.Size = 2;
+             else if (ratio < 30 || ratio > 70) g_Ball.Size = 3;
+             else g_Ball.Size = 5; // Size 5 = Impossible to reach
+        }
+		else if (totalDist > 40) {
 			u16 ratio = (distCovered * 100) / totalDist;
 			if (ratio < 15 || ratio > 85) g_Ball.Size = 2;
 			else g_Ball.Size = 3;
@@ -1051,7 +1060,7 @@ void TickGoalkeeperAnimation() {
         bool safeToKick = false;
         
         // 1. Timeout (Force kick after 2 seconds waiting)
-        if (g_GkAnimTimer > (kickTime + 120)) safeToKick = true;
+        if (g_GkAnimTimer > (kickTime + 120)) safeToKick = true; // Wait up to 2 seconds for team to move up
         
         // 2. Check Teammates Position (Wait for them to move out)
         u8 targetId = GetBestPassTarget(g_GkAnimPlayerId); 
@@ -1073,11 +1082,41 @@ void TickGoalkeeperAnimation() {
                  if (edist < 40) safeToKick = true;
              }
         }
+        
+        // For Ground Kicks (Goal Kick), assume safety was checked before run-up to ensure fluid animation
+        if (g_GkIsGroundKick) safeToKick = true;
+        
+        // 4. AREA CLEARANCE CHECK (User Request)
+        // Wait if players are too close to goal area
+        if (!safeToKick) {
+            bool areaClear = true;
+            u8 gkTeam = g_Players[g_GkAnimPlayerId].TeamId;
+            
+            for(u8 i=0; i<14; i++) {
+                if (i == g_GkAnimPlayerId) continue;
+                u16 py = g_Players[i].Y;
+                
+                if (gkTeam == TEAM_1) { // Bottom Goal (Y=430)
+                    // Teammates must be out of box (Y < 350)
+                    if (g_Players[i].TeamId == TEAM_1 && py > 350) areaClear = false;
+                    // Opponents must be further (Y < 360) - Relaxed to allow standing on box line (350)
+                    else if (g_Players[i].TeamId != TEAM_1 && py > 360) areaClear = false;
+                } else { // Top Goal (Y=50)
+                    // Teammates must be out of box (Y > 130)
+                    if (g_Players[i].TeamId == TEAM_2 && py < 130) areaClear = false;
+                    // Opponents must be further (Y > 120) - Relaxed to allow standing on box line (130)
+                    else if (g_Players[i].TeamId != TEAM_2 && py < 120) areaClear = false;
+                }
+                if (!areaClear) break;
+            }
+            if (!areaClear) return; // Wait!
+        }
 
         if (safeToKick) {
             // KICK!
         if (targetId != NO_VALUE) {
              Trampoline_VOID_P1(2, PerformPass,targetId);
+             g_Ball.StealCooldown = 30; // Prevent immediate self-interception
              
              // Update Sprite for Kick
              u8 dir = g_Players[g_GkAnimPlayerId].Direction;
@@ -1105,17 +1144,17 @@ void TickGoalkeeperAnimation() {
              g_Players[g_GkAnimPlayerId].PatternId = pose;
              
              // Just shoot forward
-             u16 tx = g_Players[g_GkAnimPlayerId].X;
+             u16 tx = FIELD_POS_X_CENTER + (g_FrameCounter % 40) - 20; // Aim towards center (+/- jitter)
 			 u16 ty;
-             if (team == TEAM_1) { // Shooting UP
-				if (g_Players[g_GkAnimPlayerId].Y > (FIELD_BOUND_Y_TOP + 100)) ty = g_Players[g_GkAnimPlayerId].Y - 100;
-				else ty = FIELD_BOUND_Y_TOP;
-             } else { // Shooting DOWN
-				if (g_Players[g_GkAnimPlayerId].Y < (FIELD_BOUND_Y_BOTTOM - 100)) ty = g_Players[g_GkAnimPlayerId].Y + 100;
-				else ty = FIELD_BOUND_Y_BOTTOM;
+             // Aim deep into opponent half to clear danger
+             if (team == TEAM_1) { 
+				ty = FIELD_POS_Y_CENTER - 20; // Target Midfield (was 3/4 field)
+             } else { 
+				ty = FIELD_POS_Y_CENTER + 20; // Target Midfield
              }
 
              PerformShot(tx, ty);
+             g_Ball.StealCooldown = 30; // Prevent immediate self-interception
              
              // UNLOCK GAME IMMEDIATELY
              g_MatchStatus = MATCH_IN_ACTION;
@@ -1158,6 +1197,7 @@ u8 GetBestPassTarget(u8 passerId) {
 	u8 dir = g_Players[passerId].Direction;
     i16 px = (i16)g_Players[passerId].X;
     i16 py = (i16)g_Players[passerId].Y;
+    bool isGK = (g_Players[passerId].Role == PLAYER_ROLE_GOALKEEPER);
     
 	// Vector for direction
 	i16 dirX = 0, dirY = 0;
@@ -1201,11 +1241,14 @@ u8 GetBestPassTarget(u8 passerId) {
         adx = (dx < 0) ? -dx : dx;
         ady = (dy < 0) ? -dy : dy;
         if (adx < 32 && ady < 32) continue;
+        
+        // GK Specific: Don't pass to players who are too close (risk of interception)
+        if (isGK && (adx + ady) < 160) continue; // Increased min distance (force long ball)
 
 		// GK RESTRICTED KICK DISTANCE
 		if (g_Players[passerId].Role == PLAYER_ROLE_GOALKEEPER) {
-			// Limit to 200px (approx full screen height). 
-			if (((i32)dx*(i32)dx + (i32)dy*(i32)dy) > 40000) continue;
+			// Limit to ~250px (reach midfield/strikers). 
+			if (((i32)dx*(i32)dx + (i32)dy*(i32)dy) > 62500) continue;
 		}
 
         dot = ((i32)dx * dirX) + ((i32)dy * dirY);
@@ -1223,6 +1266,11 @@ u8 GetBestPassTarget(u8 passerId) {
         // Simplified scoring: Dot Product (Alignment) - Linear Distance Penalty
         // Avoids expensive squares and divisions.
         score = dot - ((i32)(adx + ady) * 40); 
+        
+        if (isGK) {
+             // GK Strategy: Reward distance (Long balls) instead of penalizing it
+             score = dot + ((i32)(adx + ady) * 10); 
+        }
 		
         if (score > bestScore) {
             bestScore = score;
@@ -1269,6 +1317,11 @@ void TickBallCollision(){
 	if(g_MatchStatus!=MATCH_IN_ACTION){
 		return;
 	}
+
+    // DISABLE COLLISION DURING GK KICK (Prevent Steal Loop)
+    if (g_MatchStatus == MATCH_BALL_ON_GOALKEEPER) {
+        return;
+    }
 
 	// Increment Hold Timer if someone has the ball
 	if (g_Ball.PossessionPlayerId != NO_VALUE) {
