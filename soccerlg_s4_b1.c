@@ -1060,7 +1060,7 @@ void TickGoalkeeperAnimation() {
         bool safeToKick = false;
         
         // 1. Timeout (Force kick after 2 seconds waiting)
-        if (g_GkAnimTimer > (kickTime + 120)) safeToKick = true; // Wait up to 2 seconds for team to move up
+        if (g_GkAnimTimer > (kickTime + 90)) safeToKick = true; // Wait up to 1.5 seconds for team to move up
         
         // 2. Check Teammates Position (Wait for them to move out)
         u8 targetId = GetBestPassTarget(g_GkAnimPlayerId); 
@@ -1110,6 +1110,7 @@ void TickGoalkeeperAnimation() {
                 if (!areaClear) break;
             }
             if (!areaClear) return; // Wait!
+            safeToKick = true;
         }
 
         if (safeToKick) {
