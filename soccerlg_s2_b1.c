@@ -404,6 +404,17 @@ void TickShowKickOff(){
 				playerId=GetPlayerIdByRole(TEAM_2,PLAYER_ROLE_LEFT_HALFFIELDER);
 			}
 			PutBallOnPlayerFeet(playerId);
+            
+            // Ensure defending human players are selected
+            if (g_RestartKickTeamId != TEAM_1) {
+                 u8 closest = GetClosestPlayerToBall(TEAM_1, NO_VALUE);
+                 if (closest != NO_VALUE) g_Team1ActivePlayer = closest;
+            }
+            if (g_GameWith2Players && g_RestartKickTeamId != TEAM_2) {
+                 u8 closest = GetClosestPlayerToBall(TEAM_2, NO_VALUE);
+                 if (closest != NO_VALUE) g_Team2ActivePlayer = closest;
+            }
+
 			g_MatchStatus=MATCH_IN_ACTION;
 			g_TimerActive=FALSE;
 			PlayVGM(VGM_MATCH);
