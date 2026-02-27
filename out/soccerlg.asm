@@ -2190,15 +2190,18 @@ _V9_InterruptVBlank::
 ;./soccerlg.c:448: ERROR: no line number 448 in file ./soccerlg.c
 	ld	a, (_g_FieldScrollingActionInProgress+0)
 	inc	a
-	jr	Z, 00106$
+	jr	Z, 00107$
 ;./soccerlg.c:449: ERROR: no line number 449 in file ./soccerlg.c
 	ld	de, #_TickGameFieldScrolling
 	ld	a, #0x02
 	jp	_Trampoline_VOID
-00106$:
+00107$:
 ;./soccerlg.c:452: ERROR: no line number 452 in file ./soccerlg.c
 	ld	a, (_g_MatchStatus+0)
 	dec	a
+	ret	Z
+	ld	a, (_g_MatchStatus+0)
+	sub	a, #0x13
 	ret	Z
 ;./soccerlg.c:453: ERROR: no line number 453 in file ./soccerlg.c
 	ld	hl, (_g_FieldCurrentYPosition)

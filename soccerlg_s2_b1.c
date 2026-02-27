@@ -1559,8 +1559,8 @@ void PutPlayerSprite(u8 playerId){
 	struct V9_Sprite attr;
 	attr.D=0;
 	attr.SC=2;
-	u16 minY=g_FieldCurrentYPosition+16;
-	u16 maxY=g_FieldCurrentYPosition+235;
+	u16 minY = (g_FieldCurrentYPosition > 32) ? (u16)(g_FieldCurrentYPosition - 32) : 0;
+	u16 maxY = g_FieldCurrentYPosition + 244;
 
 	attr.Y = g_Players[playerId].Y-g_FieldCurrentYPosition;
 	if(g_Players[playerId].TeamId==TEAM_2){

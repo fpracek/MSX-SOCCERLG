@@ -8193,10 +8193,10 @@ _PutPlayerSprite::
 	push	ix
 	ld	ix,#0
 	add	ix,sp
-	ld	hl, #-23
+	ld	hl, #-18
 	add	hl, sp
 	ld	sp, hl
-	ld	-1 (ix), a
+	ld	c, a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1560: attr.D=0;
 	ld	hl, #3
 	add	hl, sp
@@ -8208,55 +8208,61 @@ _PutPlayerSprite::
 	and	a, #0x3f
 	or	a, #0x80
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1562: u16 minY=g_FieldCurrentYPosition+16;
-	ld	hl, (_g_FieldCurrentYPosition)
-	ld	de, #0x0010
-	add	hl, de
-	ld	c, l
-	ld	b, h
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1563: u16 maxY=g_FieldCurrentYPosition+235;
-	ld	hl, (_g_FieldCurrentYPosition)
-	ld	de, #0x00eb
-	add	hl, de
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1565: attr.Y = g_Players[playerId].Y-g_FieldCurrentYPosition;
-	push	hl
-	ld	e, -1 (ix)
-	ld	d, #0x00
-	ld	l, e
-	ld	h, d
-	add	hl, hl
-	add	hl, hl
-	add	hl, de
-	add	hl, hl
-	add	hl, hl
-	add	hl, de
-	pop	de
-	ld	a, #<(_g_Players)
-	add	a, l
-	ld	-19 (ix), a
-	ld	a, #>(_g_Players)
-	adc	a, h
-	ld	-18 (ix), a
-	ld	l, -19 (ix)
-	ld	h, -18 (ix)
-	ld	h, (hl)
-;	spillPairReg hl
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1562: u16 minY = (g_FieldCurrentYPosition > 32) ? (u16)(g_FieldCurrentYPosition - 32) : 0;
+	ld	a, #0x20
+	ld	iy, #_g_FieldCurrentYPosition
+	cp	a, 0 (iy)
+	ld	a, #0x00
+	sbc	a, 1 (iy)
+	jp	PO, 00282$
+	xor	a, #0x80
+00282$:
+	jp	P, 00145$
 	ld	a, (_g_FieldCurrentYPosition+0)
+	add	a, #0xe0
+	ld	e, a
+	ld	a, (_g_FieldCurrentYPosition+1)
+	adc	a, #0xff
+	ld	d, a
+	jp	00146$
+00145$:
+	ld	de, #0x0000
+00146$:
+	ld	-4 (ix), e
+	ld	-3 (ix), d
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1563: u16 maxY = g_FieldCurrentYPosition + 244;
+	ld	hl, (_g_FieldCurrentYPosition)
+	ld	de, #0x00f4
+	add	hl, de
+	ld	-2 (ix), l
+	ld	-1 (ix), h
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1565: attr.Y = g_Players[playerId].Y-g_FieldCurrentYPosition;
+	ld	de, #_g_Players+0
+	ld	b, #0x00
+	ld	l, c
+	ld	h, b
+	add	hl, hl
+	add	hl, hl
+	add	hl, bc
+	add	hl, hl
+	add	hl, hl
+	add	hl, bc
+	add	hl, de
+	ex	de, hl
+	ld	a, (de)
 	ld	l, a
 ;	spillPairReg hl
 ;	spillPairReg hl
-	ld	a, h
-	sub	a, l
-	ld	-23 (ix), a
+	ld	a, (_g_FieldCurrentYPosition+0)
+	ld	b, a
+	ld	a, l
+	sub	a, b
+	ld	-18 (ix), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1566: if(g_Players[playerId].TeamId==TEAM_2){
-	ld	a, -19 (ix)
-	add	a, #0x09
-	ld	-17 (ix), a
-	ld	a, -18 (ix)
-	adc	a, #0x00
-	ld	-16 (ix), a
-	ld	l, -17 (ix)
-	ld	h, -16 (ix)
+	ld	hl, #0x0009
+	add	hl, de
+	ld	-14 (ix), l
+	ld	-13 (ix), h
 	ld	a, (hl)
 	sub	a, #0x02
 	jr	NZ, 00102$
@@ -8268,8 +8274,8 @@ _PutPlayerSprite::
 	ld	(hl), a
 00102$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1570: if(g_Players[playerId].TeamId==REFEREE){
-	ld	l, -17 (ix)
-	ld	h, -16 (ix)
+	ld	l, -14 (ix)
+	ld	h, -13 (ix)
 	ld	a, (hl)
 	sub	a, #0x0e
 	jr	NZ, 00104$
@@ -8282,19 +8288,16 @@ _PutPlayerSprite::
 	ld	(hl), a
 00104$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1574: if(g_Players[playerId].Y>maxY){
-	ld	l, -19 (ix)
-	ld	h, -18 (ix)
-	ld	a, (hl)
+	ld	l, e
+	ld	h, d
+	ld	b, (hl)
 	inc	hl
-	ld	h, (hl)
+	ld	l, (hl)
 ;	spillPairReg hl
-	ld	l, a
-;	spillPairReg hl
-;	spillPairReg hl
-	ld	a, e
-	sub	a, l
-	ld	a, d
-	sbc	a, h
+	ld	a, -2 (ix)
+	sub	a, b
+	ld	a, -1 (ix)
+	sbc	a, l
 	jr	NC, 00106$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1575: attr.D=1;
 	ld	hl, #3
@@ -8302,15 +8305,16 @@ _PutPlayerSprite::
 	set	4, (hl)
 00106$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1577: if(g_Players[playerId].Y<minY){
-	ld	l, -19 (ix)
-	ld	h, -18 (ix)
-	ld	e, (hl)
+	ld	l, e
+	ld	h, d
+	ld	b, (hl)
 	inc	hl
-	ld	d, (hl)
-	ld	a, e
-	sub	a, c
-	ld	a, d
-	sbc	a, b
+	ld	l, (hl)
+;	spillPairReg hl
+	ld	a, b
+	sub	a, -4 (ix)
+	ld	a, l
+	sbc	a, -3 (ix)
 	jr	NC, 00108$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1578: attr.D=1;
 	ld	hl, #3
@@ -8318,12 +8322,10 @@ _PutPlayerSprite::
 	set	4, (hl)
 00108$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1581: if(g_Players[playerId].Role!=PLAYER_ROLE_GOALKEEPER){
-	ld	a, -19 (ix)
-	add	a, #0x0d
-	ld	-15 (ix), a
-	ld	a, -18 (ix)
-	adc	a, #0x00
-	ld	-14 (ix), a
+	ld	hl, #0x000d
+	add	hl, de
+	ld	-12 (ix), l
+	ld	-11 (ix), h
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1580: if(g_MatchStatus!=MATCH_NOT_STARTED && g_MatchStatus!=MATCH_KICK_OFF){
 	ld	a, (_g_MatchStatus+0)
 	or	a, a
@@ -8332,35 +8334,35 @@ _PutPlayerSprite::
 	sub	a, #0x07
 	jr	Z, 00112$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1581: if(g_Players[playerId].Role!=PLAYER_ROLE_GOALKEEPER){
-	ld	l, -15 (ix)
-	ld	h, -14 (ix)
+	ld	l, -12 (ix)
+	ld	h, -11 (ix)
 	ld	a, (hl)
 	or	a, a
 	jr	Z, 00112$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1582: UpdatePlayerPatternByDirection(playerId);
-	ld	a, -1 (ix)
+	push	bc
+	push	de
+	ld	a, c
 	call	_UpdatePlayerPatternByDirection
+	pop	de
+	pop	bc
 00112$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1585: if(g_Players[playerId].Role==PLAYER_ROLE_GOALKEEPER){
-	ld	l, -15 (ix)
-	ld	h, -14 (ix)
-	ld	c, (hl)
+	ld	l, -12 (ix)
+	ld	h, -11 (ix)
+	ld	b, (hl)
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1593: if(g_Players[playerId].OldX!=g_Players[playerId].X || g_Players[playerId].OldY!=g_Players[playerId].Y){
-	ld	a, -19 (ix)
-	add	a, #0x02
-	ld	-13 (ix), a
-	ld	a, -18 (ix)
-	adc	a, #0x00
-	ld	-12 (ix), a
+	ld	hl, #0x0002
+	add	hl, de
+	ld	-10 (ix), l
+	ld	-9 (ix), h
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1595: g_Players[playerId].PatternId = (team == TEAM_1) ? PLAYER_POSE_GK_H_MOVE_BACK_1 : PLAYER_POSE_GK_H_MOVE_FRONT_1;
-	ld	a, -19 (ix)
-	add	a, #0x08
-	ld	-11 (ix), a
-	ld	a, -18 (ix)
-	adc	a, #0x00
-	ld	-10 (ix), a
+	ld	hl, #0x0008
+	add	hl, de
+	ld	-8 (ix), l
+	ld	-7 (ix), h
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1585: if(g_Players[playerId].Role==PLAYER_ROLE_GOALKEEPER){
-	ld	a, c
+	ld	a, b
 	or	a, a
 	jp	NZ, 00125$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1586: attr.SC=0;
@@ -8377,159 +8379,166 @@ _PutPlayerSprite::
 	jp	NZ,00121$
 00120$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1590: g_Players[playerId].Status=PLAYER_STATUS_POSITIONED;
-	ld	l, -19 (ix)
-	ld	h, -18 (ix)
-	ld	de, #0x0012
+	ld	hl, #0x0012
 	add	hl, de
 	ld	(hl), #0x04
 	inc	hl
 	ld	(hl), #0x00
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1591: u8 team = g_Players[playerId].TeamId;
-	ld	l, -17 (ix)
-	ld	h, -16 (ix)
+	ld	l, -14 (ix)
+	ld	h, -13 (ix)
 	ld	b, (hl)
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1593: if(g_Players[playerId].OldX!=g_Players[playerId].X || g_Players[playerId].OldY!=g_Players[playerId].Y){
-	ld	a, -19 (ix)
-	add	a, #0x04
-	ld	-9 (ix), a
-	ld	a, -18 (ix)
-	adc	a, #0x00
-	ld	-8 (ix), a
-	ld	l, -9 (ix)
-	ld	h, -8 (ix)
-	ld	e, (hl)
+	ld	hl, #0x0004
+	add	hl, de
+	ld	-6 (ix), l
+	ld	-5 (ix), h
+	ld	a, (hl)
+	ld	-2 (ix), a
 	inc	hl
-	ld	d, (hl)
-	ld	l, -13 (ix)
-	ld	h, -12 (ix)
-	ld	c, (hl)
+	ld	a, (hl)
+	ld	-1 (ix), a
+	ld	l, -10 (ix)
+	ld	h, -9 (ix)
+	ld	a, (hl)
 	inc	hl
 	ld	h, (hl)
 ;	spillPairReg hl
-	ld	a, -19 (ix)
+	ld	l, a
+;	spillPairReg hl
+;	spillPairReg hl
+	ld	a, e
 	add	a, #0x06
-	ld	-7 (ix), a
-	ld	a, -18 (ix)
+	ld	-4 (ix), a
+	ld	a, d
 	adc	a, #0x00
-	ld	-6 (ix), a
-	ld	l, c
-	cp	a, a
-	sbc	hl, de
+	ld	-3 (ix), a
+	ld	a, l
+	sub	a, -2 (ix)
 	jr	NZ, 00117$
-	ld	l, -7 (ix)
-	ld	h, -6 (ix)
-	ld	e, (hl)
+	ld	a, h
+	sub	a, -1 (ix)
+	jr	NZ, 00117$
+	ld	l, -4 (ix)
+	ld	h, -3 (ix)
+	ld	a, (hl)
+	ld	-2 (ix), a
 	inc	hl
-	ld	d, (hl)
-	ld	l, -19 (ix)
-	ld	h, -18 (ix)
-	ld	c, (hl)
+	ld	a, (hl)
+	ld	-1 (ix), a
+	ld	l, e
+	ld	h, d
+	ld	a, (hl)
 	inc	hl
 	ld	h, (hl)
 ;	spillPairReg hl
-	ld	l, c
-	cp	a, a
-	sbc	hl, de
+;	spillPairReg hl
+;	spillPairReg hl
+	sub	a, -2 (ix)
+	jr	NZ, 00293$
+	ld	a, h
+	sub	a, -1 (ix)
 	jp	Z,00125$
+00293$:
 00117$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1594: if(g_Players[playerId].LastPose==0){
-	ld	a, -19 (ix)
-	add	a, #0x0c
-	ld	-5 (ix), a
-	ld	a, -18 (ix)
-	adc	a, #0x00
-	ld	-4 (ix), a
-	ld	l, -5 (ix)
-	ld	h, -4 (ix)
-	ld	c, (hl)
+	ld	hl, #0x000c
+	add	hl, de
+	ld	-2 (ix), l
+	ld	-1 (ix), h
+	ld	l, (hl)
+;	spillPairReg hl
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1595: g_Players[playerId].PatternId = (team == TEAM_1) ? PLAYER_POSE_GK_H_MOVE_BACK_1 : PLAYER_POSE_GK_H_MOVE_FRONT_1;
 	dec	b
 	ld	a, #0x01
-	jr	Z, 00287$
+	jr	Z, 00295$
 	xor	a, a
-00287$:
+00295$:
+	ld	b, a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1594: if(g_Players[playerId].LastPose==0){
-	inc	c
-	dec	c
-	jr	NZ, 00115$
+	ld	a, l
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1595: g_Players[playerId].PatternId = (team == TEAM_1) ? PLAYER_POSE_GK_H_MOVE_BACK_1 : PLAYER_POSE_GK_H_MOVE_FRONT_1;
-	or	a, a
-	jr	Z, 00145$
-	ld	-3 (ix), #0xa4
-	ld	-2 (ix), #0
-	jp	00146$
-00145$:
-	ld	-3 (ix), #0x2b
-	ld	-2 (ix), #0
-00146$:
-	ld	a, -3 (ix)
-	ld	l, -11 (ix)
-	ld	h, -10 (ix)
+	or	a,a
+	jr	NZ, 00115$
+	or	a,b
+	ld	a, #0xa4
+	jr	NZ, 00148$
+	ld	a, #0x2b
+00148$:
+	ld	l, -8 (ix)
+	ld	h, -7 (ix)
 	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1596: g_Players[playerId].LastPose=1;
-	ld	l, -5 (ix)
-	ld	h, -4 (ix)
+	ld	l, -2 (ix)
+	ld	h, -1 (ix)
 	ld	(hl), #0x01
 	jp	00116$
 00115$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1599: g_Players[playerId].PatternId = (team == TEAM_1) ? PLAYER_POSE_GK_H_MOVE_BACK_2 : PLAYER_POSE_GK_H_MOVE_FRONT_2;
+	ld	a, b
 	or	a, a
-	jr	Z, 00147$
-	ld	bc, #0x00a3
-	jp	00148$
-00147$:
-	ld	bc, #0x002c
-00148$:
-	ld	l, -11 (ix)
-	ld	h, -10 (ix)
-	ld	(hl), c
+	jr	Z, 00149$
+	ld	hl, #0x00a3
+	jp	00150$
+00149$:
+	ld	hl, #0x002c
+00150$:
+	ld	a, l
+	ld	l, -8 (ix)
+	ld	h, -7 (ix)
+	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1600: g_Players[playerId].LastPose=0;
-	ld	l, -5 (ix)
-	ld	h, -4 (ix)
+	ld	l, -2 (ix)
+	ld	h, -1 (ix)
 	ld	(hl), #0x00
 00116$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1602: g_Players[playerId].OldX=g_Players[playerId].X;
-	ld	l, -13 (ix)
-	ld	h, -12 (ix)
-	ld	c, (hl)
+	ld	l, -10 (ix)
+	ld	h, -9 (ix)
+	ld	a, (hl)
+	ld	-2 (ix), a
 	inc	hl
-	ld	b, (hl)
-	ld	l, -9 (ix)
-	ld	h, -8 (ix)
-	ld	(hl), c
+	ld	a, (hl)
+	ld	-1 (ix), a
+	ld	l, -6 (ix)
+	ld	h, -5 (ix)
+	ld	a, -2 (ix)
+	ld	(hl), a
 	inc	hl
-	ld	(hl), b
+	ld	a, -1 (ix)
+	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1603: g_Players[playerId].OldY=g_Players[playerId].Y;	
-	ld	l, -19 (ix)
-	ld	h, -18 (ix)
-	ld	c, (hl)
-	inc	hl
+	ld	l, e
+	ld	h, d
 	ld	b, (hl)
-	ld	l, -7 (ix)
-	ld	h, -6 (ix)
-	ld	(hl), c
 	inc	hl
+	ld	e, (hl)
+	ld	l, -4 (ix)
+	ld	h, -3 (ix)
 	ld	(hl), b
+	inc	hl
+	ld	(hl), e
 	jp	00125$
 00121$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1608: UpdatePlayerPatternByDirection(playerId);
-	ld	a, -1 (ix)
+	push	bc
+	ld	a, c
 	call	_UpdatePlayerPatternByDirection
+	pop	bc
 00125$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1611: attr.Pattern = g_Players[playerId].PatternId;
-	ld	hl,#0x1
-	add	hl,sp
-	ld	c, l
-	ld	b, h
-	ld	l, -11 (ix)
-	ld	h, -10 (ix)
+	ld	hl, #0+1
+	add	hl, sp
+	ex	de, hl
+	ld	l, -8 (ix)
+	ld	h, -7 (ix)
 	ld	a, (hl)
-	ld	(bc), a
+	ld	(de), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1614: if(g_Players[playerId].TeamId != REFEREE && g_MatchStatus != MATCH_PENALTY_SHOOTOUT && g_MatchStatus != MATCH_PENALTY_SETUP && g_MatchStatus != MATCH_VICTORY_LAP)
-	ld	l, -17 (ix)
-	ld	h, -16 (ix)
-	ld	e, (hl)
-	ld	a, e
+	ld	l, -14 (ix)
+	ld	h, -13 (ix)
+	ld	b, (hl)
+	ld	a, b
 	sub	a, #0x0e
 	jr	Z, 00137$
 	ld	a,(_g_MatchStatus+0)
@@ -8540,72 +8549,73 @@ _PutPlayerSprite::
 	sub	a, #0x10
 	jr	Z, 00137$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1616: bool isHumanTeam = (g_Players[playerId].TeamId == TEAM_1) || (g_GameWith2Players && g_Players[playerId].TeamId == TEAM_2);
-	ld	a, e
+	ld	a, b
 	dec	a
-	jr	Z, 00150$
+	jr	Z, 00152$
 	ld	a, (_g_GameWith2Players+0)
 	or	a, a
-	jr	Z, 00149$
-	ld	a, e
+	jr	Z, 00151$
+	ld	a, b
 	sub	a, #0x02
-	jr	Z, 00150$
-00149$:
-	xor	a, a
-	jp	00151$
-00150$:
-	ld	a, #0x01
+	jr	Z, 00152$
 00151$:
+	xor	a, a
+	jp	00153$
+00152$:
+	ld	a, #0x01
+00153$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1618: if (isHumanTeam) {
 	or	a, a
 	jr	Z, 00137$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1620: if (g_Players[playerId].Role != PLAYER_ROLE_GOALKEEPER) {
-	ld	l, -15 (ix)
-	ld	h, -14 (ix)
+	ld	l, -12 (ix)
+	ld	h, -11 (ix)
 	ld	a, (hl)
 	or	a, a
 	jr	Z, 00131$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1621: if (playerId==g_Team1ActivePlayer || (g_GameWith2Players && playerId==g_Team2ActivePlayer)) {
 	ld	a, (_g_Team1ActivePlayer+0)
-	sub	a, -1 (ix)
+	sub	a, c
 	jr	Z, 00126$
 	ld	a, (_g_GameWith2Players+0)
 	or	a, a
 	jr	Z, 00131$
 	ld	a, (_g_Team2ActivePlayer+0)
-	sub	a, -1 (ix)
+	sub	a, c
 	jr	NZ, 00131$
 00126$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1623: attr.Pattern=(u8)(attr.Pattern+64);
-	ld	a, (bc)
+	ld	a, (de)
 	add	a, #0x40
-	ld	(bc), a
+	ld	(de), a
 00131$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1628: if (playerId == g_PassTargetPlayer) {
-	ld	a, -1 (ix)
-	ld	hl, #_g_PassTargetPlayer
-	sub	a, (hl)
+	ld	a, (_g_PassTargetPlayer+0)
+	sub	a, c
 	jr	NZ, 00137$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1629: attr.Pattern=(u8)(attr.Pattern+64);
-	ld	a, (bc)
+	ld	a, (de)
 	add	a, #0x40
-	ld	(bc), a
+	ld	(de), a
 00137$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1635: attr.X = g_Players[playerId].X;
-	ld	l, -13 (ix)
-	ld	h, -12 (ix)
-	ld	c, (hl)
-	inc	hl
+	ld	l, -10 (ix)
+	ld	h, -9 (ix)
 	ld	b, (hl)
+	inc	hl
+	ld	e, (hl)
 	ld	hl, #2
 	add	hl, sp
-	ld	(hl), c
+	ld	(hl), b
 	inc	hl
-	ld	a, b
+	ld	a, e
 	and	a, #0x03
-	ld	e,a
+	push	bc
+	ld	c,a
 	ld	a, (hl)
 	and	a, #0xfc
-	or	a, e
+	or	a, c
+	pop	bc
 	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1636: attr.P = 1;
 	ld	hl, #3
@@ -8613,12 +8623,10 @@ _PutPlayerSprite::
 	set	5, (hl)
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:1637: V9_SetSpriteP1(playerId, &attr);
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:781: inline void V9_SetSpriteP1(u8 id, const V9_Sprite* attr) { V9_WriteVRAM(V9_P1_SPAT + (id * 4), (const u8*)attr, 4); }
-	ld	l, -1 (ix)
-;	spillPairReg hl
-;	spillPairReg hl
 	ld	h, #0x00
 ;	spillPairReg hl
 ;	spillPairReg hl
+	ld	l, c
 	add	hl, hl
 	add	hl, hl
 	ld	a, h
@@ -8634,9 +8642,9 @@ _PutPlayerSprite::
 	ld	a, e
 	adc	a, #0x03
 	ld	e, a
-	jr	NC, 00299$
+	jr	NC, 00307$
 	inc	d
-00299$:
+00307$:
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/v9990.h:371: inline void V9_WriteVRAM(u32 addr, const u8* src, u16 count) { V9_SetWriteAddress(addr); V9_WriteVRAM_CurrentAddr(src, count); }
 	ex	de, hl
 	call	_V9_SetWriteAddress

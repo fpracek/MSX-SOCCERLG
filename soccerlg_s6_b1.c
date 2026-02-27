@@ -193,13 +193,14 @@ void PenaltyShots() {
             g_Players[REFEREE].Status = animStatus;
 
       
+            // Camera Follow GK (Smooth Tracking)
+            i16 targetCamY = (i16)g_Players[gkId].Y - 106;
+            if (targetCamY < 0) targetCamY = 0;
+            if (targetCamY > FIELD_CENTRAL_Y) targetCamY = FIELD_CENTRAL_Y;
             
-            // Camera Follow
-            if (g_Players[kickerId].Y < (u16)g_FieldCurrentYPosition) {
-                g_FieldCurrentYPosition = 0;
-            }
+            if (g_FieldCurrentYPosition > targetCamY) g_FieldCurrentYPosition--;
+            else if (g_FieldCurrentYPosition < targetCamY) g_FieldCurrentYPosition++;
             
-            V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
             Trampoline_VOID(3,UpdateSpritesPositions);
             
             if (kDone && gDone && rDone && g_FieldCurrentYPosition == 0) {

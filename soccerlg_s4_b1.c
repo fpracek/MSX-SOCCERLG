@@ -203,7 +203,7 @@ u8 SelectTeam(u8 cursorPatternId, u8 excludeIndex) {
         oldTrigger = trigger;
 
         struct V9_Sprite attr;
-        attr.Y = g_TeamPos[currentIdx].y;
+        attr.Y = g_TeamPos[currentIdx].y+2;
         attr.X = g_TeamPos[currentIdx].x;
         attr.Pattern = cursorPatternId;
         attr.P = 0; 
@@ -293,7 +293,8 @@ void ShowMenu(){
         V9_SetSpriteP1(i, &attr);
 	}
 	
-	V9_SetScrollingBY(1);
+	//V9_SetScrollingBY(0);
+	V9_SetScrollingY(-1);
 
 	V9_SetDisplayEnable(FALSE);
 	V9_FillVRAM(V9_P1_PGT_B, 0x00, 128*212); // Clean layer A pattern
@@ -321,12 +322,17 @@ void ShowMenu(){
     g_MatchStatus=MATCH_SHOW_MENU;
     g_Team1PaletteId = SelectTeam(SPRITE_PLAYER, NO_VALUE);
 	
+	
+
 	for(u8 y=g_TeamGrayPos[g_Team1PaletteId].y;y<g_TeamGrayPos[g_Team1PaletteId].y+9;y++){
 		for(u8 x=g_TeamGrayPos[g_Team1PaletteId].x;x<g_TeamGrayPos[g_Team1PaletteId].x+10;x++){
 			V9_Poke16(V9_CellAddrP1A(x,y), 0);
 		}
 	}
 	
+	V9_SetScrollingBY(-1);
+	V9_SetScrollingY(-1);
+
 	MenuSpriteBlinking();
 
 
@@ -341,6 +347,8 @@ void ShowMenu(){
 		}
 	}
 
+	V9_SetScrollingBY(-1);
+	V9_SetScrollingY(-1);
 
 	MenuSpriteBlinking();
 
