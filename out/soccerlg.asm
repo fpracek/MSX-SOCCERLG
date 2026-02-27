@@ -22,6 +22,7 @@
 	.globl _TickGameFieldScrolling
 	.globl _MainSub
 	.globl _V9_SetPaletteEntry
+	.globl _V9_SetScrollingBY
 	.globl _V9_Poke16_CurrentAddr
 	.globl _V9_WriteVRAM_CurrentAddr
 	.globl _V9_FillVRAM16_CurrentAddr
@@ -2189,26 +2190,30 @@ _V9_InterruptVBlank::
 ;./soccerlg.c:448: ERROR: no line number 448 in file ./soccerlg.c
 	ld	a, (_g_FieldScrollingActionInProgress+0)
 	inc	a
-	ret	Z
+	jr	Z, 00104$
 ;./soccerlg.c:449: ERROR: no line number 449 in file ./soccerlg.c
 	ld	de, #_TickGameFieldScrolling
 	ld	a, #0x02
-;./soccerlg.c:454: ERROR: no line number 454 in file ./soccerlg.c
 	jp	_Trampoline_VOID
-;./soccerlg.c:456: ERROR: no line number 456 in file ./soccerlg.c
+00104$:
+;./soccerlg.c:452: ERROR: no line number 452 in file ./soccerlg.c
+	ld	hl, (_g_FieldCurrentYPosition)
+;./soccerlg.c:457: ERROR: no line number 457 in file ./soccerlg.c
+	jp	_V9_SetScrollingBY
+;./soccerlg.c:459: ERROR: no line number 459 in file ./soccerlg.c
 ;	---------------------------------
 ; Function InterruptHook
 ; ---------------------------------
 _InterruptHook::
-;./soccerlg.c:469: ERROR: no line number 469 in file ./soccerlg.c
+;./soccerlg.c:472: ERROR: no line number 472 in file ./soccerlg.c
 	in	a, (0x99)
 	in	a, (0x66)
 	out	(0x66), a
 	rra
 	call	c, _V9_InterruptVBlank
-;./soccerlg.c:470: ERROR: no line number 470 in file ./soccerlg.c
+;./soccerlg.c:473: ERROR: no line number 473 in file ./soccerlg.c
 	ret
-;./soccerlg.c:476: ERROR: no line number 476 in file ./soccerlg.c
+;./soccerlg.c:479: ERROR: no line number 479 in file ./soccerlg.c
 ;	---------------------------------
 ; Function Math_Abs32
 ; ---------------------------------
@@ -2232,20 +2237,20 @@ _Math_Abs32::
 ;	spillPairReg hl
 ;	spillPairReg hl
 	ret
-;./soccerlg.c:478: ERROR: no line number 478 in file ./soccerlg.c
+;./soccerlg.c:481: ERROR: no line number 481 in file ./soccerlg.c
 ;	---------------------------------
 ; Function GetTeamStats
 ; ---------------------------------
 _GetTeamStats::
 	ld	c, a
-;./soccerlg.c:479: ERROR: no line number 479 in file ./soccerlg.c
+;./soccerlg.c:482: ERROR: no line number 482 in file ./soccerlg.c
 	ld	a, #0x05
 	sub	a, c
 	jr	NC, 00102$
 	ld	de, #_g_TeamStats
 	ret
 00102$:
-;./soccerlg.c:480: ERROR: no line number 480 in file ./soccerlg.c
+;./soccerlg.c:483: ERROR: no line number 483 in file ./soccerlg.c
 	ld	b, #0x00
 	ld	l, c
 	ld	h, b
@@ -2255,22 +2260,22 @@ _GetTeamStats::
 	ld	de, #_g_TeamStats
 	add	hl, de
 	ex	de, hl
-;./soccerlg.c:481: ERROR: no line number 481 in file ./soccerlg.c
+;./soccerlg.c:484: ERROR: no line number 484 in file ./soccerlg.c
 	ret
-;./soccerlg.c:482: ERROR: no line number 482 in file ./soccerlg.c
+;./soccerlg.c:485: ERROR: no line number 485 in file ./soccerlg.c
 ;	---------------------------------
 ; Function PlaySounds
 ; ---------------------------------
 _PlaySounds::
-;./soccerlg.c:483: ERROR: no line number 483 in file ./soccerlg.c
+;./soccerlg.c:486: ERROR: no line number 486 in file ./soccerlg.c
 	ld	a, (_g_currentVGMPlayingSegment+0)
 	inc	a
 	ret	Z
-;./soccerlg.c:484: ERROR: no line number 484 in file ./soccerlg.c
+;./soccerlg.c:487: ERROR: no line number 487 in file ./soccerlg.c
 	ld	bc, #_g_Bank0Segment+1
 	ld	a, (bc)
 	ld	e, a
-;./soccerlg.c:485: ERROR: no line number 485 in file ./soccerlg.c
+;./soccerlg.c:488: ERROR: no line number 488 in file ./soccerlg.c
 	ld	a, (_g_currentVGMPlayingSegment+0)
 	ld	d, a
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
@@ -2278,7 +2283,7 @@ _PlaySounds::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), d
-;./soccerlg.c:486: ERROR: no line number 486 in file ./soccerlg.c
+;./soccerlg.c:489: ERROR: no line number 489 in file ./soccerlg.c
 	push	bc
 	push	de
 	call	_VGM_Decode
@@ -2290,7 +2295,7 @@ _PlaySounds::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x39
-;./soccerlg.c:488: ERROR: no line number 488 in file ./soccerlg.c
+;./soccerlg.c:491: ERROR: no line number 491 in file ./soccerlg.c
 	push	bc
 	push	de
 	call	_ayFX_Update
@@ -2303,15 +2308,15 @@ _PlaySounds::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), e
-;./soccerlg.c:490: ERROR: no line number 490 in file ./soccerlg.c
-;./soccerlg.c:492: ERROR: no line number 492 in file ./soccerlg.c
+;./soccerlg.c:493: ERROR: no line number 493 in file ./soccerlg.c
+;./soccerlg.c:495: ERROR: no line number 495 in file ./soccerlg.c
 	ret
-;./soccerlg.c:496: ERROR: no line number 496 in file ./soccerlg.c
+;./soccerlg.c:499: ERROR: no line number 499 in file ./soccerlg.c
 ;	---------------------------------
 ; Function main
 ; ---------------------------------
 _main::
-;./soccerlg.c:497: ERROR: no line number 497 in file ./soccerlg.c
+;./soccerlg.c:500: ERROR: no line number 500 in file ./soccerlg.c
 	ld	bc, #_InterruptHook
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h:37: ERROR: no line number 37 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h
 	ld	hl, #0xfd9a
@@ -2321,7 +2326,7 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h:62: ERROR: no line number 62 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h
 	ld	l, #0x9f
 	ld	(hl), #0xc9
-;./soccerlg.c:499: ERROR: no line number 499 in file ./soccerlg.c
+;./soccerlg.c:502: ERROR: no line number 502 in file ./soccerlg.c
 	ld	hl, #_VGMNotification
 	call	_VGM_SetNotifyCB
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
@@ -2330,7 +2335,7 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x39
-;./soccerlg.c:501: ERROR: no line number 501 in file ./soccerlg.c
+;./soccerlg.c:504: ERROR: no line number 504 in file ./soccerlg.c
 	ld	hl, #_g_Data_AYFX_Bank
 	call	_ayFX_InitBank
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:131: ERROR: no line number 131 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h
@@ -2339,10 +2344,10 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:124: ERROR: no line number 124 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h
 	ld	iy, #_ayFX_Mode
 	ld	0 (iy), #0x00
-;./soccerlg.c:504: ERROR: no line number 504 in file ./soccerlg.c
+;./soccerlg.c:507: ERROR: no line number 507 in file ./soccerlg.c
 	ld	de, #_MainSub
 	ld	a, #0x02
-;./soccerlg.c:505: ERROR: no line number 505 in file ./soccerlg.c
+;./soccerlg.c:508: ERROR: no line number 508 in file ./soccerlg.c
 	jp	_Trampoline_VOID
 	.area _CODE
 	.area _INITIALIZER

@@ -768,24 +768,56 @@ void TickBallFlying() {
 // +++ Active field zone +++
 void TickActiveFieldZone(){
 
-	// Disable auto-camera zone switching during presentation/cutscenes
-	if (g_MatchStatus != MATCH_IN_ACTION) return;
+    // If a zone transition is already happening (e.g. triggered by goal celebration), let it finish
+    if (g_FieldScrollingActionInProgress != NO_VALUE) return;
 
-    if (g_ActiveFieldZone == FIELD_CENTRAL_ZONE) {
-        // To North: Trigger at 165 (Screen Y ~40 in Center View 125)
-        if (g_Ball.Y < 165) g_FieldScrollingActionInProgress=FIELD_NORTH_ZONE;
+    // Continuous Ball Tracking
+    // Enable for BEFORE_KICK_OFF to ensure centering and stability
+    if (g_MatchStatus == MATCH_IN_ACTION || g_MatchStatus == MATCH_BALL_ON_GOALKEEPER || g_MatchStatus == MATCH_BEFORE_KICK_OFF) {
         
-        // To South: Trigger at 297 (Screen Y ~172 in Center View 125)
-        else if (g_Ball.Y > 297) g_FieldScrollingActionInProgress=FIELD_SOUTH_ZONE;
-    } 
-    else if (g_ActiveFieldZone == FIELD_NORTH_ZONE) {
-        // Return to Center: Trigger at 173 (Screen Y ~172 in North View 1)
-        if (g_Ball.Y > 173) g_FieldScrollingActionInProgress=FIELD_CENTRAL_ZONE;
+        // Calculate target scroll position to center the ball
+        // Screen Height is 212, so center is 106
+        i16 targetY = (i16)g_Ball.Y - 106;
+        
+        // Clamp to Field Boundaries
+        if (targetY < FIELD_TOP_Y) targetY = FIELD_TOP_Y;
+        if (targetY > FIELD_BOTTOM_Y) targetY = FIELD_BOTTOM_Y;
+        
+        // Smooth Scrolling (Proportional)
+        i16 diff = targetY - (i16)g_FieldCurrentYPosition;
+        
+        // SNAP LOGIC for Positioning Phase: If very close, lock it to prevent micro-jitter
+        if (g_MatchStatus == MATCH_BEFORE_KICK_OFF && diff > -2 && diff < 2) {
+             g_FieldCurrentYPosition = targetY;
+             // Update Zone and return immediately
+             if (g_FieldCurrentYPosition < 80) g_ActiveFieldZone = FIELD_NORTH_ZONE;
+             else if (g_FieldCurrentYPosition > 170) g_ActiveFieldZone = FIELD_SOUTH_ZONE;
+             else g_ActiveFieldZone = FIELD_CENTRAL_ZONE;
+             return;
+        }
+
+        // Deadzone to ignore dribble bobbing (approx +/- 4px) and prevent micro-jitter
+        if (diff > 6 || diff < -6) {
+             i16 move = diff / 8;
+             // Ensure minimum speed if outside deadzone to prevent asymptotic creeping
+             if (move == 0) move = (diff > 0) ? 1 : -1;
+             
+             g_FieldCurrentYPosition += move;
+        }
+        
+        // Clamp Result
+        if (g_FieldCurrentYPosition < FIELD_TOP_Y) g_FieldCurrentYPosition = FIELD_TOP_Y;
+        if (g_FieldCurrentYPosition > FIELD_BOTTOM_Y) g_FieldCurrentYPosition = FIELD_BOTTOM_Y;
+
+        // Apply Scroll
+        // Note: V9_SetScrollingBY is called in ISR using g_FieldCurrentYPosition
+        
+        // Update Zone variable for other logic (approximate)
+        if (g_FieldCurrentYPosition < 80) g_ActiveFieldZone = FIELD_NORTH_ZONE;
+        else if (g_FieldCurrentYPosition > 170) g_ActiveFieldZone = FIELD_SOUTH_ZONE;
+        else g_ActiveFieldZone = FIELD_CENTRAL_ZONE;
     }
-    else { // SOUTH
-        // Return to Center: Trigger at 290 (Screen Y ~40 in South View 250)
-        if (g_Ball.Y < 290) g_FieldScrollingActionInProgress=FIELD_CENTRAL_ZONE;
-    }
+
 	g_Ball.PreviousY=g_Ball.Y;
 }
 void TickUpdateTime(){

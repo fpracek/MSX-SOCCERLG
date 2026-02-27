@@ -448,6 +448,9 @@ void V9_InterruptVBlank(){
 	if (g_FieldScrollingActionInProgress != NO_VALUE) {
 		Trampoline_VOID(2,TickGameFieldScrolling);
 	}
+    else {
+        V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
+    }
 	
 
 	

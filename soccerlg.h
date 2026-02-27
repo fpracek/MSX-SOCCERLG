@@ -206,7 +206,7 @@ extern bool             g_PonPonGirlsAreVisible;
 
 #define FIELD_TOP_Y                         0
 #define FIELD_BOTTOM_Y                      250
-#define FIELD_CENTRAL_Y                     125
+#define FIELD_CENTRAL_Y                     137
 
 #define DIRECTION_NONE  			        0
 #define DIRECTION_UP    			        1
