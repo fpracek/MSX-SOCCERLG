@@ -449,7 +449,9 @@ void V9_InterruptVBlank(){
 		Trampoline_VOID(2,TickGameFieldScrolling);
 	}
     else {
-        V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
+		 if(g_MatchStatus!=MATCH_BEFORE_KICK_OFF){
+        	V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
+		}
     }
 	
 

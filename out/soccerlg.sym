@@ -7,16 +7,16 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  0 _GetTeamStats                                                   0000086A GR
-  0 _InterruptHook                                                  00000849 GR
+  0 _GetTeamStats                                                   0000086F GR
+  0 _InterruptHook                                                  0000084E GR
   0 _LoadMsxVdpFonts                                                000003AF GR
     _MainSub                                                        ******** GX
-  0 _Math_Abs32                                                     00000854 GR
+  0 _Math_Abs32                                                     00000859 GR
     _PCM_Play_11K                                                   ******** GX
     _PSG_Apply                                                      ******** GX
   0 _PlayAyFx                                                       000002DF GR
   0 _PlayPCM                                                        000001F2 GR
-  0 _PlaySounds                                                     00000881 GR
+  0 _PlaySounds                                                     00000886 GR
   0 _PlayVGM                                                        00000308 GR
     _Print_SetTextFont                                              ******** GX
     _TickGameFieldScrolling                                         ******** GX
@@ -459,7 +459,7 @@ Symbol Table
   2 _g_peopleState                                                  0000003E GR
   2 _g_ponPonGirlsInitailized                                       0000003F GR
   2 _g_ponPonPatternIndex                                           0000003C GR
-  0 _main                                                           000008B4 GR
+  0 _main                                                           000008B9 GR
 
 
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 9
@@ -467,7 +467,7 @@ Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size      8EF   flags    0
+   0 _CODE                                      size      8F4   flags    0
    1 _DATA                                      size      18D   flags    0
    2 _INITIALIZED                               size       46   flags    0
    3 _DABS                                      size        0   flags    8

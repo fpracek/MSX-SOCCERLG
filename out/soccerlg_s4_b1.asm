@@ -4417,15 +4417,15 @@ _TickActiveFieldZone::
 	ld	l, d
 ;	spillPairReg hl
 ;	spillPairReg hl
-	ld	a, #0xfa
+	ld	a, #0x18
 	cp	a, b
-	ld	a, #0x00
+	ld	a, #0x01
 	sbc	a, l
 	jp	PO, 00236$
 	xor	a, #0x80
 00236$:
 	jp	P, 00106$
-	ld	de, #0x00fa
+	ld	de, #0x0118
 00106$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s4_b1.c:787: i16 diff = targetY - (i16)g_FieldCurrentYPosition;
 	ld	hl, (_g_FieldCurrentYPosition)
@@ -4567,16 +4567,16 @@ _TickActiveFieldZone::
 	ld	(_g_FieldCurrentYPosition), hl
 00123$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s4_b1.c:810: if (g_FieldCurrentYPosition > FIELD_BOTTOM_Y) g_FieldCurrentYPosition = FIELD_BOTTOM_Y;
-	ld	a, #0xfa
+	ld	a, #0x18
 	ld	iy, #_g_FieldCurrentYPosition
 	cp	a, 0 (iy)
-	ld	a, #0x00
+	ld	a, #0x01
 	sbc	a, 1 (iy)
 	jp	PO, 00241$
 	xor	a, #0x80
 00241$:
 	jp	P, 00125$
-	ld	hl, #0x00fa
+	ld	hl, #0x0118
 	ld	(_g_FieldCurrentYPosition), hl
 00125$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s4_b1.c:816: if (g_FieldCurrentYPosition < 80) g_ActiveFieldZone = FIELD_NORTH_ZONE;

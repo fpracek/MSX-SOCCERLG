@@ -378,11 +378,11 @@
     0000002D                        378 00107$:
     0000002D 2Ar00r00         [16]  379 	ld	hl, (_g_FieldCurrentYPosition)
     00000030 7D               [ 4]  380 	ld	a, l
-    00000031 D6 7D            [ 7]  381 	sub	a, #0x7d
+    00000031 D6 89            [ 7]  381 	sub	a, #0x89
     00000033 B4               [ 4]  382 	or	a, h
     00000034 28 25            [12]  383 	jr	Z, 00109$
                                     384 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:32: if (g_FieldCurrentYPosition < centerScroll) g_FieldCurrentYPosition++;
-    00000036 11 7D 00         [10]  385 	ld	de, #0x007d
+    00000036 11 89 00         [10]  385 	ld	de, #0x0089
     00000039 BF               [ 4]  386 	cp	a, a
     0000003A ED 52            [15]  387 	sbc	hl, de
     0000003C 30 0A            [12]  388 	jr	NC, 00105$
@@ -3270,7 +3270,7 @@
     00001572 77               [ 7] 3270 	ld	(hl), a
                                    3271 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:471: if (g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition++;
     00001573 3Ar00r00         [13] 3272 	ld	a, (_g_FieldCurrentYPosition+0)
-    00001576 D6 7D            [ 7] 3273 	sub	a, #0x7d
+    00001576 D6 89            [ 7] 3273 	sub	a, #0x89
     00001578 3Ar01r00         [13] 3274 	ld	a, (_g_FieldCurrentYPosition+1)
     0000157B 17               [ 4] 3275 	rla
     0000157C 3F               [ 4] 3276 	ccf
@@ -3299,7 +3299,7 @@
     000015A8 B7               [ 4] 3299 	or	a, a
     000015A9 CArB4r12         [10] 3300 	jp	Z, 00343$
     000015AC 3Ar00r00         [13] 3301 	ld	a, (_g_FieldCurrentYPosition+0)
-    000015AF D6 7D            [ 7] 3302 	sub	a, #0x7d
+    000015AF D6 89            [ 7] 3302 	sub	a, #0x89
     000015B1 3Ar01r00         [13] 3303 	ld	a, (_g_FieldCurrentYPosition+1)
     000015B4 17               [ 4] 3304 	rla
     000015B5 3F               [ 4] 3305 	ccf

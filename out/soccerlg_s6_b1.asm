@@ -378,11 +378,11 @@ _PenaltyShots::
 00107$:
 	ld	hl, (_g_FieldCurrentYPosition)
 	ld	a, l
-	sub	a, #0x7d
+	sub	a, #0x89
 	or	a, h
 	jr	Z, 00109$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:32: if (g_FieldCurrentYPosition < centerScroll) g_FieldCurrentYPosition++;
-	ld	de, #0x007d
+	ld	de, #0x0089
 	cp	a, a
 	sbc	hl, de
 	jr	NC, 00105$
@@ -3270,7 +3270,7 @@ _PenaltyShots::
 	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:471: if (g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition++;
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0x7d
+	sub	a, #0x89
 	ld	a, (_g_FieldCurrentYPosition+1)
 	rla
 	ccf
@@ -3299,7 +3299,7 @@ _PenaltyShots::
 	or	a, a
 	jp	Z, 00343$
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0x7d
+	sub	a, #0x89
 	ld	a, (_g_FieldCurrentYPosition+1)
 	rla
 	ccf

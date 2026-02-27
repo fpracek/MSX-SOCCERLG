@@ -934,7 +934,7 @@ _TickGoalCelebration::
 	ld	a, (hl)
 	ld	-1 (ix), a
 	ld	a, -2 (ix)
-	sub	a, #0x7d
+	sub	a, #0x89
 	ld	a, -1 (ix)
 	sbc	a, #0x00
 	jr	NC, 00107$

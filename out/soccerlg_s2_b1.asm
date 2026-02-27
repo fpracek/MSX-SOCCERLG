@@ -1008,7 +1008,7 @@ _TickGameFieldScrolling::
 00104$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:159: if (g_FieldCurrentYPosition != FIELD_CENTRAL_Y) {
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0x7d
+	sub	a, #0x89
 	ld	iy, #_g_FieldCurrentYPosition
 	or	a, 1 (iy)
 	jr	Z, 00113$
@@ -1017,7 +1017,7 @@ _TickGameFieldScrolling::
 	ld	c, a
 	ld	b, #0x00
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:160: if (g_FieldCurrentYPosition > FIELD_CENTRAL_Y) {
-	ld	a, #0x7d
+	ld	a, #0x89
 	cp	a, 0 (iy)
 	ld	a, #0x00
 	sbc	a, 1 (iy)
@@ -1036,14 +1036,14 @@ _TickGameFieldScrolling::
 	ld	(hl), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:162: if(g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition = FIELD_CENTRAL_Y;
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0x7d
+	sub	a, #0x89
 	ld	a, (_g_FieldCurrentYPosition+1)
 	rla
 	ccf
 	rra
 	sbc	a, #0x80
 	jr	NC, 00118$
-	ld	hl, #0x007d
+	ld	hl, #0x0089
 	ld	(_g_FieldCurrentYPosition), hl
 	jp	00118$
 00110$:
@@ -1056,7 +1056,7 @@ _TickGameFieldScrolling::
 	adc	a, 1 (iy)
 	ld	(_g_FieldCurrentYPosition+1), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:166: if(g_FieldCurrentYPosition > FIELD_CENTRAL_Y) g_FieldCurrentYPosition = FIELD_CENTRAL_Y;
-	ld	a, #0x7d
+	ld	a, #0x89
 	cp	a, 0 (iy)
 	ld	a, #0x00
 	sbc	a, 1 (iy)
@@ -1064,7 +1064,7 @@ _TickGameFieldScrolling::
 	xor	a, #0x80
 00186$:
 	jp	P, 00118$
-	ld	hl, #0x007d
+	ld	hl, #0x0089
 	ld	(_g_FieldCurrentYPosition), hl
 	jp	00118$
 00113$:
@@ -1091,15 +1091,15 @@ _TickGameFieldScrolling::
 	ld	(_g_FieldCurrentYPosition+1), a
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:177: if (g_FieldCurrentYPosition >= FIELD_BOTTOM_Y) {
 	ld	a, (_g_FieldCurrentYPosition+0)
-	sub	a, #0xfa
+	sub	a, #0x18
 	ld	a, (_g_FieldCurrentYPosition+1)
 	rla
 	ccf
 	rra
-	sbc	a, #0x80
+	sbc	a, #0x81
 	jr	C, 00118$
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:178: g_FieldCurrentYPosition = FIELD_BOTTOM_Y;
-	ld	hl, #0x00fa
+	ld	hl, #0x0118
 	ld	(_g_FieldCurrentYPosition), hl
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:179: g_ActiveFieldZone = FIELD_SOUTH_ZONE;
 	ld	hl, #_g_ActiveFieldZone

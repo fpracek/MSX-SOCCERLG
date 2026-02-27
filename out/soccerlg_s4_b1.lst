@@ -4423,15 +4423,15 @@
     0000171B 6A               [ 4] 4417 	ld	l, d
                                    4418 ;	spillPairReg hl
                                    4419 ;	spillPairReg hl
-    0000171C 3E FA            [ 7] 4420 	ld	a, #0xfa
+    0000171C 3E 18            [ 7] 4420 	ld	a, #0x18
     0000171E B8               [ 4] 4421 	cp	a, b
-    0000171F 3E 00            [ 7] 4422 	ld	a, #0x00
+    0000171F 3E 01            [ 7] 4422 	ld	a, #0x01
     00001721 9D               [ 4] 4423 	sbc	a, l
     00001722 E2r27r17         [10] 4424 	jp	PO, 00236$
     00001725 EE 80            [ 7] 4425 	xor	a, #0x80
     00001727                       4426 00236$:
     00001727 F2r2Dr17         [10] 4427 	jp	P, 00106$
-    0000172A 11 FA 00         [10] 4428 	ld	de, #0x00fa
+    0000172A 11 18 01         [10] 4428 	ld	de, #0x0118
     0000172D                       4429 00106$:
                                    4430 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s4_b1.c:787: i16 diff = targetY - (i16)g_FieldCurrentYPosition;
     0000172D 2Ar00r00         [16] 4431 	ld	hl, (_g_FieldCurrentYPosition)
@@ -4573,16 +4573,16 @@
     00001823 22r00r00         [16] 4567 	ld	(_g_FieldCurrentYPosition), hl
     00001826                       4568 00123$:
                                    4569 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s4_b1.c:810: if (g_FieldCurrentYPosition > FIELD_BOTTOM_Y) g_FieldCurrentYPosition = FIELD_BOTTOM_Y;
-    00001826 3E FA            [ 7] 4570 	ld	a, #0xfa
+    00001826 3E 18            [ 7] 4570 	ld	a, #0x18
     00001828 FD 21r00r00      [14] 4571 	ld	iy, #_g_FieldCurrentYPosition
     0000182C FD BE 00         [19] 4572 	cp	a, 0 (iy)
-    0000182F 3E 00            [ 7] 4573 	ld	a, #0x00
+    0000182F 3E 01            [ 7] 4573 	ld	a, #0x01
     00001831 FD 9E 01         [19] 4574 	sbc	a, 1 (iy)
     00001834 E2r39r18         [10] 4575 	jp	PO, 00241$
     00001837 EE 80            [ 7] 4576 	xor	a, #0x80
     00001839                       4577 00241$:
     00001839 F2r42r18         [10] 4578 	jp	P, 00125$
-    0000183C 21 FA 00         [10] 4579 	ld	hl, #0x00fa
+    0000183C 21 18 01         [10] 4579 	ld	hl, #0x0118
     0000183F 22r00r00         [16] 4580 	ld	(_g_FieldCurrentYPosition), hl
     00001842                       4581 00125$:
                                    4582 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s4_b1.c:816: if (g_FieldCurrentYPosition < 80) g_ActiveFieldZone = FIELD_NORTH_ZONE;
