@@ -3719,9 +3719,9 @@ _TeamVictory::
 	inc	c
 	jp	00178$
 00104$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:527: PlayVGM(VGM_PUBLIC_GOAL);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:527: PlayVGM(VGM_VICTORY);
 	push	de
-	ld	a, #0x03
+	ld	a, #0x06
 	call	_PlayVGM
 	pop	de
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:528: while (true) { 

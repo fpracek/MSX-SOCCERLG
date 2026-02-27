@@ -144,7 +144,7 @@ extern bool             g_PonPonGirlsAreVisible;
 #define VGM_PUBLIC_GOAL                     3
 #define VGM_PUBLIC_PRESENTATION             4
 #define VGM_REFEERER                 		5
-#define VGM_PENALTY_START					6
+#define VGM_VICTORY							6
 
 #define AYFX_TEAM_SELECTION					6
 #define AYFX_BALL							5

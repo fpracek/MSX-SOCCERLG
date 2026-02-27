@@ -109,7 +109,8 @@ RawFiles = [
     { segment:95, file:"vgm/vgm_game_melody.vgm" },
     { segment:100, file:"vgm/vgm_public_goal.vgm" },
     { segment:104, file:"vgm/vgm_public_presentation.vgm" },
-    { segment:108, file:"vgm/vgm_refereer.vgm" }
+    { segment:108, file:"vgm/vgm_refereer.vgm" },
+    { segment:110, file:"vgm/vgm_victory.vgm" }
 ];
 
 //-- Size of the final disk (.DSK file). Can be "360K" or "720K" (string)
@@ -177,7 +178,7 @@ BuildLibrary = true;
 // CompileOpt = "";
 
 //-- Skip file if compile data (REL) is newer than the source code (boolean)
-CompileSkipOld = true;
+//CompileSkipOld = true;
 
 //-- Additionnal link options (string)
 // LinkOpt = "";

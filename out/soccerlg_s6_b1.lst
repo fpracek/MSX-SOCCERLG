@@ -3722,9 +3722,9 @@
     00001781 0C               [ 4] 3719 	inc	c
     00001782 C3r67r17         [10] 3720 	jp	00178$
     00001785                       3721 00104$:
-                                   3722 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:527: PlayVGM(VGM_PUBLIC_GOAL);
+                                   3722 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:527: PlayVGM(VGM_VICTORY);
     00001785 D5               [11] 3723 	push	de
-    00001786 3E 03            [ 7] 3724 	ld	a, #0x03
+    00001786 3E 06            [ 7] 3724 	ld	a, #0x06
     00001788 CDr00r00         [17] 3725 	call	_PlayVGM
     0000178B D1               [10] 3726 	pop	de
                                    3727 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s6_b1.c:528: while (true) { 

@@ -524,7 +524,7 @@ void TeamVictory(u8 teamId) {
 
     u16 timer = 0;
     u16 extraTime = 0;
-    PlayVGM(VGM_PUBLIC_GOAL);
+    PlayVGM(VGM_VICTORY);
     while (true) { 
         V9990_WaitSynch();
         timer++;

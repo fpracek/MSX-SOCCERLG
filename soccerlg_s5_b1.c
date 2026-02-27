@@ -957,7 +957,9 @@ void TimeUp(){
         while(g_LastTimeCounter+2<g_TimeCounter){
             V9990_WaitSynch();
         }
-        
+		V9990_PrintLayerAStringAtPos(14, 10, "TIME UP");
+    	for(u8 w=0; w<120; w++) V9990_WaitSynch();
+    	V9990_ClearTextFromLayerA(14, 10, 16);
         u8 winner = (g_Team1Score > g_Team2Score) ? TEAM_1 : TEAM_2;
         Trampoline_VOID_P1(6,TeamVictory,winner);
     }

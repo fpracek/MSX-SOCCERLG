@@ -140,7 +140,8 @@ const struct MusicEntry g_MusicEntry[] =
 	{ "Game melody", 0x8000 + VGM_GAME_MELODY_VGM_REL,     VGM_GAME_MELODY_VGM_SEG },
 	{ "Public goal", 0x8000 + VGM_PUBLIC_GOAL_VGM_REL,     VGM_PUBLIC_GOAL_VGM_SEG },
 	{ "Public presentation", 0x8000 + VGM_PUBLIC_PRESENTATION_VGM_REL,     VGM_PUBLIC_PRESENTATION_VGM_SEG },
-	{ "Refereer", 0x8000 + VGM_REFEREER_VGM_REL,     VGM_REFEREER_VGM_SEG }
+	{ "Refereer", 0x8000 + VGM_REFEREER_VGM_REL,     VGM_REFEREER_VGM_SEG },
+	{ "Victory", 0x8000 + VGM_VICTORY_VGM_REL,     VGM_VICTORY_VGM_SEG }
 };
 
 // -----------------------------
