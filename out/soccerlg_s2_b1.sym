@@ -12,8 +12,8 @@ Symbol Table
   7 _GetClosestPlayerToBall                                         0000097B GR
   7 _GetJoystickDirection                                           00000017 GR
     _GetNoMovingPlayerPatternId                                     ******** GX
-  7 _GetPatternIdByPoseAndDirection                                 00003400 GR
-  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1609           0000344C R
+  7 _GetPatternIdByPoseAndDirection                                 00003448 GR
+  7 _GetPatternIdByPoseAndDirection_k_MovePats_65537_1611           00003494 R
   7 _GetPlayerIdByRole                                              00000920 GR
     _GetTeamStats                                                   ******** GX
   7 _GoalkeeperWithBall                                             0000244D GR
@@ -34,7 +34,7 @@ Symbol Table
     _Print_DrawText                                                 ******** GX
     _Print_SetColor                                                 ******** GX
   7 _PutBallOnPlayerFeet                                            00000ADC GR
-  7 _PutPlayerSprite                                                00003075 GR
+  7 _PutPlayerSprite                                                000030BD GR
     _PutPonPonGirlSprite                                            ******** GX
   7 _SetPlayerBallPossession                                        00000A9E GR
     _SetPlayerTarget                                                ******** GX
@@ -72,7 +72,7 @@ Symbol Table
     _Trampoline_VOID                                                ******** GX
     _Trampoline_VOID_P1                                             ******** GX
     _UpdatePassTarget                                               ******** GX
-  7 _UpdatePlayerPatternByDirection                                 00003333 GR
+  7 _UpdatePlayerPatternByDirection                                 0000337B GR
     _UpdateSpritesPositions                                         ******** GX
     _V9990_ClearTextFromLayerA                                      ******** GX
     _V9990_InitMenuLayers                                           ******** GX
@@ -417,7 +417,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size       2C   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG2                                      size     345E   flags    0
+   7 _SEG2                                      size     34A6   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 

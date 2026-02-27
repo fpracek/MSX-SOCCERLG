@@ -41,7 +41,7 @@ DEF l__SEG44 0x28A4
 DEF l__SEG50 0x28F4
 DEF l__SEG48 0x3320
 DEF l__SEG4 0x33A9
-DEF l__SEG2 0x345E
+DEF l__SEG2 0x34A6
 DEF l__SEG49 0x359A
 DEF l__SEG45 0x35D9
 DEF l__SEG47 0x376A
@@ -596,9 +596,9 @@ DEF _IsOffside 0x29DA2
 DEF _TickGoalKick 0x29E99
 DEF _GoalkeeperWithBall 0x2A44D
 DEF _TickPlayerToOwnTarget 0x2A65F
-DEF _PutPlayerSprite 0x2B075
-DEF _UpdatePlayerPatternByDirection 0x2B333
-DEF _GetPatternIdByPoseAndDirection 0x2B400
+DEF _PutPlayerSprite 0x2B0BD
+DEF _UpdatePlayerPatternByDirection 0x2B37B
+DEF _GetPatternIdByPoseAndDirection 0x2B448
 DEF _V9990_InitPalette 0x38000
 DEF _g_GirlPatterns 0x38065
 DEF _g_PonPonGirlsPos 0x3806E

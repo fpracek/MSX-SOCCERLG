@@ -50,7 +50,7 @@ Area                                    Addr        Size        Decimal Bytes (A
      000028F4  l__SEG50                        
      00003320  l__SEG48                        
      000033A9  l__SEG4                         
-     0000345E  l__SEG2                         
+     000034A6  l__SEG2                         
      0000359A  l__SEG49                        
      000035D9  l__SEG45                        
      0000376A  l__SEG47                        
@@ -736,7 +736,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_SEG2                               00028000    0000345E =       13406. bytes (REL,CON)
+_SEG2                               00028000    000034A6 =       13478. bytes (REL,CON)
 
       Value  Global                              Global Defined In Module
       -----  --------------------------------   ------------------------
@@ -761,9 +761,9 @@ _SEG2                               00028000    0000345E =       13406. bytes (R
      00029E99  _TickGoalKick                      soccerlg_s2_b1
      0002A44D  _GoalkeeperWithBall                soccerlg_s2_b1
      0002A65F  _TickPlayerToOwnTarget             soccerlg_s2_b1
-     0002B075  _PutPlayerSprite                   soccerlg_s2_b1
-     0002B333  _UpdatePlayerPatternByDirection    soccerlg_s2_b1
-     0002B400  _GetPatternIdByPoseAndDirection    soccerlg_s2_b1
+     0002B0BD  _PutPlayerSprite                   soccerlg_s2_b1
+     0002B37B  _UpdatePlayerPatternByDirection    soccerlg_s2_b1
+     0002B448  _GetPatternIdByPoseAndDirection    soccerlg_s2_b1
 ASxxxx Linker V03.00 + NoICE + sdld,  page 19.
 Hexadecimal  [32-Bits]
 

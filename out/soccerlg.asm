@@ -728,7 +728,7 @@ _g_TeamStats:
 	.db #0x05	; 5
 	.db #0x05	; 5
 	.db #0x0e	; 14
-	.db #0x06	; 6
+	.db #0x07	; 7
 	.db #0x0f	; 15
 	.db #0x08	; 8
 	.db #0x09	; 9
@@ -738,7 +738,7 @@ _g_TeamStats:
 	.db #0x04	; 4
 	.db #0x05	; 5
 	.db #0x10	; 16
-	.db #0x06	; 6
+	.db #0x07	; 7
 	.db #0x0f	; 15
 	.db #0x08	; 8
 	.db #0x09	; 9

@@ -1409,8 +1409,18 @@ void TickPlayerToOwnTarget(){
                     step = 1; 
                 }
                 else if (speed == 4) { if ((tick % 4) != 3) move = true; }
-				else if (speed >= 6) { 
-					// Fast: 1.5px/frame (Alternating 1 and 2 pixels)
+                else if (speed == 6) {
+                    // 1.25 px/frame (5px in 4 frames)
+                    move = true;
+                    step = ((tick % 4) == 0) ? 2 : 1;
+                }
+                else if (speed == 7) {
+                    // 1.33 px/frame (4px in 3 frames)
+                    move = true;
+                    step = ((tick % 3) == 0) ? 2 : 1;
+                }
+				else if (speed >= 8) { 
+					// Very Fast: 1.5px/frame (Alternating 1 and 2 pixels)
 					move = true;
 					step = ((tick % 2) == 0) ? 2 : 1;
 				}
