@@ -1975,9 +1975,9 @@ _TickShotCursor::
 	ld	a, c
 	or	a, a
 	jr	Z, 00113$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:461: int screenY = (FIELD_BOUND_Y_TOP - 30) - g_FieldCurrentYPosition;
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:461: int screenY = (FIELD_BOUND_Y_TOP + 14) - g_FieldCurrentYPosition;
 	ld	hl, #_g_FieldCurrentYPosition
-	ld	a, #0x14
+	ld	a, #0x40
 	sub	a, (hl)
 	inc	hl
 	ld	c, a
@@ -2024,8 +2024,8 @@ _TickShotCursor::
 	and	a, #0xfc
 	or	a, e
 	ld	(hl), a
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:471: attr.Pattern = SPRITE_DOWN_ARROW;
-	ld	-3 (ix), #0x79
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:471: attr.Pattern = SPRITE_UP_ARROW;
+	ld	-3 (ix), #0x75
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s2_b1.c:472: attr.P = 1; 
 	ld	hl,#0x3
 	add	hl,sp

@@ -80,7 +80,8 @@ ROMSize = 4096;
 //-- Postpone the ROM startup to let the other ROMs initialize like Disk controller or Network cartridge (boolean)
 // ROMDelayBoot = false;
 
-//-- Add a ROM signature to help flasher and emulator to detect the ROM type properly (boolean)
+//-- Add a ROM signature to help flasher and emulator to detect the ROM type properly (bool
+// ean)
 AddROMSignature = true;
 
 //-- Select RAM in slot 0 and install ISR there (boolean). For MSX with at least 64 KB of RAM
@@ -178,7 +179,7 @@ BuildLibrary = true;
 // CompileOpt = "";
 
 //-- Skip file if compile data (REL) is newer than the source code (boolean)
-SCompileSkipOld = true;
+CompileSkipOld = true;
 
 //-- Additionnal link options (string)
 // LinkOpt = "";

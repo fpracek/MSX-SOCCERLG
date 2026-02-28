@@ -302,6 +302,7 @@ extern bool             g_PonPonGirlsAreVisible;
 #define PLAYER_POSE_CELEBRATION_FRONT_2 	49
 
 #define SPRITE_DOWN_ARROW					121
+#define SPRITE_UP_ARROW						117
 
 #define SPRITE_PLAYER						245
 #define SPRITE_CPU                          245

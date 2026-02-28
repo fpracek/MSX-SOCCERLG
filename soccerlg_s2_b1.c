@@ -458,7 +458,7 @@ void TickShotCursor() {
     struct V9_Sprite attr;
     if (show) {
         // Calculate Screen Y
-        int screenY = (FIELD_BOUND_Y_TOP - 30) - g_FieldCurrentYPosition;
+        int screenY = (FIELD_BOUND_Y_TOP + 14) - g_FieldCurrentYPosition;
         
         // Hide if scrolled off
         if (screenY < -16 || screenY > 212) {
@@ -468,7 +468,7 @@ void TickShotCursor() {
         }
         
         attr.X = (u8)g_ShotCursorX;
-        attr.Pattern = SPRITE_DOWN_ARROW;
+        attr.Pattern = SPRITE_UP_ARROW;
         attr.P = 1; 
         attr.SC = 0; 
         
