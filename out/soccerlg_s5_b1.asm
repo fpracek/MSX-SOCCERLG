@@ -787,14 +787,14 @@ _TickAI::
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
 	jr	NC, 00165$
 	ld	l, -15 (ix)
 	ld	h, -14 (ix)
-	ld	(hl), #0xae
+	ld	(hl), #0xb3
 	inc	hl
 	ld	(hl), #0x01
 00165$:
@@ -1446,7 +1446,7 @@ _TickAI::
 	ld	-5 (ix), a
 	ld	a, -16 (ix)
 	ld	-4 (ix), a
-	ld	a, #0x54
+	ld	a, #0x59
 	cp	a, -5 (ix)
 	ld	a, #0x01
 	sbc	a, -4 (ix)
@@ -1454,7 +1454,7 @@ _TickAI::
 	ld	-6 (ix), #0x01
 00264$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:271: if (g_Players[playerId].Y > (FIELD_BOUND_Y_BOTTOM - 60)) inDangerousZone = true;
-	ld	a, #0x72
+	ld	a, #0x77
 	cp	a, -5 (ix)
 	ld	a, #0x01
 	sbc	a, -4 (ix)
@@ -1462,7 +1462,7 @@ _TickAI::
 	ld	-2 (ix), #0x01
 00266$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:272: goalTargetY = FIELD_BOUND_Y_BOTTOM + 40; 
-	ld	-5 (ix), #0xd6
+	ld	-5 (ix), #0xdb
 	ld	-4 (ix), #0x01
 00269$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:276: if (g_Players[playerId].Role == PLAYER_ROLE_GOALKEEPER) {
@@ -1520,7 +1520,7 @@ _TickAI::
 	ld	-8 (ix), a
 	ld	a, -16 (ix)
 	ld	-7 (ix), a
-	ld	a, #0x9a
+	ld	a, #0x9f
 	cp	a, -8 (ix)
 	ld	a, #0x01
 	sbc	a, -7 (ix)
@@ -4254,12 +4254,12 @@ _TickAI::
 	ld	-5 (ix), h
 	ld	c, l
 	ld	b, h
-	ld	a, #0xa4
+	ld	a, #0xa9
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
 	jr	NC, 00609$
-	ld	-6 (ix), #0xa4
+	ld	-6 (ix), #0xa9
 	ld	-5 (ix), #0x01
 00609$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s5_b1.c:814: g_Players[playerId].TargetY = defenseLineY; 
@@ -5097,12 +5097,12 @@ _TickAI::
 	inc	hl
 	ld	b, (hl)
 	dec	hl
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
 	jr	NC, 00719$
-	ld	(hl), #0xae
+	ld	(hl), #0xb3
 	inc	hl
 	ld	(hl), #0x01
 00719$:
@@ -5584,7 +5584,7 @@ _GetOffsideLineY::
 	ld	a, b
 	or	a, c
 	jr	NZ, 00130$
-	ld	bc, #0x01ae
+	ld	bc, #0x01b3
 00130$:
 	ld	e, c
 	ld	d, b

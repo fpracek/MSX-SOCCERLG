@@ -88,6 +88,7 @@ i8              g_ShotCursorDir = 2;
 u8              g_currentVGMPlayingSegment=NO_VALUE;
 u8				g_currentVGMPlayerSong;
 bool 			g_TimerActive = FALSE;
+bool  			g_VblankSuspended=FALSE;
 // -----------------
 // *** CONSTANTS ***
 // -----------------
@@ -450,7 +451,7 @@ void V9_InterruptVBlank(){
 		Trampoline_VOID(2,TickGameFieldScrolling);
 	}
     else {
-		 if(g_MatchStatus!=MATCH_BEFORE_KICK_OFF && g_MatchStatus!=MATCH_SHOW_MENU){
+		 if(!g_VblankSuspended && g_MatchStatus!=MATCH_BEFORE_KICK_OFF && g_MatchStatus!=MATCH_SHOW_MENU){
         	V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
 		}
     }

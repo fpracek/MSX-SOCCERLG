@@ -5646,12 +5646,12 @@ _TickGoalKick::
 	ld	-2 (ix), l
 	ld	-1 (ix), h
 	ex	de,hl
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, e
 	ld	a, #0x01
 	sbc	a, d
 	jr	NC, 00124$
-	ld	-2 (ix), #0xae
+	ld	-2 (ix), #0xb3
 	ld	-1 (ix), #0x01
 	jp	00124$
 00123$:
@@ -6621,7 +6621,7 @@ _GoalkeeperWithBall::
 	inc	hl
 	ld	b, (hl)
 	ld	a, c
-	sub	a, #0xaa
+	sub	a, #0xaf
 	ld	a, b
 	sbc	a, #0x01
 	jr	C, 00115$
@@ -7875,14 +7875,14 @@ _TickPlayerToOwnTarget::
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
 	jr	NC, 00235$
 	ld	l, -19 (ix)
 	ld	h, -18 (ix)
-	ld	(hl), #0xae
+	ld	(hl), #0xb3
 	inc	hl
 	ld	(hl), #0x01
 00235$:

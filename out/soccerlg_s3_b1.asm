@@ -921,10 +921,9 @@ _TickGoalCelebration::
 	ld	-11 (ix), c
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:119: u16 limitY_Top = FIELD_BOUND_Y_TOP;
 	ld	-10 (ix), #0x32
-	xor	a, a
-	ld	-9 (ix), a
+	ld	-9 (ix), #0
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:120: u16 limitY_Bottom = FIELD_BOUND_Y_BOTTOM;
-	ld	-8 (ix), #0xae
+	ld	-8 (ix), #0xb3
 	ld	-7 (ix), #0x01
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:122: if (g_Ball.Y < FIELD_CENTRAL_Y) { // Top Goal
 	ld	hl, #_g_Ball
@@ -944,7 +943,7 @@ _TickGoalCelebration::
 	jp	00200$
 00107$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:125: limitY_Top = FIELD_BOUND_Y_BOTTOM - 160;
-	ld	-10 (ix), #0x0e
+	ld	-10 (ix), #0x13
 	ld	-9 (ix), #0x01
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:133: for(u8 i=0; i<15; i++){
 00200$:
@@ -3069,14 +3068,14 @@ _TickTeamJoystick::
 	ld	e, (hl)
 	inc	hl
 	ld	b, (hl)
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, e
 	ld	a, #0x01
 	sbc	a, b
 	jr	NC, 00219$
 	ld	l, -15 (ix)
 	ld	h, -14 (ix)
-	ld	(hl), #0xae
+	ld	(hl), #0xb3
 	inc	hl
 	ld	(hl), #0x01
 00219$:
@@ -4019,14 +4018,14 @@ _TickTeamJoystick::
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, c
 	ld	a, #0x01
 	sbc	a, b
 	jr	NC, 00281$
 	ld	l, -15 (ix)
 	ld	h, -14 (ix)
-	ld	(hl), #0xae
+	ld	(hl), #0xb3
 	inc	hl
 	ld	(hl), #0x01
 00281$:
@@ -4232,7 +4231,7 @@ _CornerKick::
 	ld	de, #0x0032
 	jp	00158$
 00157$:
-	ld	de, #0x01ae
+	ld	de, #0x01b3
 00158$:
 	ld	-21 (ix), e
 	ld	-20 (ix), d
@@ -4359,7 +4358,7 @@ _CornerKick::
 	ld	bc, #0x005a
 	jp	00162$
 00161$:
-	ld	bc, #0x0186
+	ld	bc, #0x018b
 00162$:
 	ld	-17 (ix), c
 	ld	-16 (ix), b
@@ -4370,7 +4369,7 @@ _CornerKick::
 	ld	bc, #0x008c
 	jp	00164$
 00163$:
-	ld	bc, #0x0154
+	ld	bc, #0x0159
 00164$:
 	ld	-15 (ix), c
 	ld	-14 (ix), b
@@ -4381,7 +4380,7 @@ _CornerKick::
 	ld	bc, #0x00d2
 	jp	00166$
 00165$:
-	ld	bc, #0x010e
+	ld	bc, #0x0113
 00166$:
 	ld	-13 (ix), c
 	ld	-12 (ix), b
@@ -4389,7 +4388,7 @@ _CornerKick::
 	ld	a, -18 (ix)
 	or	a, a
 	jr	Z, 00167$
-	ld	bc, #0x014a
+	ld	bc, #0x014f
 	jp	00168$
 00167$:
 	ld	bc, #0x0096
@@ -4547,7 +4546,7 @@ _CornerKick::
 	ld	a, -18 (ix)
 	or	a, a
 	jr	Z, 00169$
-	ld	de, #0x019a
+	ld	de, #0x019f
 	jp	00170$
 00169$:
 	ld	de, #0x0046
@@ -5138,12 +5137,12 @@ _TickThrowIn::
 00107$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:926: if (g_Ball.Y > FIELD_BOUND_Y_BOTTOM) g_Ball.Y = FIELD_BOUND_Y_BOTTOM;
 	ld	hl, (#_g_Ball + 0)
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, l
 	ld	a, #0x01
 	sbc	a, h
 	jr	NC, 00109$
-	ld	hl, #0x01ae
+	ld	hl, #0x01b3
 	ld	(_g_Ball), hl
 00109$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:928: g_Ball.PossessionPlayerId = NO_VALUE;
@@ -5793,7 +5792,7 @@ _TickThrowIn::
 	ld	h, d
 ;	spillPairReg hl
 ;	spillPairReg hl
-	ld	a, #0xae
+	ld	a, #0xb3
 	cp	a, l
 	ld	a, #0x01
 	sbc	a, h
@@ -5801,7 +5800,7 @@ _TickThrowIn::
 	xor	a, #0x80
 00717$:
 	jp	P, 00155$
-	ld	de, #0x01ae
+	ld	de, #0x01b3
 00155$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:998: g_Players[pid].TargetY = (u16)ty;
 	ld	hl, #0x000e

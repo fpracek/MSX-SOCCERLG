@@ -31,7 +31,7 @@ void PenaltyShots() {
     while (g_FieldCurrentYPosition != centerScroll) {
         if (g_FieldCurrentYPosition < centerScroll) g_FieldCurrentYPosition++;
         else g_FieldCurrentYPosition--;
-        V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
+        //V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
         Trampoline_VOID(3,UpdateSpritesPositions);
         V9990_WaitSynch();
     }
@@ -209,7 +209,7 @@ void PenaltyShots() {
                 break;
             }
         }
-        
+        g_VblankSuspended=TRUE; 
         // Prepare for Shot
         g_Players[kickerId].Direction = DIRECTION_UP;
         g_Players[kickerId].PatternId = PLAYER_POSE_BACK;
@@ -401,6 +401,7 @@ void PenaltyShots() {
         g_BallIsVisible=FALSE;
 
         // --- WALK BACK LOOP ---
+        g_VblankSuspended=FALSE;
         // Set targets back to midfield slots
         if (kickerId < 7) {
              g_Players[kickerId].TargetY = 220 + (kickerId/4)*15; 
@@ -472,7 +473,7 @@ void PenaltyShots() {
             // Camera Scroll (Return to 137)
             if (g_FieldCurrentYPosition < FIELD_CENTRAL_Y) g_FieldCurrentYPosition++;
             
-            V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
+            //V9_SetScrollingBY((u16)g_FieldCurrentYPosition);
             Trampoline_VOID(3,UpdateSpritesPositions);
             
             if (kDone && gDone && rDone && g_FieldCurrentYPosition >= FIELD_CENTRAL_Y) break;

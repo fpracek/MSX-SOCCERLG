@@ -446,6 +446,7 @@ const u16* GetTeamPaletteById(u8 id){
 }
 // +++ Game start +++
 void GameStart(){
+	g_VblankSuspended=FALSE;
 	g_PonPonGirlsAreVisible=TRUE;
 	g_BallIsVisible=TRUE;
 	g_TimeCounter=0;
@@ -855,6 +856,7 @@ void TickUpdateTime(){
 	
 }
 void BallInGoal(u8 teamScored){
+	g_VblankSuspended=TRUE; 
 	g_Ball.Size=1;
 	// Placeholder for Goal Logic
 	V9990_PrintLayerAStringAtPos(12,18,"IN  GOAL");
@@ -888,6 +890,7 @@ void BallInGoal(u8 teamScored){
     g_Ball.ShotActive = 0;
     g_Ball.PassTargetPlayerId = NO_VALUE;
     g_Ball.PossessionPlayerId = NO_VALUE;
+	g_VblankSuspended=FALSE;
 }
 // +++ Goal kick +++
 void GoalKick(u8 teamId){
@@ -1173,6 +1176,9 @@ void TickGoalkeeperAnimation() {
                  // Add jitter
                  if (rnd & 1) tx += (rnd >> 2); else tx -= (rnd >> 2);
                  if (rnd & 2) ty += (rnd >> 2); else ty -= (rnd >> 2);
+				 // Centralize kick if too wide (Avoid touchlines)
+                 if (tx < 60) tx = 60 + (rnd % 10);
+                 if (tx > 180) tx = 180 - (rnd % 10);
             } else {
                  // Fallback Area (Midfield)
                  tx = FIELD_POS_X_CENTER + (rnd - 32);

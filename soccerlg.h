@@ -133,6 +133,7 @@ extern u16             	g_TimeCounter;
 extern u16				g_LastTimeCounter;
 extern bool             g_BallIsVisible;
 extern bool             g_PonPonGirlsAreVisible;
+extern bool				g_VblankSuspended;
 
 // ---------------
 // *** DEFINES ***
@@ -163,7 +164,7 @@ extern bool             g_PonPonGirlsAreVisible;
 #define FIELD_BOUND_X_LEFT                  10
 #define FIELD_BOUND_X_RIGHT                 236
 #define FIELD_BOUND_Y_TOP                   50
-#define FIELD_BOUND_Y_BOTTOM                430
+#define FIELD_BOUND_Y_BOTTOM                435
 
 #define PCM_CORNERKICK						0
 #define PCM_KICKOFF							1
