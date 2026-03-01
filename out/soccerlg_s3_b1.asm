@@ -6672,14 +6672,16 @@ _TickThrowIn::
 	ld	a, (_TickThrowIn_s_ThrowTargetId_65537_1356+0)
 	inc	a
 	jr	NZ, 00212$
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:1123: s_ThrowTargetId = GetClosestPlayerToBall(g_RestartKickTeamId, g_ThrowInPlayerId);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:1123: s_ThrowTargetId = Trampoline_U8_P2(2,GetClosestPlayerToBall,g_RestartKickTeamId, g_ThrowInPlayerId);
 	push	bc
 	ld	a, (_g_ThrowInPlayerId+0)
-	ld	l, a
-;	spillPairReg hl
-;	spillPairReg hl
+	ld	h, a
 	ld	a, (_g_RestartKickTeamId+0)
-	call	_GetClosestPlayerToBall
+	ld	l, a
+	push	hl
+	ld	de, #_GetClosestPlayerToBall
+	ld	a, #0x02
+	call	_Trampoline_U8_P2
 	pop	bc
 	ld	(_TickThrowIn_s_ThrowTargetId_65537_1356+0), a
 00212$:
@@ -6855,16 +6857,18 @@ _TickThrowIn::
 	ld	hl, #_TickThrowIn_s_ThrowTargetId_65537_1356
 	ld	(hl), c
 00235$:
-;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:1169: if (s_ThrowTargetId == NO_VALUE) s_ThrowTargetId = GetClosestPlayerToBall(g_RestartKickTeamId, g_ThrowInPlayerId);
+;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:1169: if (s_ThrowTargetId == NO_VALUE) s_ThrowTargetId = Trampoline_U8_P2(2,GetClosestPlayerToBall,g_RestartKickTeamId, g_ThrowInPlayerId);
 	ld	a, (_TickThrowIn_s_ThrowTargetId_65537_1356+0)
 	inc	a
 	jr	NZ, 00238$
 	ld	a, (_g_ThrowInPlayerId+0)
-	ld	l, a
-;	spillPairReg hl
-;	spillPairReg hl
+	ld	h, a
 	ld	a, (_g_RestartKickTeamId+0)
-	call	_GetClosestPlayerToBall
+	ld	l, a
+	push	hl
+	ld	de, #_GetClosestPlayerToBall
+	ld	a, #0x02
+	call	_Trampoline_U8_P2
 	ld	(_TickThrowIn_s_ThrowTargetId_65537_1356+0), a
 00238$:
 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\soccerlg/soccerlg_s3_b1.c:1172: if (g_Timer > 120) {

@@ -1120,7 +1120,7 @@ void TickThrowIn() {
                   if (s_ThrowTargetId == NO_VALUE && c1 != NO_VALUE) s_ThrowTargetId = c1;
                   // FALLBACK: If still no target, pick ANY teammate (excluding GK/Thrower)
                   if (s_ThrowTargetId == NO_VALUE) {
-                       s_ThrowTargetId = GetClosestPlayerToBall(g_RestartKickTeamId, g_ThrowInPlayerId);
+                       s_ThrowTargetId = Trampoline_U8_P2(2,GetClosestPlayerToBall,g_RestartKickTeamId, g_ThrowInPlayerId);
                   }
                   
                   // 3. Determine Control Type
@@ -1166,7 +1166,7 @@ void TickThrowIn() {
                        // --- CPU LOGIC ---
                        if (g_Timer > 100) {
                             if (s_ThrowTargetId == NO_VALUE && c1 != NO_VALUE) s_ThrowTargetId = c1; 
-                            if (s_ThrowTargetId == NO_VALUE) s_ThrowTargetId = GetClosestPlayerToBall(g_RestartKickTeamId, g_ThrowInPlayerId);
+                            if (s_ThrowTargetId == NO_VALUE) s_ThrowTargetId = Trampoline_U8_P2(2,GetClosestPlayerToBall,g_RestartKickTeamId, g_ThrowInPlayerId);
 
                             // Throw after delay
                             if (g_Timer > 120) {

@@ -55,6 +55,7 @@
 	.globl _g_PcmStartPlaying
 	.globl _g_History2
 	.globl _g_History1
+	.globl _g_FieldScrollingActionInProgress
 	.globl _g_LastTimeCounter
 	.globl _g_TimeCounter
 	.globl _g_BallIsVisible
@@ -77,7 +78,6 @@
 	.globl _g_ActiveFieldZone
 	.globl _g_FieldScrollSpeed
 	.globl _g_FieldCurrentYPosition
-	.globl _g_FieldScrollingActionInProgress
 	.globl _g_Timer
 	.globl _g_FrameCounter
 	.globl _g_VgmPublicPresentationEnded
@@ -410,8 +410,6 @@ _g_FrameCounter::
 	.ds 1
 _g_Timer::
 	.ds 1
-_g_FieldScrollingActionInProgress::
-	.ds 1
 _g_FieldCurrentYPosition::
 	.ds 2
 _g_FieldScrollSpeed::
@@ -460,6 +458,8 @@ _g_TimeCounter::
 	.ds 2
 _g_LastTimeCounter::
 	.ds 2
+_g_FieldScrollingActionInProgress::
+	.ds 1
 _g_History1::
 	.ds 20
 _g_History2::
@@ -2327,7 +2327,7 @@ _PlaySounds::
 ; Function main
 ; ---------------------------------
 _main::
-;./soccerlg.c:503: ERROR: no line number 503 in file ./soccerlg.c
+;./soccerlg.c:504: ERROR: no line number 504 in file ./soccerlg.c
 	ld	bc, #_InterruptHook
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h:37: ERROR: no line number 37 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h
 	ld	hl, #0xfd9a
@@ -2337,7 +2337,7 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h:62: ERROR: no line number 62 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios_hook.h
 	ld	l, #0x9f
 	ld	(hl), #0xc9
-;./soccerlg.c:505: ERROR: no line number 505 in file ./soccerlg.c
+;./soccerlg.c:506: ERROR: no line number 506 in file ./soccerlg.c
 	ld	hl, #_VGMNotification
 	call	_VGM_SetNotifyCB
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h:250: ERROR: no line number 250 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/rom_mapper.h
@@ -2346,7 +2346,7 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h:101: ERROR: no line number 101 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/system.h
 	ld	hl, #0x77ff
 	ld	(hl), #0x39
-;./soccerlg.c:507: ERROR: no line number 507 in file ./soccerlg.c
+;./soccerlg.c:508: ERROR: no line number 508 in file ./soccerlg.c
 	ld	hl, #_g_Data_AYFX_Bank
 	call	_ayFX_InitBank
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:131: ERROR: no line number 131 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h
@@ -2355,10 +2355,10 @@ _main::
 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h:124: ERROR: no line number 124 in file E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/ayfx/ayfx_player.h
 	ld	iy, #_ayFX_Mode
 	ld	0 (iy), #0x00
-;./soccerlg.c:510: ERROR: no line number 510 in file ./soccerlg.c
+;./soccerlg.c:513: ERROR: no line number 513 in file ./soccerlg.c
 	ld	de, #_MainSub
 	ld	a, #0x02
-;./soccerlg.c:511: ERROR: no line number 511 in file ./soccerlg.c
+;./soccerlg.c:514: ERROR: no line number 514 in file ./soccerlg.c
 	jp	_Trampoline_VOID
 	.area _CODE
 	.area _INITIALIZER
@@ -2370,6 +2370,8 @@ __xinit__g_TimeCounter:
 	.dw #0x0000
 __xinit__g_LastTimeCounter:
 	.dw #0x0000
+__xinit__g_FieldScrollingActionInProgress:
+	.db #0xff	; 255
 __xinit__g_History1:
 	.ascii "PLY:      "
 	.db 0x00

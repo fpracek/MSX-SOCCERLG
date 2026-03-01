@@ -42,7 +42,7 @@ bool   			g_FirstKickOff;
 bool 			g_VgmPublicPresentationEnded;
 u8				g_FrameCounter;
 u8       		g_Timer;
-u8              g_FieldScrollingActionInProgress;
+u8              g_FieldScrollingActionInProgress = NO_VALUE; // Initialize to prevent ISR from running logic before MainSub
 int             g_FieldCurrentYPosition;
 u8              g_FieldScrollSpeed;
 u8              g_ActiveFieldZone;
@@ -500,6 +500,7 @@ void PlaySounds(){
 // *** MAIN ***
 // ------------
 void main(){
+
 	Bios_SetHookDirectCallback(H_KEYI, InterruptHook);
 	Bios_ClearHook(H_TIMI);
 	VGM_SetNotifyCB(VGMNotification);
@@ -507,5 +508,7 @@ void main(){
 	ayFX_InitBank(g_Data_AYFX_Bank);
 	ayFX_SetChannel(PSG_CHANNEL_C);
 	ayFX_SetMode(AYFX_MODE_FIXED);
+
+
 	Trampoline_VOID(2,MainSub);
 }

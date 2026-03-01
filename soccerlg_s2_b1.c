@@ -112,6 +112,8 @@ void InitVariables(){
 	g_Ball.LastTouchTeamId = NO_VALUE;
 	g_Ball.ComingFromRestart = 0;
 	g_Ball.StealCooldown = 0;
+    g_FieldCurrentYPosition = 0; // Initialize to avoid garbage scroll in ISR
+    g_FieldScrollingActionInProgress = NO_VALUE;
 }
 
 // +++ Load presentation image +++
@@ -128,6 +130,7 @@ void LoadPresentation(){
 	
     g_MatchStatus=MATCH_PRESENTATION;
     g_Timer=0;
+    g_FieldCurrentYPosition = 0; // Ensure safe value before enabling ISR
     V9_SetDisplayEnable(TRUE);
 	V9_SetInterruptLine(71);
     V9_SetInterrupt(V9_INT_VBLANK);
@@ -138,7 +141,7 @@ void LoadPresentation(){
     }
 	g_TimerActive=FALSE;
     g_MatchStatus=MATCH_NOT_STARTED;
-   //////// V9_SetInterrupt(V9_INT_NONE);
+    V9_SetInterrupt(V9_INT_NONE);
     V9_SetDisplayEnable(FALSE);
     
 }
