@@ -306,19 +306,16 @@ void PenaltyShots() {
         
         if (kickingTeam == TEAM_1) {
             // CPU GK Logic
-            const TeamStats* stats = GetTeamStats(gkTeam);
-            u8 skill = stats->GkSkill; 
-            u8 rnd = g_FrameCounter % 100;
+            u8 gkCountryId = (gkTeam == TEAM_1) ? g_Team1PaletteId : g_Team2PaletteId;
             
-            // Probability to guess correctly
-            if (rnd < (33 + skill * 2)) {
-                gkChoice = shotDirIdx;
+            if (gkCountryId == TEAM_GER) {
+                 // Germany: 80% Save, 20% Random
+                 u8 rnd = g_FrameCounter % 100;
+                 if (rnd < 80) gkChoice = shotDirIdx; // Save
+                 else gkChoice = (g_FrameCounter * 7 + 3) % 3; // Random
             } else {
-                // Wrong guess
-                u8 wrong = (g_FrameCounter / 7) % 2;
-                if (shotDirIdx == 0) gkChoice = (wrong ? 1 : 2);
-                else if (shotDirIdx == 1) gkChoice = (wrong ? 0 : 2);
-                else gkChoice = (wrong ? 0 : 1);
+                 // Others: Random
+                 gkChoice = (g_FrameCounter * 7 + 3) % 3;
             }
         } else {
             // Player GK Logic

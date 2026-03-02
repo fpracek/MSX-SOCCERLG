@@ -321,6 +321,10 @@ void ShowMenu(){
 		}
 	}
 	V9990_LoadSprites();
+	
+	loop (i, 125)
+  		V9_SetSpriteEnableP1(i, FALSE);
+
 	V9_SetInterrupt(V9_INT_VBLANK); 
 	
 	V9_SetDisplayEnable(TRUE);
@@ -894,6 +898,8 @@ void BallInGoal(u8 teamScored){
 }
 // +++ Goal kick +++
 void GoalKick(u8 teamId){
+	g_VblankSuspended=TRUE; 
+	g_Ball.Size=1;
 	// Placeholder for Goal Kick Logic
 	V9990_PrintLayerAStringAtPos(10,18,"GOAL KICK");
 	PlayPCM(PCM_REFEREER);
@@ -909,6 +915,7 @@ void GoalKick(u8 teamId){
     // Detect Side based on Ball Position
     if (g_Ball.X < FIELD_POS_X_CENTER) g_GoalKickSide = CORNER_SIDE_LEFT;
     else g_GoalKickSide = CORNER_SIDE_RIGHT;
+	g_VblankSuspended=FALSE;
 }
 // +++ Throw in +++
 void BallThrowIn(u8 teamId){

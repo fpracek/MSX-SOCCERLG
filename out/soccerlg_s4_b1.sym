@@ -7,52 +7,52 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  7 _BallInGoal                                                     00001914 GR
-  7 _BallThrowIn                                                    00001A21 GR
+  7 _BallInGoal                                                     00001967 GR
+  7 _BallThrowIn                                                    00001A93 GR
     _CornerKick                                                     ******** GX
-  7 _GameStart                                                      00000968 GR
-  7 _GetBestPassTarget                                              000027C9 GR
+  7 _GameStart                                                      000009BB GR
+  7 _GetBestPassTarget                                              0000283B GR
     _GetClosestPlayerToBall                                         ******** GX
     _GetJoystickDirection                                           ******** GX
-  7 _GetNoMovingPlayerPatternId                                     00000A05 GR
-  7 _GetNumberString                                                000030CD GR
-  1 _GetNumberString_str_65536_1612                                 00000000 R
-  7 _GetTeamPaletteById                                             0000092D GR
+  7 _GetNoMovingPlayerPatternId                                     00000A58 GR
+  7 _GetNumberString                                                0000313F GR
+  1 _GetNumberString_str_65536_1622                                 00000000 R
+  7 _GetTeamPaletteById                                             00000980 GR
     _GetTeamStats                                                   ******** GX
-  7 _GoalKick                                                       000019C9 GR
+  7 _GoalKick                                                       00001A1C GR
     _GoalkeeperWithBall                                             ******** GX
     _InitPonPonGirls                                                ******** GX
     _IsTeamJoystickTriggerPressed                                   ******** GX
     _Math_Abs32                                                     ******** GX
   7 _MenuSpriteBlinking                                             000002F0 GR
-  7 _PerformShot                                                    00000A5D GR
+  7 _PerformShot                                                    00000AB0 GR
     _PlayAyFx                                                       ******** GX
     _PlayPCM                                                        ******** GX
     _PlayVGM                                                        ******** GX
-  7 _PrintTeamName                                                  00002FCD GR
+  7 _PrintTeamName                                                  0000303F GR
     _PutBallOnPlayerFeet                                            ******** GX
     _PutBallSprite                                                  ******** GX
-  7 _ResetBallInfo                                                  00003342 GR
+  7 _ResetBallInfo                                                  000033B4 GR
   7 _ResetPlayersInfo                                               00000401 GR
   7 _SelectTeam                                                     00000000 GR
     _SetPlayerBallPossession                                        ******** GX
-  7 _SetPlayerTarget                                                00003363 GR
-  7 _SetPlayerTarget_k_KO_X_196608_1634                             000034ED R
-  7 _SetPlayerTarget_k_KO_Y_T1_196608_1634                          000034F4 R
-  7 _SetPlayerTarget_k_KO_Y_T2_196608_1634                          00003502 R
-  7 _SetTeam1Palette                                                000008D3 GR
-  7 _SetTeam2Palette                                                00000900 GR
-  7 _SetTeamsPresentationSpritesPosition                            000031E8 GR
-  7 _SetTeamsPresentationSpritesPosition_k_PlayerRoles_65537_162    0000333B R
-  7 _ShowField                                                      00003510 GR
-  7 _ShowHeaderInfo                                                 0000310C GR
+  7 _SetPlayerTarget                                                000033D5 GR
+  7 _SetPlayerTarget_k_KO_X_196608_1644                             0000355F R
+  7 _SetPlayerTarget_k_KO_Y_T1_196608_1644                          00003566 R
+  7 _SetPlayerTarget_k_KO_Y_T2_196608_1644                          00003574 R
+  7 _SetTeam1Palette                                                00000926 GR
+  7 _SetTeam2Palette                                                00000953 GR
+  7 _SetTeamsPresentationSpritesPosition                            0000325A GR
+  7 _SetTeamsPresentationSpritesPosition_k_PlayerRoles_65537_163    000033AD R
+  7 _ShowField                                                      00003582 GR
+  7 _ShowHeaderInfo                                                 0000317E GR
   7 _ShowMenu                                                       00000462 GR
-  7 _TickActiveFieldZone                                            00001710 GR
-  7 _TickBallCollision                                              00002BEE GR
-  7 _TickBallFlying                                                 00000D41 GR
-  7 _TickCheckBallBoundaries                                        00001B29 GR
-  7 _TickGoalkeeperAnimation                                        00001D75 GR
-  7 _TickUpdateTime                                                 000018C6 GR
+  7 _TickActiveFieldZone                                            00001763 GR
+  7 _TickBallCollision                                              00002C60 GR
+  7 _TickBallFlying                                                 00000D94 GR
+  7 _TickCheckBallBoundaries                                        00001B9B GR
+  7 _TickGoalkeeperAnimation                                        00001DE7 GR
+  7 _TickUpdateTime                                                 00001919 GR
     _TimeUp                                                         ******** GX
     _Trampoline_U8                                                  ******** GX
     _Trampoline_U8_P2                                               ******** GX
@@ -65,7 +65,7 @@ Symbol Table
 
     _Trampoline_VOID_P1                                             ******** GX
     _Trampoline_VOID_P2                                             ******** GX
-  7 _UpdatePassTarget                                               00002796 GR
+  7 _UpdatePassTarget                                               00002808 GR
     _V9990_InitPalette                                              ******** GX
     _V9990_LoadButtonsImageData                                     ******** GX
     _V9990_LoadMenuTeamsData                                        ******** GX
@@ -76,29 +76,32 @@ Symbol Table
     _V9990_WaitSynch                                                ******** GX
     _V9_FillVRAM_CurrentAddr                                        ******** GX
     _V9_GetRegister                                                 ******** GX
+    _V9_Peek_CurrentAddr                                            ******** GX
     _V9_Poke16_CurrentAddr                                          ******** GX
+    _V9_Poke_CurrentAddr                                            ******** GX
     _V9_SetPaletteEntry                                             ******** GX
+    _V9_SetReadAddress                                              ******** GX
     _V9_SetRegister                                                 ******** GX
     _V9_SetScrollingBY                                              ******** GX
     _V9_SetScrollingY                                               ******** GX
     _V9_SetWriteAddress                                             ******** GX
     _V9_WriteVRAM_CurrentAddr                                       ******** GX
     _VGM_Stop                                                       ******** GX
-  7 ___str_0                                                        000008A4 R
-  7 ___str_1                                                        000008BB R
-  7 ___str_10                                                       000030C5 R
-  7 ___str_11                                                       000030C9 R
-  7 ___str_12                                                       000031E2 R
-  7 ___str_13                                                       000031E4 R
-  7 ___str_14                                                       000031E6 R
-  7 ___str_2                                                        000019C0 R
-  7 ___str_3                                                        00001A17 R
-  7 ___str_4                                                        00001B20 R
-  7 ___str_5                                                        000030B1 R
-  7 ___str_6                                                        000030B5 R
-  7 ___str_7                                                        000030B9 R
-  7 ___str_8                                                        000030BD R
-  7 ___str_9                                                        000030C1 R
+  7 ___str_0                                                        000008F7 R
+  7 ___str_1                                                        0000090E R
+  7 ___str_10                                                       00003137 R
+  7 ___str_11                                                       0000313B R
+  7 ___str_12                                                       00003254 R
+  7 ___str_13                                                       00003256 R
+  7 ___str_14                                                       00003258 R
+  7 ___str_2                                                        00001A13 R
+  7 ___str_3                                                        00001A89 R
+  7 ___str_4                                                        00001B92 R
+  7 ___str_5                                                        00003123 R
+  7 ___str_6                                                        00003127 R
+  7 ___str_7                                                        0000312B R
+  7 ___str_8                                                        0000312F R
+  7 ___str_9                                                        00003133 R
     __divsint                                                       ******** GX
     __divslong                                                      ******** GX
     __divuint                                                       ******** GX
@@ -115,14 +118,14 @@ Symbol Table
     _g_BAKCLR                                                   =   0000F3EA G
     _g_BASROM                                                   =   0000FBB1 G
     _g_BASRVN                                                   =   0000002B G
-    _g_BDOS                                                     =   0000F37D G
-    _g_BDRCLR                                                   =   0000F3EB G
-    _g_BOTTOM                                                   =   0000FC48 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_BDOS                                                     =   0000F37D G
+    _g_BDRCLR                                                   =   0000F3EB G
+    _g_BOTTOM                                                   =   0000FC48 G
     _g_BRDATR                                                   =   0000FCB2 G
     _g_BREAKV                                                   =   0000F325 G
     _g_Ball                                                         ******** GX
@@ -175,14 +178,14 @@ Symbol Table
     _g_FORCLR                                                   =   0000F3E9 G
     _g_FRCNEW                                                   =   0000F3F5 G
     _g_FSTPOS                                                   =   0000FBCA G
-    _g_FieldCurrentYPosition                                        ******** GX
-    _g_FieldScrollSpeed                                             ******** GX
-    _g_FieldScrollingActionInProgress                               ******** GX
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_FieldCurrentYPosition                                        ******** GX
+    _g_FieldScrollSpeed                                             ******** GX
+    _g_FieldScrollingActionInProgress                               ******** GX
     _g_FirstKickOff                                                 ******** GX
     _g_FrameCounter                                                 ******** GX
     _g_GETPNT                                                   =   0000F3FA G
@@ -235,14 +238,14 @@ Symbol Table
     _g_MINROM                                                   =   0000FFF7 G
     _g_MINUPD                                                   =   0000F3EF G
     _g_MLTATR                                                   =   0000F3D7 G
-    _g_MLTCGP                                                   =   0000F3D5 G
-    _g_MLTCOL                                                   =   0000F3D3 G
-    _g_MLTNAM                                                   =   0000F3D1 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_MLTCGP                                                   =   0000F3D5 G
+    _g_MLTCOL                                                   =   0000F3D3 G
+    _g_MLTNAM                                                   =   0000F3D1 G
     _g_MLTPAT                                                   =   0000F3D9 G
     _g_MNROM                                                    =   0000FCC1 G
     _g_MODE                                                     =   0000FAFC G
@@ -295,14 +298,14 @@ Symbol Table
     _g_RAMAD3                                                   =   0000F344 G
     _g_RDPRIM                                                   =   0000F380 G
     _g_REPCNT                                                   =   0000F3F7 G
-    _g_RG08SAV                                                  =   0000FFE7 G
-    _g_RG09SAV                                                  =   0000FFE8 G
-    _g_RG0SAV                                                   =   0000F3DF G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_RG08SAV                                                  =   0000FFE7 G
+    _g_RG09SAV                                                  =   0000FFE8 G
+    _g_RG0SAV                                                   =   0000F3DF G
     _g_RG10SAV                                                  =   0000FFE9 G
     _g_RG11SAV                                                  =   0000FFEA G
     _g_RG12SAV                                                  =   0000FFEB G
@@ -355,14 +358,14 @@ Symbol Table
     _g_T32ATR                                                   =   0000F3C3 G
     _g_T32CGP                                                   =   0000F3C1 G
     _g_T32COL                                                   =   0000F3BF G
-    _g_T32NAM                                                   =   0000F3BD G
-    _g_T32PAT                                                   =   0000F3C5 G
-    _g_TOCNT                                                    =   0000FB03 G
 ASxxxx Assembler V02.00 + NoICE + SDCC mods  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                          Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_T32NAM                                                   =   0000F3BD G
+    _g_T32PAT                                                   =   0000F3C5 G
+    _g_TOCNT                                                    =   0000FB03 G
     _g_TRGFLG                                                   =   0000F3E8 G
     _g_TRPTBL                                                   =   0000FC4C G
     _g_TXTATR                                                   =   0000F3B9 G
@@ -427,7 +430,7 @@ Area Table
    4 _HOME                                      size        0   flags    0
    5 _GSINIT                                    size        0   flags    0
    6 _GSFINAL                                   size        0   flags    0
-   7 _SEG4                                      size     35E0   flags    0
+   7 _SEG4                                      size     3652   flags    0
    8 _INITIALIZER                               size        0   flags    0
    9 _CABS                                      size        0   flags    8
 
