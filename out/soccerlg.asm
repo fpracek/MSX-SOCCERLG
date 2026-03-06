@@ -1026,7 +1026,7 @@ _Trampoline_U8_P2::
 	pop	hl
 	pop	bc
 	jp	(hl)
-;./soccerlg.c:208: bool Trampoline_BOOL(u8 bank, u8 (*func)()) {
+;./soccerlg.c:208: bool Trampoline_BOOL(u8 bank, bool (*func)()) {
 ;	---------------------------------
 ; Function Trampoline_BOOL
 ; ---------------------------------
@@ -1054,7 +1054,7 @@ _Trampoline_BOOL::
 ;./soccerlg.c:214: return _res;
 ;./soccerlg.c:215: }
 	ret
-;./soccerlg.c:217: bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
+;./soccerlg.c:217: bool Trampoline_BOOL_P1(u8 bank, bool (*func)(u8), u8 p1) {
 ;	---------------------------------
 ; Function Trampoline_BOOL_P1
 ; ---------------------------------

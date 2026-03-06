@@ -205,7 +205,7 @@ u8 Trampoline_U8_P2(u8 bank, u8 (*func)(u8, u8), u8 p1, u8 p2) {
     return _res;
 }
 // +++ Call function without parameter and with bool returned value +++
-bool Trampoline_BOOL(u8 bank, u8 (*func)()) {
+bool Trampoline_BOOL(u8 bank, bool (*func)()) {
     bool _res;
     u8 _old = GET_BANK_SEGMENT(1);
     SET_BANK_SEGMENT(1, bank);
@@ -214,7 +214,7 @@ bool Trampoline_BOOL(u8 bank, u8 (*func)()) {
     return _res;
 }
 // +++ Call function with 1 u8 parameter and with bool returned value +++
-bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
+bool Trampoline_BOOL_P1(u8 bank, bool (*func)(u8), u8 p1) {
     bool _res;
     u8 _old = GET_BANK_SEGMENT(1);
     SET_BANK_SEGMENT(1, bank);

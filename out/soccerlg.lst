@@ -1033,7 +1033,7 @@
     000001BB E1               [10] 1026 	pop	hl
     000001BC C1               [10] 1027 	pop	bc
     000001BD E9               [ 4] 1028 	jp	(hl)
-                                   1029 ;./soccerlg.c:208: bool Trampoline_BOOL(u8 bank, u8 (*func)()) {
+                                   1029 ;./soccerlg.c:208: bool Trampoline_BOOL(u8 bank, bool (*func)()) {
                                    1030 ;	---------------------------------
                                    1031 ; Function Trampoline_BOOL
                                    1032 ; ---------------------------------
@@ -1061,7 +1061,7 @@
                                    1054 ;./soccerlg.c:214: return _res;
                                    1055 ;./soccerlg.c:215: }
     000001D6 C9               [10] 1056 	ret
-                                   1057 ;./soccerlg.c:217: bool Trampoline_BOOL_P1(u8 bank, u8 (*func)(u8), u8 p1) {
+                                   1057 ;./soccerlg.c:217: bool Trampoline_BOOL_P1(u8 bank, bool (*func)(u8), u8 p1) {
                                    1058 ;	---------------------------------
                                    1059 ; Function Trampoline_BOOL_P1
                                    1060 ; ---------------------------------
